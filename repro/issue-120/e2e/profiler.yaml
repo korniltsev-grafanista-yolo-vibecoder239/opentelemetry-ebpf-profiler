@@ -1,0 +1,40 @@
+# Profiler config for the issue 120 end-to-end check: the heap USDT probe and a
+# per-PID uprobe on zl_tick in the zl workload (run.sh substitutes @ZL@ with the
+# zl path). Only CPU 15 is sampled to keep the sampling output small; the probe
+# events fire on every CPU. Samples go to the local sink, metrics to 48121.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 2s
+    monitor_interval: 2s
+    pin_cpu_ids: "15"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-120/
+    probes: [heap, uprobe/tick]
+extensions:
+  heap: {}
+  uprobe/tick:
+    target: @ZL@
+    symbol: zl_tick
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48120
+    compression: none
+    tls:
+      insecure: true
+service:
+  extensions: [heap, uprobe/tick]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48121
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]
