@@ -1,0 +1,60 @@
+// Overlay-only audit probe for issue 131, not part of the package.
+package amd
+
+import (
+	"bytes"
+	"go.opentelemetry.io/ebpf-profiler/libpf"
+	"math/rand"
+	"testing"
+)
+
+// Shared helper pasted into every overlay test (see run-audit.sh).
+
+// probeInputs yields empty, short constant and random inputs up to maxLen.
+func probeInputs(maxLen int) [][]byte {
+	var in [][]byte
+	in = append(in, nil, []byte{})
+	for n := 1; n <= maxLen; n++ {
+		for _, b := range []byte{0x00, 0xff, 0x90, 0xc3, 0xe8, 0xe9, 0x48, 0x0f} {
+			in = append(in, bytes.Repeat([]byte{b}, n))
+		}
+	}
+	rnd := rand.New(rand.NewSource(131))
+	for i := 0; i < 20000; i++ {
+		b := make([]byte, rnd.Intn(maxLen+1))
+		rnd.Read(b)
+		in = append(in, b)
+	}
+	return in
+}
+
+// probe calls fn on every input and reports the first panic per name.
+func probe(t *testing.T, name string, maxLen int, fn func([]byte)) {
+	t.Helper()
+	n := 0
+	for _, in := range probeInputs(maxLen) {
+		func() {
+			defer func() {
+				if r := recover(); r != nil {
+					if n == 0 {
+						t.Errorf("AUDIT PANIC %s len=%d input=%x: %v", name, len(in), in, r)
+					}
+					n++
+				}
+			}()
+			fn(in)
+		}()
+	}
+	t.Logf("AUDIT %s: %d panics over %d inputs (len 0..%d)", name, n, len(probeInputs(maxLen)), maxLen)
+}
+
+func TestAuditDecoders(t *testing.T) {
+	probe(t, "amd.ExtractTLSOffset", 64, func(c []byte) { _, _ = ExtractTLSOffset(c, 0x400000, nil) })
+	probe(t, "amd.FindExternalJump", 256, func(c []byte) {
+		_, _ = FindExternalJump(c, &libpf.Symbol{Address: 0x400000, Size: uint64(len(c))})
+	})
+	// Python passes the symbol from LookupSymbol, so Size may disagree with len(code).
+	probe(t, "amd.FindExternalJump(Size=0)", 256, func(c []byte) {
+		_, _ = FindExternalJump(c, &libpf.Symbol{Address: 0x400000, Size: 0})
+	})
+}

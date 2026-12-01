@@ -1,0 +1,16 @@
+# base 36fadc88: beamcheck on the gcc-built fake binaries (make -C repro/issue-131/fakebeam), file read only, never executed
+$ beamcheck beam-valid/beam.smp
+beam-valid/beam.smp: data=BEAM OTP 27, ERTS 15.0 err=<nil>
+exit status 0
+$ beamcheck beam-otp0/beam.smp
+panic: runtime error: slice bounds out of range [:-1]
+goroutine 1 [running]:
+	<repo>/interpreter/beam/beam.go:155 +0xae5
+	<repo>/repro/issue-131/beamcheck/main.go:31 +0x23a
+exit status 2
+$ beamcheck beam-erts0/beam.smp
+panic: runtime error: slice bounds out of range [:-1]
+goroutine 1 [running]:
+	<repo>/interpreter/beam/beam.go:227 +0xadf
+	<repo>/repro/issue-131/beamcheck/main.go:31 +0x23a
+exit status 2

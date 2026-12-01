@@ -1,0 +1,37 @@
+# repro/issue-131/audit/run-audit.sh on base 36fadc88 (overlay-only probes, no tree changes)
+    zz_audit_test.go:53: AUDIT php.retrieveZendVMKindX86: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:54: AUDIT php.retrieveExecuteExJumpLabelAddressX86: 0 panics over 21026 inputs (len 0..128)
+    zz_audit_test.go:55: AUDIT php.retrieveJITBufferPtrx86: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:56: AUDIT php.retrieveZendVMKindARM: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:57: AUDIT php.retrieveExecuteExJumpLabelAddressARM: 0 panics over 21026 inputs (len 0..128)
+    zz_audit_test.go:58: AUDIT php.retrieveJITBufferPtrARM: 0 panics over 20514 inputs (len 0..64)
+--- PASS: TestAuditDecoders (0.24s)
+ok  	go.opentelemetry.io/ebpf-profiler/interpreter/php	0.241s
+    zz_audit_test.go:51: AUDIT python.decodeStubArgumentAMD64: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:52: AUDIT python.decodeStubArgumentAMD64(memBase=0): 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:53: AUDIT python.decodeStubArgumentARM64: 0 panics over 20514 inputs (len 0..64)
+--- PASS: TestAuditDecoders (0.15s)
+ok  	go.opentelemetry.io/ebpf-profiler/interpreter/python	0.156s
+    zz_audit_test.go:52: AUDIT libc.extractTSDInfoX86: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:53: AUDIT libc.extractTSDInfoARM: 0 panics over 20514 inputs (len 0..64)
+--- PASS: TestAuditDecoders (0.13s)
+ok  	go.opentelemetry.io/ebpf-profiler/libc	0.140s
+    zz_audit_test.go:52: AUDIT amd.ExtractTLSOffset: 0 panics over 20514 inputs (len 0..64)
+    zz_audit_test.go:53: AUDIT amd.FindExternalJump: 0 panics over 22050 inputs (len 0..256)
+    zz_audit_test.go:57: AUDIT amd.FindExternalJump(Size=0): 0 panics over 22050 inputs (len 0..256)
+--- PASS: TestAuditDecoders (0.13s)
+ok  	go.opentelemetry.io/ebpf-profiler/asm/amd	0.139s
+    zz_audit_test.go:60: AUDIT arm.ExtractTLSOffset: 0 panics over 20514 inputs (len 0..64)
+--- PASS: TestAuditDecoders (0.08s)
+ok  	go.opentelemetry.io/ebpf-profiler/asm/arm	0.084s
+    zz_audit_test.go:54: AUDIT nodev8.decodeJsDispatchTableOffset(amd64): 0 panics over 22050 inputs (len 0..256)
+    zz_audit_test.go:55: AUDIT nodev8.decodeJsDispatchTableOffset(arm64): 0 panics over 22050 inputs (len 0..256)
+--- PASS: TestAuditDecoders (0.13s)
+    zz_audit_test.go:71: AUDIT nodev8.readBytecodeLength valid opcode (count=200, code=10): 1
+    zz_audit_test.go:71: AUDIT nodev8.readBytecodeLength opcode 0xff, no prefix (count=200, code=ff): 1
+    zz_audit_test.go:66: AUDIT PANIC nodev8.readBytecodeLength ExtraWide prefix + opcode 0xff (count=200, code=01ff): runtime error: index out of range [655] with length 600
+    zz_audit_test.go:66: AUDIT PANIC nodev8.readBytecodeLength zero-size kBytecodeSizes (count=0, code=10): runtime error: index out of range [16] with length 0
+--- FAIL: TestAuditReadBytecodeLength (0.00s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/interpreter/nodev8	0.134s
+FAIL
