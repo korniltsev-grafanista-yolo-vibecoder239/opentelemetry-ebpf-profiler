@@ -6,6 +6,7 @@ package ebpf // import "go.opentelemetry.io/ebpf-profiler/processmanager/ebpf"
 import (
 	"context"
 	"errors"
+	"sync"
 	"unsafe"
 
 	cebpf "github.com/cilium/ebpf"
@@ -43,21 +44,38 @@ import (
 // deletion is executed after an insertion (that we want to persist) or vice
 // versa.
 type asyncMapUpdaterPool struct {
+	ctx     context.Context
+	cancel  context.CancelFunc
 	workers []*asyncUpdateWorker
+	wg      sync.WaitGroup
 }
 
-// newAsyncMapUpdaterPool creates a new worker pool
+// newAsyncMapUpdaterPool creates a new worker pool. The workers stop when ctx
+// is cancelled or Close is called.
 func newAsyncMapUpdaterPool(ctx context.Context,
 	numWorkers, workerQueueCapacity int,
 ) *asyncMapUpdaterPool {
-	pool := &asyncMapUpdaterPool{}
+	ctx, cancel := context.WithCancel(ctx)
+	pool := &asyncMapUpdaterPool{ctx: ctx, cancel: cancel}
 	for range numWorkers {
 		queue := make(chan asyncMapInMapUpdate, workerQueueCapacity)
 		worker := &asyncUpdateWorker{ctx: ctx, queue: queue}
-		go worker.serve()
+		pool.wg.Go(worker.serve)
 		pool.workers = append(pool.workers, worker)
 	}
 	return pool
+}
+
+// Close stops the workers and waits for them to return. Queued requests are
+// dropped and their inner maps closed. Once Close returns, no worker accesses
+// any outer map anymore and EnqueueUpdate rejects new requests. Close may be
+// called multiple times.
+func (p *asyncMapUpdaterPool) Close() {
+	p.cancel()
+	p.wg.Wait()
+	for _, w := range p.workers {
+		w.drain()
+	}
 }
 
 // EnqueueUpdate routes a map update request to a worker in the pool.
@@ -69,22 +87,35 @@ func newAsyncMapUpdaterPool(ctx context.Context,
 //
 // Returns an error if the request was dropped, e.g. during shutdown. The
 // error is for the caller's control flow only; the drop is logged here.
+// A request accepted just before shutdown may still be dropped without an
+// error.
 func (p *asyncMapUpdaterPool) EnqueueUpdate(
 	outer *cebpf.Map, fileID host.FileID, inner *cebpf.Map,
 ) error {
-	workerIdx := uint64(fileID) % uint64(len(p.workers))
-	if err := p.workers[workerIdx].ctx.Err(); err != nil {
-		// This spams integration tests
-		log.Debugf("Skipping handling of %v: %v", fileID, err)
-		_ = inner.Close()
-		return err
+	worker := p.workers[uint64(fileID)%uint64(len(p.workers))]
+	err := p.ctx.Err()
+	if err == nil {
+		select {
+		case worker.queue <- asyncMapInMapUpdate{
+			Outer:  outer,
+			FileID: fileID,
+			Inner:  inner,
+		}:
+			if p.ctx.Err() != nil {
+				// The worker may already have drained its queue and
+				// exited, so nobody else would close the inner map.
+				worker.drain()
+			}
+			return nil
+		case <-p.ctx.Done():
+			err = p.ctx.Err()
+		}
 	}
-	p.workers[workerIdx].queue <- asyncMapInMapUpdate{
-		Outer:  outer,
-		FileID: fileID,
-		Inner:  inner,
-	}
-	return nil
+
+	// This spams integration tests
+	log.Debugf("Skipping handling of %v: %v", fileID, err)
+	_ = inner.Close()
+	return err
 }
 
 // asyncMapInMapUpdate is an asynchronous update request for a map-in-map BPF map.
@@ -127,6 +158,11 @@ WorkerLoop:
 	}
 
 	// Shutting down: drain remaining queue capacity & close the inner maps.
+	w.drain()
+}
+
+// drain closes the inner maps of all queued requests without executing them.
+func (w *asyncUpdateWorker) drain() {
 	for {
 		select {
 		case update := <-w.queue:

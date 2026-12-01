@@ -6,7 +6,6 @@
 package ebpf
 
 import (
-	"context"
 	"errors"
 	"testing"
 	"time"
@@ -124,8 +123,10 @@ func TestUpdateExeIDToStackDeltas(t *testing.T) {
 	require.NoError(t, err)
 	defer metaMap.Close()
 
-	ctx, cancel := context.WithCancel(context.Background())
-	defer cancel()
+	// Closing the pool joins its worker before the deferred map closes above
+	// run, so the worker's map access happens before outerMap.Close().
+	updateWorkers := newAsyncMapUpdaterPool(t.Context(), 1, 8)
+	defer updateWorkers.Close()
 
 	numBuckets := support.StackDeltaBucketLargest - support.StackDeltaBucketSmallest + 1
 	impl := &ebpfMapsImpl{
@@ -133,7 +134,7 @@ func TestUpdateExeIDToStackDeltas(t *testing.T) {
 		ExeIDToStackDeltaMeta:      metaMap,
 		stackdeltaInnerMapTemplate: innerTemplate,
 		errCounter:                 make(map[metrics.MetricID]int64),
-		updateWorkers:              newAsyncMapUpdaterPool(ctx, 1, 8),
+		updateWorkers:              updateWorkers,
 	}
 	impl.ExeIDToStackDeltaMaps[0] = outerMap
 
