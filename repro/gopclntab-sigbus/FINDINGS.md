@@ -1,7 +1,8 @@
 # Profiler killed by SIGBUS when a memory mapped ELF file shrinks
 
-Local only, not filed. An unprivileged local user can trigger this against
-the root profiler (verified below), so how to disclose it is still open.
+Filed as https://github.com/grafana/opentelemetry-ebpf-profiler/issues/130.
+An unprivileged local user can trigger this against the root profiler
+(verified below).
 
 Branch kk/gopclntab-sigbus-repro, based on open-telemetry main 36fadc88.
 Commits: reproducer, then fix, then this write-up with evidence.
