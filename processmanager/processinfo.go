@@ -395,9 +395,20 @@ func (pm *ProcessManager) processRemovedInterpreters(pid libpf.PID,
 
 var errInvalidVirtualAddress = errors.New("invalid ELF virtual address")
 
+// pendingInterpreter is an interpreter found in a new mapping. SynchronizeProcess
+// attaches it only after the interpreters that are no longer mapped have been
+// detached: proc data is keyed by PID alone, so detaching an old instance of the
+// same interpreter type after attaching the new one would delete the new
+// instance's proc data (exec into another binary of the same type, PID reuse).
+type pendingInterpreter struct {
+	oid  util.OnDiskFileIdentifier
+	bias libpf.Address
+	data interpreter.Data
+	path string
+}
+
 func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapping,
-	anonymousMappingsWanted bool,
-) (libpf.FrameMapping, bool, error) {
+) (libpf.FrameMapping, *pendingInterpreter, error) {
 	// Open the mapping's own file via OpenMappingFile, which can open deleted
 	// or replaced files (e.g. via /proc/<pid>/map_files) and VDSO from process
 	// memory. Auxiliary opens such as .gnu_debuglink targets go through the
@@ -421,14 +432,14 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
 			log.Debugf("Failed to get ELF info for PID %d file %v: %v",
 				pr.PID(), m.Path, info.err)
 		}
-		return libpf.FrameMapping{}, anonymousMappingsWanted, info.err
+		return libpf.FrameMapping{}, nil, info.err
 	}
 
 	elfSpaceVA, ok := info.addressMapper.FileOffsetToVirtualAddress(m.FileOffset)
 	if !ok {
 		log.Debugf("Failed to map file offset of PID %d, file %s, offset %d",
 			pr.PID(), m.Path, m.FileOffset)
-		return libpf.FrameMapping{}, anonymousMappingsWanted, errInvalidVirtualAddress
+		return libpf.FrameMapping{}, nil, errInvalidVirtualAddress
 	}
 
 	fileID := host.FileIDFromLibpf(info.mappingFile.Value().FileID)
@@ -441,22 +452,21 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
 		// ErrDeferredFileID is expected while this fileID is in backoff. The
 		// original failure was already logged once when the fileID entered
 		// deferredFileIDs.
-		return libpf.FrameMapping{}, anonymousMappingsWanted, err
+		return libpf.FrameMapping{}, nil, err
+	}
+
+	var pending *pendingInterpreter
+	if ei.Data != nil {
+		pending = &pendingInterpreter{
+			oid:  m.GetOnDiskFileIdentifier(),
+			bias: libpf.Address(m.Vaddr - elfSpaceVA),
+			data: ei.Data,
+			path: m.Path,
+		}
 	}
 
 	pm.mu.Lock()
 	pm.assignLibcInfo(pr.PID(), ei.LibcInfo)
-	if ei.Data != nil {
-		bias := libpf.Address(m.Vaddr - elfSpaceVA)
-		if updatedAnonymousMappingsWanted, err := pm.handleNewInterpreter(
-			pr, bias, m.GetOnDiskFileIdentifier(), ei.Data, anonymousMappingsWanted,
-		); err != nil {
-			log.Errorf("Failed to handle new interpreter for PID %d file %v: %v",
-				pr.PID(), m.Path, err)
-		} else {
-			anonymousMappingsWanted = updatedAnonymousMappingsWanted
-		}
-	}
 	pm.attachProbesForMapping(pr, m, info.mappingFile.Value().FileID, elfRef)
 	pm.mu.Unlock()
 
@@ -465,7 +475,7 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
 		Start:      libpf.Address(elfSpaceVA),
 		End:        libpf.Address(elfSpaceVA + m.Length),
 		FileOffset: m.FileOffset,
-	}), anonymousMappingsWanted, nil
+	}), pending, nil
 }
 
 func compareMapping(a, b Mapping) int {
@@ -664,6 +674,7 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	// same synchronization.
 	interpreterMappings := newInterpreterMappingCollector(8)
 	interpretersValid := make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
+	var pendingInterpreters []pendingInterpreter
 	capHint := max(32, min(len(oldMappings), 256))
 	mappings := make([]Mapping, 0, capHint)
 	mpAdd := make([]*Mapping, 0, capHint)
@@ -714,11 +725,10 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 				newMapping = true
 				// Error is expected for non-ELF files (e.g. PE DLL);
 				// fm will be invalid and the mapping skipped below but will enter the interpreter mappings block.
-				previouslyCollectingInterpreterMappings := collectAnonymousMappings
-				fm, collectAnonymousMappings, _ = pm.newFrameMapping(
-					pr, &m, collectAnonymousMappings)
-				if !previouslyCollectingInterpreterMappings && collectAnonymousMappings {
-					interpreterMappings.enable()
+				var pending *pendingInterpreter
+				fm, pending, _ = pm.newFrameMapping(pr, &m)
+				if pending != nil {
+					pendingInterpreters = append(pendingInterpreters, *pending)
 				}
 			}
 			if fm.Valid() {
@@ -795,6 +805,23 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	pm.mu.Lock()
 	pm.pidPageToMappingInfoSize -= min(pm.pidPageToMappingInfoSize, numChanges)
 	collectAnonymousMappings = pm.processRemovedInterpreters(pid, interpretersValid)
+	// Attach new interpreters only now that the ones no longer mapped are detached.
+	for i := range pendingInterpreters {
+		p := &pendingInterpreters[i]
+		wanted, err := pm.handleNewInterpreter(pr, p.bias, p.oid, p.data,
+			collectAnonymousMappings)
+		if err != nil {
+			log.Errorf("Failed to handle new interpreter for PID %d file %v: %v",
+				pid, p.path, err)
+			continue
+		}
+		collectAnonymousMappings = wanted
+	}
+	if collectAnonymousMappings {
+		// Flush the mappings retained from the /proc/PID/maps pass in case an
+		// interpreter interested in them was attached above.
+		interpreterMappings.enable()
+	}
 	if collectAnonymousMappings != previousAnonymousMappingsWanted {
 		if err := pm.updatePIDAnonymousMappingInterest(pid, collectAnonymousMappings); err != nil {
 			log.Debugf("Failed to update anonymous mapping interest for PID %d: %v", pid, err)
