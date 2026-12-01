@@ -1,0 +1,65 @@
+# fix ffd9eb82, go test ./libpf/memfault ./libpf/pfelf ./nativeunwind/elfunwindinfo -run 'AfterTruncate|TestCopy|TestDo' -v
+=== RUN   TestCopy
+--- PASS: TestCopy (0.00s)
+=== RUN   TestDo
+--- PASS: TestDo (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/libpf/memfault	0.006s
+=== RUN   TestReadAfterTruncate
+=== RUN   TestReadAfterTruncate/ReadAt
+=== RUN   TestReadAfterTruncate/VirtualMemory
+=== RUN   TestReadAfterTruncate/DynString
+--- PASS: TestReadAfterTruncate (0.02s)
+    --- PASS: TestReadAfterTruncate/ReadAt (0.01s)
+    --- PASS: TestReadAfterTruncate/VirtualMemory (0.01s)
+    --- PASS: TestReadAfterTruncate/DynString (0.01s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/libpf/pfelf	0.030s
+=== RUN   TestGopclntabSymbolizeAfterTruncate
+    truncate_test.go:71: child output:
+        === RUN   TestGopclntabSymbolizeAfterTruncate
+            truncate_test.go:90: before truncate: runtime.main GOROOT/src/runtime/proc.go:153
+        time=2026-12-01T14:46:08.751Z level=WARN msg="Disabling Go symbolization from .gopclntab: memory fault accessing mapped file (file changed or truncated?) (addr 0x7ade89c38b78)"
+            truncate_test.go:94: after truncate: "" "":0
+        --- PASS: TestGopclntabSymbolizeAfterTruncate (0.01s)
+        PASS
+--- PASS: TestGopclntabSymbolizeAfterTruncate (0.01s)
+=== RUN   TestParseAfterTruncate
+=== RUN   TestParseAfterTruncate/NewGopclntab
+    truncate_test.go:140: child output:
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/NewGopclntab
+            truncate_test.go:151: parse after truncate: memory fault accessing mapped file (file changed or truncated?) (addr 0x711da3c1cda0)
+        --- PASS: TestParseAfterTruncate (0.01s)
+            --- PASS: TestParseAfterTruncate/NewGopclntab (0.01s)
+        PASS
+=== RUN   TestParseAfterTruncate/ExtractELF/go
+    truncate_test.go:140: child output:
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/ExtractELF/go
+            truncate_test.go:151: parse after truncate: failure to parse golang stack deltas: memory fault accessing mapped file (file changed or truncated?) (addr 0x72f6fc3b8da0)
+        --- PASS: TestParseAfterTruncate (0.01s)
+            --- PASS: TestParseAfterTruncate/ExtractELF/go (0.01s)
+        PASS
+=== RUN   TestParseAfterTruncate/ExtractELF/libc
+    truncate_test.go:140: child output:
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/ExtractELF/libc
+            truncate_test.go:151: parse after truncate: <nil>
+        --- PASS: TestParseAfterTruncate (0.00s)
+            --- PASS: TestParseAfterTruncate/ExtractELF/libc (0.00s)
+        PASS
+--- PASS: TestParseAfterTruncate (0.03s)
+    --- PASS: TestParseAfterTruncate/NewGopclntab (0.01s)
+    --- PASS: TestParseAfterTruncate/ExtractELF/go (0.01s)
+    --- PASS: TestParseAfterTruncate/ExtractELF/libc (0.01s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo	0.052s
+
+# taskset -c 11 go test ./libpf/memfault -bench . -benchtime=2000000x -count=3
+BenchmarkCopy64/builtin         	 2000000	         3.076 ns/op
+BenchmarkCopy64/builtin         	 2000000	         2.974 ns/op
+BenchmarkCopy64/builtin         	 2000000	         3.031 ns/op
+BenchmarkCopy64/memfault        	 2000000	        10.03 ns/op
+BenchmarkCopy64/memfault        	 2000000	        10.25 ns/op
+BenchmarkCopy64/memfault        	 2000000	        10.27 ns/op

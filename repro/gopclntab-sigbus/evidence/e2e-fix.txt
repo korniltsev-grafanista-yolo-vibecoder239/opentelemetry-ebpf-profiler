@@ -1,0 +1,60 @@
+## events
+14:45:06.247 files repro/gopclntab-sigbus/out/e2e-fix/work/gospin-A:10622878:user
+repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B:10622879:user
+repro/gopclntab-sigbus/out/e2e-fix/work/gospin-D:10622877:user
+14:45:06.873 collector pid 2774329 (repro/gopclntab-sigbus/out/bin/otelcol-fix)
+14:45:16.983 decoy D pid 2777067 on cpu 12
+14:45:25.000 A pid 2778917 on cpu 13
+14:45:29.011 B pid 2779852 on cpu 13
+2330763 WT/vibe/otel-main-6720/.racehunt/bin/otelcol-ebpf-profiler-race --co -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-D 
+2774329 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-A 
+2777067 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-D 
+2778917 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-A 
+2779852 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B 
+14:45:35.163 our collector maps A
+14:45:35.172 B samples with symbolized Go frames so far: 13
+14:45:35.184 A killed
+14:45:36.213 A truncated by user (uid 1000): rc=0 size=0
+14:45:36.220 B switched to gopclntabSpinPhase2
+14:45:51.303 collector alive 15s after truncate
+14:45:51.322 B samples with symbolized Go frames total: 25
+14:45:51.332 B samples with symbolized phase 2 frames: 0
+144:2026-12-01T14:45:36.239Z	warn	Disabling Go symbolization from .gopclntab: memory fault accessing mapped file (file changed or truncated?) (addr 0x77bf83716e80)	{"resource": {"service.instance.id": "a63cdf03-296c-4776-9fee-a3e482d8e602", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.component.id": "profiling", "otelcol.component.kind": "receiver", "otelcol.signal": "profiles"}
+
+## processes mapping a gospin copy before truncation (pid cmdline -> copies)
+2330763 WT/vibe/otel-main-6720/.racehunt/bin/otelcol-ebpf-profiler-race --co -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-D 
+2774329 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-A 
+2777067 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-D 
+2778917 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-A 
+2779852 repro/gopclntab-sigbus/out/e2e-fix/work -> repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B 
+
+## collector.log: fault/crash lines and the first stack (if any)
+	internal/log/logging.go:69
+	processmanager/processinfo.go:382
+	processmanager/processinfo.go:533
+	processmanager/processinfo.go:773
+	tracer/events.go:53
+	internal/log/logging.go:69
+	processmanager/processinfo.go:382
+	processmanager/processinfo.go:533
+	processmanager/processinfo.go:773
+	tracer/events.go:53
+	internal/log/logging.go:69
+	processmanager/processinfo.go:382
+	processmanager/processinfo.go:797
+	tracer/events.go:53
+	internal/log/logging.go:69
+	processmanager/processinfo.go:382
+	processmanager/processinfo.go:533
+	processmanager/processinfo.go:773
+	tracer/events.go:53
+	internal/log/logging.go:69
+
+## Go symbolization metrics 15s after truncation
+agent_go_symbolization_failures 6
+agent_go_symbolization_successes 676
+
+## last 3 B samples (frames leaf to root)
+{"ts":1796136347830547403,"pid":2779852,"exe":"repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2779860","thread.name":"gospin-B"},"frames":["native:0x4946ae","go:main.main","go:runtime.main","go:runtime.goexit"]}
+{"ts":1796136348418481792,"pid":2779852,"exe":"repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2779860","thread.name":"gospin-B"},"frames":["native:0xa09","go:time.now","go:time.runtimeNow","go:time.Now","go:main.gopclntabSpin","go:main.main","go:runtime.main","go:runtime.goexit"]}
+{"ts":1796136348749183623,"pid":2779852,"exe":"repro/gopclntab-sigbus/out/e2e-fix/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2779860","thread.name":"gospin-B"},"frames":["native:0x4a8192","go:main.main","go:runtime.main","go:runtime.goexit"]}

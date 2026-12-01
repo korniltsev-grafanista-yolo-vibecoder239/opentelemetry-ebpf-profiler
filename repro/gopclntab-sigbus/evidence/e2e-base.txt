@@ -1,47 +1,45 @@
 ## events
-14:24:22.988 files repro/gopclntab-sigbus/out/e2e-base/work/gospin-A:10486762:user
-repro/gopclntab-sigbus/out/e2e-base/work/gospin-B:10486763:user
-repro/gopclntab-sigbus/out/e2e-base/work/gospin-D:10486757:user
-14:24:23.642 collector pid 2444513 (repro/gopclntab-sigbus/out/bin/otelcol-base)
-14:24:34.817 decoy D pid 2448243 on cpu 12
-14:24:42.830 A pid 2450691 on cpu 13
-14:24:46.846 B pid 2451801 on cpu 13
+14:44:30.295 files repro/gopclntab-sigbus/out/e2e-base/work/gospin-A:10622780:user
+repro/gopclntab-sigbus/out/e2e-base/work/gospin-B:10622781:user
+repro/gopclntab-sigbus/out/e2e-base/work/gospin-D:10622778:user
+14:44:30.913 collector pid 2765061 (repro/gopclntab-sigbus/out/bin/otelcol-base)
+14:44:41.015 decoy D pid 2767614 on cpu 12
+14:44:49.025 A pid 2769757 on cpu 13
+14:44:53.036 B pid 2770748 on cpu 13
 2330763 WT/vibe/otel-main-6720/.racehunt/bin/otelcol-ebpf-profiler-race --co -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2419734 WT/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/otelcol -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2424914 WT/kk/issue-119-usdt-specs-leak/.scratch/otelcol-base --config /home -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2444513 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
-2448243 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2450691 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
-2451801 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-B 
-14:24:53.132 our collector maps A
-14:24:53.142 B samples with symbolized Go frames so far: 13
-14:24:53.164 A killed
-14:24:54.211 A truncated by user (uid 1000): rc=0 size=0
-14:25:04.298 collector died 10s after truncate
-14:25:04.308 B samples with symbolized Go frames total: 52
-35:unexpected fault address 0x7a1984d12798
-36:fatal error: fault
-37:[signal SIGBUS: bus error code=0x2 addr=0x7a1984d12798 pc=0x15f3074]
+2765061 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
+2767614 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
+2769757 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
+2770748 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-B 
+14:44:59.174 our collector maps A
+14:44:59.189 B samples with symbolized Go frames so far: 15
+14:44:59.201 A killed
+14:45:00.222 A truncated by user (uid 1000): rc=0 size=0
+14:45:00.229 B switched to gopclntabSpinPhase2
+14:45:01.242 collector died 1s after truncate
+14:45:01.253 B samples with symbolized Go frames total: 15
+14:45:01.262 B samples with symbolized phase 2 frames: 0
+95:unexpected fault address 0x763f98516e80
+96:fatal error: fault
+97:[signal SIGBUS: bus error code=0x2 addr=0x763f98516e80 pc=0x15f3074]
 
 ## processes mapping a gospin copy before truncation (pid cmdline -> copies)
 2330763 WT/vibe/otel-main-6720/.racehunt/bin/otelcol-ebpf-profiler-race --co -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2419734 WT/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/otelcol -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2424914 WT/kk/issue-119-usdt-specs-leak/.scratch/otelcol-base --config /home -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2444513 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
-2448243 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
-2450691 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
-2451801 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-B 
+2765061 repro/gopclntab-sigbus/out/bin/otelcol- -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
+2767614 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-D 
+2769757 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-A 
+2770748 repro/gopclntab-sigbus/out/e2e-base/wor -> repro/gopclntab-sigbus/out/e2e-base/work/gospin-B 
 
 ## collector.log: fault/crash lines and the first stack (if any)
-unexpected fault address 0x7a1984d12798
+unexpected fault address 0x763f98516e80
 fatal error: fault
-[signal SIGBUS: bus error code=0x2 addr=0x7a1984d12798 pc=0x15f3074]
+[signal SIGBUS: bus error code=0x2 addr=0x763f98516e80 pc=0x15f3074]
 
-goroutine 153 gp=0x22a2cd0814a0 m=9 mp=0x22a2ca76c008 [running]:
+goroutine 136 gp=0x8a2d92065a0 m=14 mp=0x8a2d7001008 [running]:
 runtime.throw({0x1734150?, 0x0?})
-	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x22a2cb2738b8 sp=0x22a2cb273888 pc=0x493ec8
+	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x8a2d769b8b8 sp=0x8a2d769b888 pc=0x493ec8
 runtime.sigpanic()
-	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x22a2cb273918 sp=0x22a2cb2738b8 pc=0x495faa
+	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x8a2d769b918 sp=0x8a2d769b8b8 pc=0x495faa
 go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).getFuncMapEntry(...)
 	nativeunwind/elfunwindinfo/elfgopclntab.go:547
 go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).Symbolize.func1(...)
@@ -49,33 +47,33 @@ go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).Symbol
 sort.Search(...)
 	GOROOT/src/sort/search.go:65
 go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).Symbolize(0x0?, 0x0?)
-	nativeunwind/elfunwindinfo/elfgopclntab.go:628 +0x54 fp=0x22a2cb273978 sp=0x22a2cb273918 pc=0x15f3074
-go.opentelemetry.io/ebpf-profiler/interpreter/go.(*goInstance).Symbolize(0x8?, {0x22a2cb042ae8, 0x22a2cb273b30?, 0x42df25?}, 0x22a2cb660938, {{0xb0a?}})
-	interpreter/go/symbolize.go:47 +0x115 fp=0x22a2cb273aa0 sp=0x22a2cb273978 pc=0x15fa915
-go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).symbolizeFrame(0x22a2ca42e000, 0x256959, {0x22a2cb042ae8, 0x2, 0xc}, 0x22a2cb660938, {{0x22a2cb273c38?}})
-	processmanager/manager.go:237 +0x1b1 fp=0x22a2cb273ba8 sp=0x22a2cb273aa0 pc=0x1642691
-go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).convertFrame(0x22a2ca42e000, 0x256959, {0x22a2cb042ae8, 0x2, 0xc}, 0x22a2cb660938)
-	processmanager/manager.go:301 +0xe5 fp=0x22a2cb273ca0 sp=0x22a2cb273ba8 pc=0x1642fc5
-go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace(0x22a2ca42e000, 0x22a2cb042a88, 0x22a2cb2525a0)
-	processmanager/manager.go:409 +0x769 fp=0x22a2cb273ef0 sp=0x22a2cb273ca0 pc=0x1643b29
-go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace(0x22a2cb0afc00, 0x22a2cb042a88)
-	tracer/tracer.go:1619 +0x92 fp=0x22a2cb273f28 sp=0x22a2cb273ef0 pc=0x1671352
+	nativeunwind/elfunwindinfo/elfgopclntab.go:628 +0x54 fp=0x8a2d769b978 sp=0x8a2d769b918 pc=0x15f3074
+go.opentelemetry.io/ebpf-profiler/interpreter/go.(*goInstance).Symbolize(0x20?, {0x8a2d8b5aae8, 0x8a2d769bb30?, 0xc29a?}, 0x8a2dd556ff8, {{0x0?}})
+	interpreter/go/symbolize.go:47 +0x115 fp=0x8a2d769baa0 sp=0x8a2d769b978 pc=0x15fa915
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).symbolizeFrame(0x8a2d6d64000, 0x2a473c, {0x8a2d8b5aae8, 0x2, 0x8}, 0x8a2dd556ff8, {{0x4287cf?}})
+	processmanager/manager.go:237 +0x1b1 fp=0x8a2d769bba8 sp=0x8a2d769baa0 pc=0x1642691
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).convertFrame(0x8a2d6d64000, 0x2a473c, {0x8a2d8b5aae8, 0x2, 0x8}, 0x8a2dd556ff8)
+	processmanager/manager.go:301 +0xe5 fp=0x8a2d769bca0 sp=0x8a2d769bba8 pc=0x1642fc5
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace(0x8a2d6d64000, 0x8a2d8b5aa88, 0x8a2d751e3c0)
+	processmanager/manager.go:409 +0x769 fp=0x8a2d769bef0 sp=0x8a2d769bca0 pc=0x1643b29
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace(0x8a2d6a08000, 0x8a2d8b5aa88)
+	tracer/tracer.go:1619 +0x92 fp=0x8a2d769bf28 sp=0x8a2d769bef0 pc=0x1671352
 go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1()
-	collector/receiver_linux.go:211 +0x105 fp=0x22a2cb273fe0 sp=0x22a2cb273f28 pc=0x16b5f85
+	collector/receiver_linux.go:211 +0x105 fp=0x8a2d769bfe0 sp=0x8a2d769bf28 pc=0x16b5f85
 runtime.goexit({})
-	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x22a2cb273fe8 sp=0x22a2cb273fe0 pc=0x49b661
+	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x8a2d769bfe8 sp=0x8a2d769bfe0 pc=0x49b661
 created by go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler in goroutine 1
 	collector/receiver_linux.go:206 +0x74e
 
-goroutine 1 gp=0x22a2ca4181e0 m=nil [select]:
-runtime.gopark(0x22a2caf2d688?, 0x5?, 0x32?, 0xe8?, 0x22a2caf2d2a6?)
-	GOROOT/src/runtime/proc.go:474 +0xca fp=0x22a2ca4750c0 sp=0x22a2ca4750a0 pc=0x493fea
-runtime.selectgo(0x22a2ca475688, 0x22a2caf2d29c, 0x2ec7d00?, 0x0, 0xe?, 0x1)
-	GOROOT/src/runtime/select.go:351 +0xa97 fp=0x22a2ca475200 sp=0x22a2ca4750c0 pc=0x46bbf7
-go.opentelemetry.io/collector/otelcol.(*Collector).Run(0x22a2ca568180, {0x2cfdd90, 0x2ec7d00})
-	/home/user/go/pkg/mod/go.opentelemetry.io/collector/otelcol@v0.166.0/collector.go:463 +0x5ac fp=0x22a2ca475748 sp=0x22a2ca475200 pc=0xf877ec
+goroutine 1 gp=0x8a2d6a0e1e0 m=nil [select]:
+runtime.gopark(0x8a2d953f688?, 0x5?, 0x32?, 0xe8?, 0x8a2d953f2a6?)
+	GOROOT/src/runtime/proc.go:474 +0xca fp=0x8a2d7fe10c0 sp=0x8a2d7fe10a0 pc=0x493fea
+runtime.selectgo(0x8a2d7fe1688, 0x8a2d953f29c, 0x2ec7d00?, 0x0, 0x8a2d6eca780?, 0x1)
+	GOROOT/src/runtime/select.go:351 +0xa97 fp=0x8a2d7fe1200 sp=0x8a2d7fe10c0 pc=0x46bbf7
+go.opentelemetry.io/collector/otelcol.(*Collector).Run(0x8a2d6df6f00, {0x2cfdd90, 0x2ec7d00})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/otelcol@v0.166.0/collector.go:463 +0x5ac fp=0x8a2d7fe1748 sp=0x8a2d7fe1200 pc=0xf877ec
 
 ## last 3 B samples (frames leaf to root)
-{"ts":1796135101897513793,"pid":2451801,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2451801","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}
-{"ts":1796135102051395425,"pid":2451801,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2451801","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}
-{"ts":1796135102236959149,"pid":2451801,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2451801","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}
+{"ts":1796136296531660126,"pid":2770748,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2770764","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}
+{"ts":1796136296696123493,"pid":2770748,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2770764","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}
+{"ts":1796136297471066956,"pid":2770748,"exe":"repro/gopclntab-sigbus/out/e2e-base/work/gospin-B","attrs":{"cpu.logical_number":"13","thread.id":"2770764","thread.name":"gospin-B"},"frames":["go:main.gopclntabSpinInner","go:main.main","go:runtime.main","go:runtime.goexit"]}

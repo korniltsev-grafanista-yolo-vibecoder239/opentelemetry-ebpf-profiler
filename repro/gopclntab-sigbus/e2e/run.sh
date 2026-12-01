@@ -99,6 +99,11 @@ sleep 1
 truncate -s 0 "$W/gospin-A"
 ev "A truncated by $(id -un) (uid $(id -u)): rc=$? size=$(stat -c %s "$W/gospin-A")"
 
+# Make B run a function it has not run before, so that its next samples need
+# a fresh pclntab lookup instead of hitting the profiler's frame caches.
+kill -USR1 "$B_PID"
+ev "B switched to gopclntabSpinPhase2"
+
 for i in $(seq 15); do
   sleep 1
   if ! [ -d "/proc/$COLL_PID" ]; then ev "collector died ${i}s after truncate"; break; fi
@@ -109,4 +114,5 @@ if [ -d "/proc/$COLL_PID" ]; then
 fi
 B_GO2=$(grep -c '"go:main.gopclntabSpin' "$OUT/samples-B.jsonl" || true)
 ev "B samples with symbolized Go frames total: $B_GO2"
+ev "B samples with symbolized phase 2 frames: $(grep -c '"go:main.gopclntabSpinPhase2' "$OUT/samples-B.jsonl" || true)"
 grep -nE "fatal error|SIGBUS|unexpected fault|faulted|truncated" "$OUT/collector.log" | head -5 | tee -a "$EV" || true
