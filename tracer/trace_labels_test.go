@@ -55,7 +55,7 @@ func TestLoadBpfTraceLabelSections(t *testing.T) {
 				Thread_label_end: tc.threadEnd,
 				Num_frames:       1,
 			}
-			frames := []uint64{0x1234, 0x5678}
+			frames := []uint64{0x1234, libpf.NewEbpfFrameHeader(libpf.NativeFrame, 0, 1, 0x5678)}
 			data := append([]byte(nil), pfunsafe.FromSlice(frames)...)
 			if !tc.omitGoLabels {
 				label := support.GolangLabel{}

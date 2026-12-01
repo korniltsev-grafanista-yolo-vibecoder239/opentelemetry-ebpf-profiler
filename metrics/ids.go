@@ -707,6 +707,9 @@ const (
 	// Number of times deleting an element from exeIDToStackDeltaMeta failed
 	IDExeIDToStackDeltaMetaDelete = 315
 
+	// Number of malformed trace records received from the kernel and skipped (trace_events)
+	IDTraceEventMalformed = 316
+
 	// max number of ID values, keep this as *last entry*
-	IDMax = 316
+	IDMax = 317
 )

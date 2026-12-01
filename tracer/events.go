@@ -36,6 +36,8 @@ const (
 	// events are produced by the kernel between two polling intervals, the queue from bpf
 	// to userspace will fill up and the kernel will start dropping events.
 	maxEvents = 4096
+	// Minimum interval between two warnings about skipped malformed trace records.
+	malformedWarnInterval = 10 * time.Second
 )
 
 // StartPIDEventProcessor spawns a goroutine to process PID events.
@@ -153,10 +155,12 @@ func (t *Tracer) startTraceEventMonitor(ctx context.Context,
 	// TODO: adapt this to better reflect ringbuffer behavior
 	eventReader.SetDeadline(time.Unix(1, 0))
 
-	var readErrorCount, noDataCount atomic.Uint64
+	var readErrorCount, noDataCount, malformedCount atomic.Uint64
 	go func() {
 		defer eventReader.Close()
 		var data ringbuf.Record
+		var lastMalformedWarn time.Time
+		var malformedSinceWarn uint64
 		var oldKTime, minKTime int64
 		var eventCount int
 
@@ -224,9 +228,17 @@ func (t *Tracer) startTraceEventMonitor(ctx context.Context,
 					log.Warnf("skip trace handling: %v", err)
 					continue
 				case errors.Is(err, errRecordTooSmall), errors.Is(err, errRecordUnexpectedSize):
-					log.Errorf("Stop receiving traces: %v", err)
-					t.signalDone()
-					return
+					// A single malformed record must not end profiling: count it,
+					// log a rate-limited warning and continue with the next record.
+					malformedCount.Add(1)
+					malformedSinceWarn++
+					if now := time.Now(); now.Sub(lastMalformedWarn) >= malformedWarnInterval {
+						log.Warnf("Skipped %d malformed trace record(s), last: %v",
+							malformedSinceWarn, err)
+						lastMalformedWarn = now
+						malformedSinceWarn = 0
+					}
+					continue
 				default:
 					log.Warnf("unexpected error handling trace: %v", err)
 					continue
@@ -281,9 +293,11 @@ func (t *Tracer) startTraceEventMonitor(ctx context.Context,
 	return func() []metrics.Metric {
 		noData := noDataCount.Swap(0)
 		readError := readErrorCount.Swap(0)
+		malformed := malformedCount.Swap(0)
 		return []metrics.Metric{
 			{ID: metrics.IDTraceEventNoData, Value: metrics.MetricValue(noData)},
 			{ID: metrics.IDTraceEventReadError, Value: metrics.MetricValue(readError)},
+			{ID: metrics.IDTraceEventMalformed, Value: metrics.MetricValue(malformed)},
 		}
 	}, nil
 }

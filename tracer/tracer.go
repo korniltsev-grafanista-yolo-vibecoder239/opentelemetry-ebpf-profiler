@@ -1390,6 +1390,17 @@ func (t *Tracer) loadBpfTrace(raw []byte) (*libpf.EbpfTrace, error) {
 	if err != nil {
 		return nil, err
 	}
+	// The frame walk in ProcessManager.HandleTrace trusts the length in each
+	// frame header: a length of zero or one that does not fit the frame data
+	// makes it panic.
+	for frames := libpf.EbpfFrame(trace.FrameData); len(frames) > 0; {
+		n := int(frames.Length())
+		if n == 0 || n > len(frames) {
+			return nil, fmt.Errorf("frame length %d at word %d of %d: %w",
+				n, len(trace.FrameData)-len(frames), len(trace.FrameData), errRecordUnexpectedSize)
+		}
+		frames = frames[n:]
+	}
 
 	goLabelData, err := vd.decodeBytes(ptr.Golang_label_end, "golang label")
 	if err != nil {

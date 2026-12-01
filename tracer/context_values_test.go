@@ -8,6 +8,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfunsafe"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
 	"go.opentelemetry.io/ebpf-profiler/support"
@@ -16,7 +17,8 @@ import (
 // TestLoadBpfTraceContextValueOrder checks that the agent rejects context
 // values pushed after kernel frames, since eBPF does not check the ordering.
 func TestLoadBpfTraceContextValueOrder(t *testing.T) {
-	const contextValue, kernelFrame, userFrame = 42, 0x1234, 0x5678
+	const contextValue, kernelFrame = 42, 0x1234
+	userFrame := libpf.NewEbpfFrameHeader(libpf.NativeFrame, 0, 1, 0x5678)
 
 	for _, tc := range []struct {
 		name string
