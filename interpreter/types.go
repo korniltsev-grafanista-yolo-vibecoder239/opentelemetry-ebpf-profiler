@@ -5,9 +5,12 @@ package interpreter // import "go.opentelemetry.io/ebpf-profiler/interpreter"
 
 import (
 	"errors"
+	"fmt"
+	"runtime/debug"
 	"unsafe"
 
 	"go.opentelemetry.io/ebpf-profiler/host"
+	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libc"
 	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/lpm"
@@ -140,9 +143,24 @@ func NewLoader(fn func(EbpfHandler, *LoaderInfo) (Data, error), resources []Inte
 //   - `nil, nil`, indicating that it didn't detect the interpreter to belong to it
 //   - `data, nil`, indicating that it wants to handle the executable
 //   - `nil, error`, indicating that a permanent failure occurred during interpreter detection
-func (l Loader) Load(ebpf EbpfHandler, info *LoaderInfo) (Data, error) {
+//
+// A panic in the loader is recovered and returned as an error, so that a single malformed
+// executable cannot crash the profiler. Any eBPF state the loader created before panicking
+// is not cleaned up.
+func (l Loader) Load(ebpf EbpfHandler, info *LoaderInfo) (data Data, err error) {
+	defer func() {
+		if r := recover(); r != nil {
+			log.Errorf("Interpreter loader panicked on %v (%#016x): %v\n%s",
+				info.FileName(), info.FileID(), r, debug.Stack())
+			data = nil
+			err = fmt.Errorf("%w: %v", ErrLoaderPanic, r)
+		}
+	}()
 	return l.load(ebpf, info)
 }
+
+// ErrLoaderPanic is wrapped by the error Loader.Load returns when the loader panicked.
+var ErrLoaderPanic = errors.New("interpreter loader panicked")
 
 // Resources returns all eBPF resources declared by this loader.
 func (l Loader) Resources() []InterpreterResource {

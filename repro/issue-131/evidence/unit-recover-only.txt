@@ -1,0 +1,35 @@
+# Loader.Load recover with the ORIGINAL beam.go (go test -overlay swaps in 36fadc88's beam.go):
+# go test -count=1 -overlay <base beam.go> -v -run 'TestLoaderMalformedVersionSymbols/zero-size' ./interpreter/beam/
+# The panics become ErrLoaderPanic errors (the subtests still fail only because the error text
+# does not name the symbol). The logged stack is cut after the loader frame.
+=== RUN   TestLoaderMalformedVersionSymbols
+=== RUN   TestLoaderMalformedVersionSymbols/zero-size_etp_otp_release
+        	Error:      	"interpreter loader panicked: runtime error: slice bounds out of range [:-1]" does not contain "etp_otp_release"
+=== RUN   TestLoaderMalformedVersionSymbols/zero-size_etp_erts_version
+        	Error:      	"interpreter loader panicked: runtime error: slice bounds out of range [:-1]" does not contain "etp_erts_version"
+--- FAIL: TestLoaderMalformedVersionSymbols (0.00s)
+    --- FAIL: TestLoaderMalformedVersionSymbols/zero-size_etp_otp_release (0.00s)
+    --- FAIL: TestLoaderMalformedVersionSymbols/zero-size_etp_erts_version (0.00s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/interpreter/beam	0.005s
+FAIL
+level=ERROR msg="Interpreter loader panicked on /usr/lib/erlang/erts-15.0/bin/beam.smp (0x0000000000000000): runtime error: slice bounds out of range [:-1]
+    goroutine 22 [running]:
+    runtime/debug.Stack()
+    <goroot>/src/runtime/debug/stack.go:26 +0x5e
+    go.opentelemetry.io/ebpf-profiler/interpreter.Loader.Load.func1()
+    <repo>/interpreter/types.go:154 +0x85
+    panic({0xabe5a8?, 0xef2b725a348?})
+    <goroot>/src/runtime/panic.go:859 +0x125
+    go.opentelemetry.io/ebpf-profiler/interpreter/beam.loader({0x42380a?, 0x423b6f?}, 0xef2b7220678)
+    <repo>/interpreter/beam/beam.go:155 +0xae5
+level=ERROR msg="Interpreter loader panicked on /usr/lib/erlang/erts-15.0/bin/beam.smp (0x0000000000000000): runtime error: slice bounds out of range [:-1]
+    goroutine 23 [running]:
+    runtime/debug.Stack()
+    <goroot>/src/runtime/debug/stack.go:26 +0x5e
+    go.opentelemetry.io/ebpf-profiler/interpreter.Loader.Load.func1()
+    <repo>/interpreter/types.go:154 +0x85
+    panic({0xabe5a8?, 0xef2b725aa50?})
+    <goroot>/src/runtime/panic.go:859 +0x125
+    go.opentelemetry.io/ebpf-profiler/interpreter/beam.loader({0x42380a?, 0x423b6f?}, 0xef2b7220768)
+    <repo>/interpreter/beam/beam.go:227 +0xadf
