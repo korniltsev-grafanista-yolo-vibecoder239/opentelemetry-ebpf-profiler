@@ -20,6 +20,7 @@ import (
 	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
 	"go.opentelemetry.io/ebpf-profiler/metrics"
+	"go.opentelemetry.io/ebpf-profiler/probes/internal/threadgroup"
 	"go.opentelemetry.io/ebpf-profiler/process"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
 	"go.opentelemetry.io/ebpf-profiler/rlimit"
@@ -331,6 +332,11 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 		return fmt.Errorf("open mapping %s as executable: %w", mapping.Path, err)
 	}
 
+	// targetTID is the task the uprobe events are opened for: the leader, or
+	// a live thread if the leader has already exited. Remembered across sites
+	// so that a zombie leader costs one failed perf_event_open per Attach.
+	var targetTID libpf.PID
+
 	// Reserve each site and register its argument layout before attaching the
 	// uprobe. Multiple mappings of the same file share one PID-scoped link but
 	// each runtime address gets its own specification.
@@ -385,11 +391,19 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 		hp.attachments[pid][candidate.key] = pending
 		hp.mu.Unlock()
 
-		lnk, err := ex.Uprobe("", candidate.prog, &link.UprobeOptions{
-			PID:          int(pid),
-			Address:      candidate.point.Location,
-			RefCtrOffset: candidate.point.SemaphoreOffset,
+		lnk, tid, err := threadgroup.Open(pid, targetTID, func(tid int) (link.Link, error) {
+			return ex.Uprobe("", candidate.prog, &link.UprobeOptions{
+				PID:          tid,
+				Address:      candidate.point.Location,
+				RefCtrOffset: candidate.point.SemaphoreOffset,
+			})
 		})
+		if err == nil {
+			if tid != pid && tid != targetTID {
+				log.Debugf("heap probe: PID %d leader has exited, attaching via TID %d", pid, tid)
+			}
+			targetTID = tid
+		}
 		if err != nil {
 			hp.mu.Lock()
 			if hp.attachments[pid][candidate.key] == pending {

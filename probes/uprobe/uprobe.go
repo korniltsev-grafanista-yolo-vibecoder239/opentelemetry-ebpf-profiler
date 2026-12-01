@@ -27,8 +27,10 @@ import (
 	cebpf "github.com/cilium/ebpf"
 	"github.com/cilium/ebpf/link"
 
+	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
+	"go.opentelemetry.io/ebpf-profiler/probes/internal/threadgroup"
 	"go.opentelemetry.io/ebpf-profiler/process"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
 	"go.opentelemetry.io/ebpf-profiler/tracer"
@@ -169,9 +171,16 @@ func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 		return fmt.Errorf("%s: open mapping %s: %w", p, mapping.Path, err)
 	}
 
-	lnk, err := ex.Uprobe(p.symbol, p.prog, &link.UprobeOptions{PID: int(pid)})
+	// The event is bound to one task of the process: the leader, or a live
+	// thread if the leader has already exited.
+	lnk, tid, err := threadgroup.Open(pid, 0, func(tid int) (link.Link, error) {
+		return ex.Uprobe(p.symbol, p.prog, &link.UprobeOptions{PID: tid})
+	})
 	if err != nil {
 		return fmt.Errorf("%s: attach to PID %d: %w", p, pid, err)
+	}
+	if tid != pid {
+		log.Debugf("%s: PID %d leader has exited, attached via TID %d", p, pid, tid)
 	}
 
 	p.mu.Lock()
