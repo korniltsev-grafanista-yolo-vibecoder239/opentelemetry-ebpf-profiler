@@ -11,9 +11,10 @@ git-ignored.
 
 ## Files
 
-- `ks_rhstress_test.go.in`: injected into package `kallsyms` with `go test -overlay`, as
-  `kallsyms/ks_rhstress_test.go` (the `.in` suffix keeps `go test ./...` away from it),
-  so it can reach unexported state without editing tracked files.
+- `ks_rhstress_test.go.in`: injected into package `kallsyms` with
+  `go test -overlay` as `kallsyms/ks_rhstress_test.go`, so it can reach
+  unexported state without editing tracked files. The `.in` suffix keeps
+  `go test ./...` from compiling it in place.
   - `TestRHStressKallsyms`: the original race-hunt stress test (unchanged):
     socket-filter program churn, ksymbol monitor restarts every 50-450 ms,
     module and kallsyms reloads on one writer goroutine, and lookup readers.
@@ -24,18 +25,25 @@ git-ignored.
     `loadKallsyms` does. The test fails on any EBADF from a victim's
     read or close, or from a closer's own `Map.Close`.
 - `cilium-overlay/{trace,tracefix,fix}/`: patched copies of cilium/ebpf v0.22.0
-  `internal/sys/fd.go` (and `fd_other.go`), stored as `.go.in` so the profiler module does not compile them. `build.sh` builds against a copy of
-  the module through `-modfile` + `replace`, because the Go toolchain does not
-  allow overlays of files under GOMODCACHE.
+  `internal/sys/fd.go` (and `fd_other.go`), stored as `.go.in` so the profiler
+  module does not compile them. `build.sh` builds against a copy of the module
+  through `-modfile` + `replace`, because the Go toolchain does not allow
+  overlays of files under GOMODCACHE.
+- `cilium-ebpf-fd-disown-keepalive.patch`: the proposed upstream fix.
   - `trace`: prints `RH_STALE_CLEANUP raw=N` when an FD's cleanup runs after
     `Disown` already ran, i.e. when the cleanup is about to close a number the
     FD no longer owns. The race window is unchanged.
   - `tracefix`: `trace` plus the fix.
   - `fix`: only the fix, `runtime.KeepAlive(fd)` after `fd.cleanup.Stop()` in `Disown`.
-- `fdtrace.bt`: bpftrace tracer. It logs every first close of an fd that was
-  opened on `/proc/kallsyms` (with user stack), every `close()` returning EBADF,
-  every `read()` returning EBADF, and dup2/dup3 onto a kallsyms fd.
-  `filter.sh` keeps only the closes whose stack is not `loadKallsyms`.
+- `cleanuptrace.bt <binary>`: bpftrace entry uprobe on the cilium FD cleanup
+  closure (`internal/sys.newFD.func1`) in an unpatched test binary. Neither
+  test leaks an FD, so every hit is a stale cleanup. For each hit it prints the
+  user stack and what file currently holds the number it is about to close.
+- `fdtrace.bt` + `filter.sh`: the first tracer tried. It tracks closes of
+  `/proc/kallsyms` fds and close/read calls that fail with EBADF. At the close
+  rate of `TestRHDisownCleanupRace` it drops millions of events and leaves
+  stale ownership entries behind, which produce false positives, so it was not
+  used for any conclusion. It is kept for the slower `TestRHStressKallsyms`.
 - `addcleanup-minimal/`: a standalone program with the same `newFD`/`Disown`
   shape and fake fds. No BPF, no root. It counts cleanups that run after
   `Disown`, with and without `-fix`.
@@ -58,14 +66,14 @@ sudo systemd-run --unit=kallsyms-ebadf -p CPUQuota=300% --collect \
 repro/kallsyms-ebadf/build.sh norace tracefix
 sudo ... repro/kallsyms-ebadf/loop.sh 10 norace.tracefix RHDisown
 
-# Unpatched cilium with the bpftrace tracer: the foreign close of the
-# /proc/kallsyms fd shows up with a stack from the cilium FD cleanup.
-sudo ... -E BPFTRACE=1 -E RH_DUR=30s repro/kallsyms-ebadf/loop.sh 10 norace.orig RHDisown
-repro/kallsyms-ebadf/filter.sh .scratch/kallsyms-ebadf/<run>/trace.log
+# Unpatched cilium, no instrumentation, with the uprobe tracer: every
+# FD_CLEANUP line is a second close by the cilium FD cleanup.
+sudo ... -E CLEANUPTRACE=1 -E RH_DUR=30s repro/kallsyms-ebadf/loop.sh 10 norace.orig RHDisown
+grep -A14 FD_CLEANUP .scratch/kallsyms-ebadf/<run>/cleanuptrace.log
 
 # The original stress test (rare, about 1 in 90 runs with -race, GOGC=20):
 repro/kallsyms-ebadf/build.sh race orig
-sudo ... repro/kallsyms-ebadf/loop.sh 90 race.orig RHStressKallsyms
+sudo ... -E CLEANUPTRACE=1 repro/kallsyms-ebadf/loop.sh 90 race.orig RHStressKallsyms
 
 # No BPF, no root:
 go run ./repro/kallsyms-ebadf/addcleanup-minimal -d 20s -w 2

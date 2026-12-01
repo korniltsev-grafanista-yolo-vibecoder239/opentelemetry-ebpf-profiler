@@ -1,0 +1,5 @@
+14:44:52 ks 52 gogc=20 GOMAXPROCS=4 progs=200 readers=2
+  ks 52 rc=1     ks_rhstress_test.go:201: loads=8248 lookups=86186 bpfHits=29385 modHits=42931 restarts=36 reloads=22
+  ks 52 rc=1 FAIL
+14:45:18 ks 53 gogc=5 GOMAXPROCS=16 progs=200 readers=1
+  ks 53 rc=0     ks_rhstress_test.go:201: loads=10587 lookups=39745 bpfHits=13492 modHits=19839 restarts=33 reloads=12

@@ -1,0 +1,6 @@
+=== RUN   TestRHDisownCleanupRace
+    ks_rhstress_test.go:301: victim: close /proc/kallsyms: bad file descriptor
+    ks_rhstress_test.go:311: mapCloses=2404470 progScans=708 gcs=4759 opens=615550 victimEBADF=1 victimOther=0 closerEBADF=0
+    ks_rhstress_test.go:315: 1 EBADF on fds the failing goroutine had just opened itself
+--- FAIL: TestRHDisownCleanupRace (30.02s)
+FAIL

@@ -1,0 +1,6 @@
+=== RUN   TestRHDisownCleanupRace
+RH_STALE_CLEANUP n=1 raw=208: FD cleanup ran after Disown
+    ks_rhstress_test.go:311: mapCloses=3760047 progScans=839 gcs=7247 opens=946319 victimEBADF=0 victimOther=0 closerEBADF=1
+    ks_rhstress_test.go:315: 1 EBADF on fds the failing goroutine had just opened itself
+--- FAIL: TestRHDisownCleanupRace (30.01s)
+FAIL

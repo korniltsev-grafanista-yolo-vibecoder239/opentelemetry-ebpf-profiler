@@ -1,0 +1,12 @@
+15:32:38 run 0 rc=0 stale_cleanups=0 mapCloses=3500045 progScans=1011 gcs=6153 opens=888604 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:33:08 run 1 rc=0 stale_cleanups=0 mapCloses=3717758 progScans=1043 gcs=6867 opens=936260 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:33:38 run 2 rc=0 stale_cleanups=0 mapCloses=3772407 progScans=1044 gcs=6964 opens=944308 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:33:38 load 26.77, waiting
+15:34:38 run 3 rc=0 stale_cleanups=0 mapCloses=3767552 progScans=1036 gcs=7037 opens=946198 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:35:09 run 4 rc=0 stale_cleanups=0 mapCloses=3862420 progScans=1063 gcs=6884 opens=964458 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:35:39 run 5 rc=0 stale_cleanups=0 mapCloses=3868398 progScans=1060 gcs=7097 opens=955606 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:36:09 run 6 rc=0 stale_cleanups=0 mapCloses=3849466 progScans=1107 gcs=6876 opens=938294 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:36:39 run 7 rc=0 stale_cleanups=0 mapCloses=3822348 progScans=1074 gcs=6960 opens=941178 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:37:09 run 8 rc=0 stale_cleanups=0 mapCloses=3895871 progScans=1106 gcs=6435 opens=954467 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:37:39 run 9 rc=0 stale_cleanups=0 mapCloses=3879653 progScans=1109 gcs=6594 opens=949501 victimEBADF=0 victimOther=0 closerEBADF=0 
+# loop.sh was edited while this batch ran; bash then skipped the final 'done' line. All 10 runs completed: fails=0/10

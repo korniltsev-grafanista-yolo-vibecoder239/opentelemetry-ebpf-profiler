@@ -1,0 +1,5 @@
+=== RUN   TestRHStressKallsyms
+RH_STALE_CLEANUP n=1 raw=216: FD cleanup ran after Disown
+    ks_rhstress_test.go:203: loads=83405 lookups=644387 bpfHits=195298 modHits=321433 restarts=88 reloads=121
+--- PASS: TestRHStressKallsyms (25.03s)
+PASS

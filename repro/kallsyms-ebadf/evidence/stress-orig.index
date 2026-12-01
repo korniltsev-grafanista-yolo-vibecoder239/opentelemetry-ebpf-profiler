@@ -1,0 +1,21 @@
+15:52:02 run 0 rc=0 stale_cleanups=0 loads=87919 lookups=672748 bpfHits=205424 modHits=334794 restarts=83 reloads=145 
+15:52:28 run 1 rc=0 stale_cleanups=0 loads=85609 lookups=644696 bpfHits=196948 modHits=320419 restarts=89 reloads=146 
+15:52:55 run 2 rc=0 stale_cleanups=0 loads=85574 lookups=650605 bpfHits=198602 modHits=324488 restarts=78 reloads=133 
+15:53:21 run 3 rc=0 stale_cleanups=0 loads=88621 lookups=635537 bpfHits=192227 modHits=316312 restarts=86 reloads=128 
+15:53:47 run 4 rc=0 stale_cleanups=0 loads=89315 lookups=630122 bpfHits=190211 modHits=313766 restarts=80 reloads=131 
+15:54:13 run 5 rc=0 stale_cleanups=0 loads=86577 lookups=658247 bpfHits=201007 modHits=327605 restarts=84 reloads=162 
+15:54:39 run 6 rc=0 stale_cleanups=0 loads=84720 lookups=672514 bpfHits=205074 modHits=334754 restarts=82 reloads=135 
+15:55:06 run 7 rc=0 stale_cleanups=0 loads=85438 lookups=668157 bpfHits=203721 modHits=332536 restarts=82 reloads=116 
+15:55:32 run 8 rc=0 stale_cleanups=0 loads=84353 lookups=678781 bpfHits=207601 modHits=337614 restarts=82 reloads=150 
+15:55:58 run 9 rc=0 stale_cleanups=0 loads=86930 lookups=686514 bpfHits=209116 modHits=341647 restarts=87 reloads=136 
+15:56:25 run 10 rc=0 stale_cleanups=0 loads=86630 lookups=672612 bpfHits=205685 modHits=334091 restarts=89 reloads=111 
+15:56:51 run 11 rc=0 stale_cleanups=0 loads=85201 lookups=697289 bpfHits=212736 modHits=346623 restarts=86 reloads=125 
+15:57:17 run 12 rc=0 stale_cleanups=0 loads=84899 lookups=691595 bpfHits=211263 modHits=344031 restarts=88 reloads=137 
+15:57:43 run 13 rc=0 stale_cleanups=0 loads=86261 lookups=639352 bpfHits=195802 modHits=317393 restarts=89 reloads=139 
+15:58:10 run 14 rc=0 stale_cleanups=0 loads=86993 lookups=672955 bpfHits=205010 modHits=335384 restarts=84 reloads=160 
+15:58:36 run 15 rc=0 stale_cleanups=0 loads=87195 lookups=675152 bpfHits=205923 modHits=336496 restarts=87 reloads=129 
+15:59:02 run 16 rc=0 stale_cleanups=0 loads=89140 lookups=681299 bpfHits=207690 modHits=338794 restarts=84 reloads=147 
+15:59:28 run 17 rc=0 stale_cleanups=0 loads=87906 lookups=667438 bpfHits=203575 modHits=332169 restarts=87 reloads=148 
+15:59:54 run 18 rc=0 stale_cleanups=0 loads=88777 lookups=678719 bpfHits=207798 modHits=337619 restarts=82 reloads=108 
+16:00:21 run 19 rc=0 stale_cleanups=0 loads=86685 lookups=671400 bpfHits=205376 modHits=334219 restarts=84 reloads=128 
+done fails=0/20 stale_cleanups=0

@@ -1,0 +1,29 @@
+// Trace cilium/ebpf FD cleanups in an unpatched test binary.
+// Usage: bpftrace cleanuptrace.bt <test binary>
+//
+// sys.newFD.func1 is the runtime.AddCleanup closure that does
+// unix.Close(raw) when an FD is garbage collected without Close. The stress
+// tests never leak an FD (every one is closed explicitly), so each call is
+// a stale cleanup: a second close of a number the FD already released.
+// For the close that follows, print what currently holds that number.
+uprobe:$1:"github.com/cilium/ebpf/internal/sys.newFD.func1" {
+  $fd = (int64)reg("ax");   // Go ABIInternal: first int arg in RAX
+  @cleanups = count();
+  @pending[tid] = $fd;
+  printf("FD_CLEANUP %s pid=%d tid=%d raw=%d\n%s", strftime("%H:%M:%S.%f", nsecs), pid, tid, $fd, ustack(perf, 12));
+}
+tracepoint:raw_syscalls:sys_enter /args.id == 3 && has_key(@pending, tid)/ {
+  $fd = (int64)args.args[0];
+  $fdt = curtask->files->fdt;
+  if ($fd >= 0 && $fd < (int64)$fdt->max_fds) {
+    $f = (struct file *)*($fdt->fd + $fd);
+    if ($f != 0) {
+      printf("  close(%d) from the cleanup hits a live file: name=%s\n\n", $fd, str($f->f_path.dentry->d_name.name));
+      @hit_live = count();
+    } else {
+      printf("  close(%d) from the cleanup: number not open (returns EBADF)\n\n", $fd);
+      @hit_free = count();
+    }
+  }
+  delete(@pending[tid]);
+}

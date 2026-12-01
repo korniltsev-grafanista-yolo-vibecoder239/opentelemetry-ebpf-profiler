@@ -1,0 +1,6 @@
+# go1.27.4 linux/amd64, GOMAXPROCS=2, 1 closer + 1 runtime.GC() loop, 90 s each
+fix=false closes=144288268 cleanups_run=1 stale_cleanups_after_disown=1
+fix=true closes=139655014 cleanups_run=0 stale_cleanups_after_disown=0
+# earlier run: GOMAXPROCS=3, 2 closers + 1 runtime.GC() loop, 20 s each
+fix=false closes=61694388 cleanups_run=3 stale_cleanups_after_disown=3
+fix=true closes=61490047 cleanups_run=0 stale_cleanups_after_disown=0

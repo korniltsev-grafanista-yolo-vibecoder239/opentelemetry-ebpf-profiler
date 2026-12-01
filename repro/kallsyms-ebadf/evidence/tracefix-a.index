@@ -1,0 +1,11 @@
+15:22:32 run 0 rc=0 stale_cleanups=0 mapCloses=3735424 progScans=813 gcs=6748 opens=941466 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:23:02 run 1 rc=0 stale_cleanups=0 mapCloses=3807312 progScans=1052 gcs=7184 opens=953420 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:23:32 run 2 rc=0 stale_cleanups=0 mapCloses=3772982 progScans=1056 gcs=7536 opens=947787 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:24:02 run 3 rc=0 stale_cleanups=0 mapCloses=3633810 progScans=799 gcs=6911 opens=925866 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:24:32 run 4 rc=0 stale_cleanups=0 mapCloses=3524429 progScans=797 gcs=6500 opens=882425 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:25:02 run 5 rc=0 stale_cleanups=0 mapCloses=3614210 progScans=836 gcs=6992 opens=931752 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:25:32 run 6 rc=0 stale_cleanups=0 mapCloses=3634586 progScans=816 gcs=7353 opens=941292 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:26:02 run 7 rc=0 stale_cleanups=0 mapCloses=3722865 progScans=888 gcs=7383 opens=942571 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:26:33 run 8 rc=0 stale_cleanups=0 mapCloses=3642020 progScans=827 gcs=7123 opens=932261 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:27:03 run 9 rc=0 stale_cleanups=0 mapCloses=3629489 progScans=824 gcs=7281 opens=940993 victimEBADF=0 victimOther=0 closerEBADF=0 
+done fails=0/10 stale_cleanups=0

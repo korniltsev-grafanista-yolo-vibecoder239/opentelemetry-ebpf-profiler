@@ -1,0 +1,11 @@
+15:47:00 run 0 rc=0 stale_cleanups=0 mapCloses=3533716 progScans=1021 gcs=6345 opens=917559 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:47:30 run 1 rc=0 stale_cleanups=0 mapCloses=3541813 progScans=1014 gcs=6190 opens=909079 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:48:00 run 2 rc=1 stale_cleanups=0 bad file descriptor mapCloses=3489530 progScans=1018 gcs=6402 opens=905110 victimEBADF=1 victimOther=0 closerEBADF=0 
+15:48:31 run 3 rc=0 stale_cleanups=0 mapCloses=3658680 progScans=991 gcs=6053 opens=920035 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:49:01 run 4 rc=0 stale_cleanups=0 mapCloses=3521725 progScans=989 gcs=6099 opens=887281 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:49:31 run 5 rc=0 stale_cleanups=0 mapCloses=3692383 progScans=988 gcs=6362 opens=918566 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:50:01 run 6 rc=0 stale_cleanups=0 mapCloses=3605860 progScans=998 gcs=6310 opens=912957 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:50:31 run 7 rc=0 stale_cleanups=0 mapCloses=3753885 progScans=1016 gcs=7095 opens=944666 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:51:01 run 8 rc=0 stale_cleanups=0 mapCloses=3743627 progScans=1043 gcs=6568 opens=929859 victimEBADF=0 victimOther=0 closerEBADF=0 
+15:51:31 run 9 rc=0 stale_cleanups=0 mapCloses=3711884 progScans=1041 gcs=6510 opens=923886 victimEBADF=0 victimOther=0 closerEBADF=0 
+done fails=1/10 stale_cleanups=0

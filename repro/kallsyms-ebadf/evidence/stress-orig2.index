@@ -1,0 +1,71 @@
+16:01:21 run 0 rc=0 stale_cleanups=0 loads=86835 lookups=663781 bpfHits=202604 modHits=329750 restarts=76 reloads=122 
+16:01:47 run 1 rc=0 stale_cleanups=0 loads=88331 lookups=665541 bpfHits=203493 modHits=331596 restarts=86 reloads=149 
+16:02:13 run 2 rc=0 stale_cleanups=0 loads=96366 lookups=692266 bpfHits=206237 modHits=344202 restarts=83 reloads=157 
+16:02:40 run 3 rc=0 stale_cleanups=0 loads=92348 lookups=700885 bpfHits=211059 modHits=348528 restarts=91 reloads=138 
+16:03:06 run 4 rc=0 stale_cleanups=0 loads=89747 lookups=738336 bpfHits=225675 modHits=366860 restarts=84 reloads=118 
+16:03:32 run 5 rc=0 stale_cleanups=0 loads=93336 lookups=698026 bpfHits=211825 modHits=347411 restarts=81 reloads=150 
+16:03:58 run 6 rc=0 stale_cleanups=0 loads=92090 lookups=725951 bpfHits=217246 modHits=361471 restarts=82 reloads=136 
+16:04:24 run 7 rc=0 stale_cleanups=0 loads=90551 lookups=722062 bpfHits=220454 modHits=358550 restarts=83 reloads=148 
+16:04:51 run 8 rc=0 stale_cleanups=0 loads=92287 lookups=741542 bpfHits=225823 modHits=369005 restarts=82 reloads=144 
+16:05:17 run 9 rc=0 stale_cleanups=0 loads=89564 lookups=738018 bpfHits=224909 modHits=366594 restarts=92 reloads=151 
+16:05:43 run 10 rc=0 stale_cleanups=0 loads=91725 lookups=712381 bpfHits=213744 modHits=354501 restarts=84 reloads=126 
+16:06:10 run 11 rc=0 stale_cleanups=0 loads=89834 lookups=714549 bpfHits=217696 modHits=355869 restarts=89 reloads=140 
+16:06:36 run 12 rc=0 stale_cleanups=0 loads=88913 lookups=701543 bpfHits=213713 modHits=348997 restarts=88 reloads=132 
+16:07:02 run 13 rc=0 stale_cleanups=0 loads=89198 lookups=688730 bpfHits=209582 modHits=342695 restarts=83 reloads=153 
+16:07:28 run 14 rc=0 stale_cleanups=0 loads=89936 lookups=701190 bpfHits=213781 modHits=348760 restarts=84 reloads=127 
+16:07:55 run 15 rc=0 stale_cleanups=0 loads=87994 lookups=713502 bpfHits=217871 modHits=354304 restarts=82 reloads=163 
+16:08:21 run 16 rc=0 stale_cleanups=0 loads=90383 lookups=694743 bpfHits=211949 modHits=345106 restarts=83 reloads=152 
+16:08:47 run 17 rc=0 stale_cleanups=0 loads=88960 lookups=677774 bpfHits=206313 modHits=336829 restarts=78 reloads=123 
+16:09:13 run 18 rc=0 stale_cleanups=0 loads=86043 lookups=691952 bpfHits=210977 modHits=344288 restarts=79 reloads=151 
+16:09:40 run 19 rc=0 stale_cleanups=0 loads=87946 lookups=711603 bpfHits=216678 modHits=354592 restarts=86 reloads=152 
+16:10:06 run 20 rc=0 stale_cleanups=0 loads=87920 lookups=661025 bpfHits=201065 modHits=329506 restarts=86 reloads=124 
+16:10:32 run 21 rc=0 stale_cleanups=0 loads=89154 lookups=668527 bpfHits=204119 modHits=332677 restarts=86 reloads=134 
+16:10:58 run 22 rc=0 stale_cleanups=0 loads=85250 lookups=658733 bpfHits=201240 modHits=326842 restarts=84 reloads=126 
+16:11:25 run 23 rc=0 stale_cleanups=0 loads=89220 lookups=671448 bpfHits=204677 modHits=334083 restarts=84 reloads=146 
+16:11:51 run 24 rc=0 stale_cleanups=0 loads=83591 lookups=625706 bpfHits=190646 modHits=311675 restarts=80 reloads=146 
+16:12:17 run 25 rc=0 stale_cleanups=0 loads=83391 lookups=636374 bpfHits=194276 modHits=316452 restarts=88 reloads=115 
+16:12:44 run 26 rc=0 stale_cleanups=0 loads=89248 lookups=664488 bpfHits=202112 modHits=330182 restarts=79 reloads=123 
+16:13:10 run 27 rc=0 stale_cleanups=0 loads=88535 lookups=678392 bpfHits=206168 modHits=337055 restarts=81 reloads=114 
+16:13:36 run 28 rc=0 stale_cleanups=0 loads=85079 lookups=652216 bpfHits=199781 modHits=324085 restarts=88 reloads=125 
+16:14:03 run 29 rc=0 stale_cleanups=0 loads=84498 lookups=659915 bpfHits=200884 modHits=328885 restarts=80 reloads=138 
+16:14:29 run 30 rc=0 stale_cleanups=0 loads=84828 lookups=682234 bpfHits=207901 modHits=339396 restarts=83 reloads=135 
+16:14:55 run 31 rc=0 stale_cleanups=0 loads=85162 lookups=679787 bpfHits=208295 modHits=337774 restarts=85 reloads=169 
+16:15:22 run 32 rc=0 stale_cleanups=0 loads=84348 lookups=660283 bpfHits=201460 modHits=329259 restarts=79 reloads=119 
+16:15:22 load 27.48, waiting
+16:16:18 run 33 rc=0 stale_cleanups=0 loads=88283 lookups=665911 bpfHits=204148 modHits=331555 restarts=88 reloads=141 
+16:16:18 load 25.72, waiting
+16:17:14 run 34 rc=0 stale_cleanups=0 loads=74098 lookups=669921 bpfHits=217233 modHits=333119 restarts=83 reloads=155 
+16:17:14 load 49.98, waiting
+16:17:44 load 31.91, waiting
+16:18:40 run 35 rc=0 stale_cleanups=0 loads=75272 lookups=686470 bpfHits=222697 modHits=341606 restarts=79 reloads=115 
+16:19:07 run 36 rc=0 stale_cleanups=0 loads=74207 lookups=685359 bpfHits=222824 modHits=341198 restarts=80 reloads=140 
+16:19:33 run 37 rc=0 stale_cleanups=0 loads=76344 lookups=637624 bpfHits=204570 modHits=316780 restarts=82 reloads=134 
+16:19:59 run 38 rc=0 stale_cleanups=0 loads=75557 lookups=661667 bpfHits=215142 modHits=328863 restarts=77 reloads=147 
+16:20:25 run 39 rc=0 stale_cleanups=0 loads=74779 lookups=670616 bpfHits=218685 modHits=333258 restarts=80 reloads=137 
+16:20:52 run 40 rc=0 stale_cleanups=0 loads=80448 lookups=614679 bpfHits=197159 modHits=305840 restarts=72 reloads=139 
+16:21:18 run 41 rc=0 stale_cleanups=0 loads=73366 lookups=621774 bpfHits=209497 modHits=309797 restarts=80 reloads=138 
+16:21:44 run 42 rc=0 stale_cleanups=0 loads=65515 lookups=657354 bpfHits=224563 modHits=326658 restarts=83 reloads=130 
+16:22:11 run 43 rc=0 stale_cleanups=0 loads=65031 lookups=652021 bpfHits=221397 modHits=325223 restarts=78 reloads=112 
+16:22:37 run 44 rc=0 stale_cleanups=0 loads=65786 lookups=671482 bpfHits=229261 modHits=333898 restarts=82 reloads=126 
+16:23:03 run 45 rc=0 stale_cleanups=0 loads=68645 lookups=631451 bpfHits=214109 modHits=314629 restarts=82 reloads=117 
+16:23:29 run 46 rc=0 stale_cleanups=0 loads=68883 lookups=588071 bpfHits=198655 modHits=293184 restarts=75 reloads=115 
+16:23:29 load 25.38, waiting
+16:24:25 run 47 rc=0 stale_cleanups=0 loads=67095 lookups=632078 bpfHits=214889 modHits=314447 restarts=77 reloads=133 
+16:24:51 run 48 rc=0 stale_cleanups=0 loads=69794 lookups=614795 bpfHits=208759 modHits=305793 restarts=82 reloads=117 
+16:25:18 run 49 rc=0 stale_cleanups=0 loads=69817 lookups=636955 bpfHits=216382 modHits=317375 restarts=80 reloads=114 
+16:25:18 load 25.44, waiting
+16:26:14 run 50 rc=0 stale_cleanups=0 loads=64447 lookups=615495 bpfHits=223861 modHits=306287 restarts=74 reloads=142 
+16:26:40 run 51 rc=0 stale_cleanups=0 loads=59897 lookups=619856 bpfHits=225554 modHits=308442 restarts=71 reloads=120 
+16:26:40 load 25.67, waiting
+16:27:37 run 52 rc=0 stale_cleanups=0 loads=58167 lookups=614884 bpfHits=224764 modHits=305473 restarts=77 reloads=130 
+16:28:03 run 53 rc=0 stale_cleanups=0 loads=57391 lookups=629454 bpfHits=229896 modHits=313600 restarts=80 reloads=136 
+16:28:03 load 26.03, waiting
+16:28:59 run 54 rc=0 stale_cleanups=0 loads=60300 lookups=612151 bpfHits=223526 modHits=304440 restarts=81 reloads=117 
+16:29:25 run 55 rc=0 stale_cleanups=0 loads=59178 lookups=614126 bpfHits=223579 modHits=305991 restarts=78 reloads=115 
+16:29:25 load 28.27, waiting
+16:30:22 run 56 rc=0 stale_cleanups=0 loads=57868 lookups=606638 bpfHits=221680 modHits=302028 restarts=79 reloads=142 
+16:30:48 run 57 rc=0 stale_cleanups=0 loads=62517 lookups=593130 bpfHits=215057 modHits=295511 restarts=71 reloads=146 
+16:31:14 run 58 rc=0 stale_cleanups=0 loads=61145 lookups=595226 bpfHits=216565 modHits=296480 restarts=76 reloads=112 
+16:31:14 load 25.76, waiting
+16:32:10 run 59 rc=0 stale_cleanups=0 loads=59427 lookups=616719 bpfHits=224650 modHits=307615 restarts=78 reloads=129 
+done fails=0/60 stale_cleanups=0

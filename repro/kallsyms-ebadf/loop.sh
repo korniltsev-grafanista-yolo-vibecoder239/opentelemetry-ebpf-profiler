@@ -5,7 +5,9 @@
 #        sudo loop.sh 20 norace.trace RHDisown          (focused, instrumented)
 # Env knobs passed to the test: GOGC GOMAXPROCS RH_DUR RH_PROGS RH_READERS
 #   RH_CLOSERS RH_SCANNERS RH_VICTIMS RH_GCLOOP
-# Set BPFTRACE=1 to also run fdtrace.bt (foreign/double close tracer).
+# Set CLEANUPTRACE=1 to run cleanuptrace.bt (uprobe on the cilium FD cleanup
+# closure of $BIN; works on unpatched binaries). BPFTRACE=1 runs fdtrace.bt,
+# which drops events at the close rate of RHDisown; use it only for RHStressKallsyms.
 set -u
 HERE=$(cd "$(dirname "$0")" && pwd)
 ROOT=$(cd "$HERE/../.." && pwd)
@@ -17,6 +19,9 @@ export GOGC=${GOGC:-20} GOMAXPROCS=${GOMAXPROCS:-4} RH_DUR=${RH_DUR:-25s} RH_PRO
 env | grep -E '^(GOGC|GOMAXPROCS|RH_)' | sort | tr '\n' ' ' > "$OUT/params"; echo "bin=$BINV test=$TESTRE N=$N" >> "$OUT/params"
 if [ -n "${BPFTRACE:-}" ]; then
   bpftrace "$HERE/fdtrace.bt" > "$OUT/trace.log" 2>&1 &
+  BT=$!; echo $BT > "$OUT/bpftrace.pid"; sleep 5
+elif [ -n "${CLEANUPTRACE:-}" ]; then
+  bpftrace "$HERE/cleanuptrace.bt" "$BIN" > "$OUT/cleanuptrace.log" 2>&1 &
   BT=$!; echo $BT > "$OUT/bpftrace.pid"; sleep 5
 fi
 cd "$ROOT/kallsyms"

@@ -1,0 +1,5 @@
+=== RUN   TestRHStressKallsyms
+    ks_rhstress_test.go:136: loadKallsyms: error scanning /proc/kallsyms: read /proc/kallsyms: bad file descriptor
+    ks_rhstress_test.go:201: loads=8248 lookups=86186 bpfHits=29385 modHits=42931 restarts=36 reloads=22
+--- FAIL: TestRHStressKallsyms (25.24s)
+FAIL

@@ -1,0 +1,1 @@
+GOGC=20 GOMAXPROCS=4 RH_DUR=25s RH_PROGS=200 RH_READERS=2 bin=race.orig test=RHStressKallsyms N=20

@@ -1,0 +1,51 @@
+Attached 2 probes
+FD_CLEANUP 16:08:07.410294 pid=22838 tid=24095 raw=8
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+  close(8) from the cleanup hits a live file: name=bpf-prog
+
+FD_CLEANUP 16:12:33.242485 pid=737805 tid=740054 raw=201
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+  close(201) from the cleanup hits a live file: name=bpf-prog
+
+FD_CLEANUP 16:15:06.701605 pid=1261942 tid=1263887 raw=234
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+  close(234) from the cleanup hits a live file: name=bpf-prog
+
+FD_CLEANUP 16:24:07.138594 pid=2334113 tid=2339074 raw=210
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+  close(210) from the cleanup hits a live file: name=bpf-prog
+
+FD_CLEANUP 16:26:24.420018 pid=2614333 tid=2615182 raw=9
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+FD_CLEANUP 16:26:24.422369 pid=2614333 tid=2615182 raw=9
+
+	7db7c0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	7db845 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	4607ff runtime.runCleanups+319 
+	4cbf21 runtime.goexit.abi0+1 
+  close(9) from the cleanup hits a live file: name=bpf-prog
+
+
+
+@cleanups: 6
+@hit_live: 5

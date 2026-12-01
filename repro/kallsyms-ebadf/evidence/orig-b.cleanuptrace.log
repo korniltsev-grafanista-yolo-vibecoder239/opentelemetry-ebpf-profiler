@@ -1,0 +1,38 @@
+Attached 2 probes
+FD_CLEANUP 15:47:57.487191 pid=3717249 tid=3717273 raw=207
+
+	64d1e0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	64d245 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	42ae14 runtime.runCleanups+212 
+	494221 runtime.goexit.abi0+1 
+  close(207) from the cleanup hits a live file: name=bpf-prog
+
+FD_CLEANUP 15:48:28.189187 pid=3730933 tid=3732787 raw=206
+
+	64d1e0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	64d245 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	42ae14 runtime.runCleanups+212 
+	494221 runtime.goexit.abi0+1 
+  close(206) from the cleanup: number not open (returns EBADF)
+
+FD_CLEANUP 15:48:38.101296 pid=3747387 tid=3747391 raw=209
+
+	64d1e0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	64d245 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	42ae14 runtime.runCleanups+212 
+	494221 runtime.goexit.abi0+1 
+FD_CLEANUP 15:48:38.101429 pid=3747387 tid=3747404 raw=209
+
+	64d1e0 github.com/cilium/ebpf/internal/sys.newFD.func1+0 
+	64d245 runtime.AddCleanup[go.shape.struct { github.com/cilium/ebpf/internal/sys.raw int; github.com/cilium/ebpf/internal/sys.cleanup runtime.Cleanup },go.shape.int].func1+37 
+	42ae14 runtime.runCleanups+212 
+	494221 runtime.goexit.abi0+1 
+  close(209) from the cleanup hits a live file: name=206
+
+  close(207) from the cleanup hits a live file: name=bpf-map
+
+
+
+@cleanups: 4
+@hit_free: 1
+@hit_live: 3

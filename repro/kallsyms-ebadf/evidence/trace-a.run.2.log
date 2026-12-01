@@ -1,0 +1,5 @@
+=== RUN   TestRHDisownCleanupRace
+RH_STALE_CLEANUP n=1 raw=206: FD cleanup ran after Disown
+    ks_rhstress_test.go:311: mapCloses=3242539 progScans=733 gcs=4818 opens=813387 victimEBADF=0 victimOther=0 closerEBADF=0
+--- PASS: TestRHDisownCleanupRace (30.00s)
+PASS
