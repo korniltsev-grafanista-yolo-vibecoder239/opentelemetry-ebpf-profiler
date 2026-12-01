@@ -1,0 +1,78 @@
+metric_record_taken_over 81
+metric_record_busy       3
+prepare                  610716
+overlap                  82
+send                     608138
+foreign                  0
+origin_mismatch          0
+migrated                 0
+overlap_young            82
+no_owner                 0
+send_by_origin           {2: 475396, 3: 132778}
+prepare_by_origin        {2: 475498, 3: 135280}
+foreign_by_sender_origin {}
+foreign_by_record_origin {}
+overlap_by_new_origin    {3: 82}
+overlap_by_inflight_origin {2: 82}
+events recorded: 83
+foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=363us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=331us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=347us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=332us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=331us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=335us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=352us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=345us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=329us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=340us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=335us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=353us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=344us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=336us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=327us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=329us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=332us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=351us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=330us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=353us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=329us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=369us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=343us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=341us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=335us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=343us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=339us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=654us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=339us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=334us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=352us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=329us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=339us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=327us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=352us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=357us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=344us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=342us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=330us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=351us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=346us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=338us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=335us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=338us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=326us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=323us
+OVERLAP cpu=13 new_tid=3380680 new_origin=3 inflight_tid=3380737 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=330us

@@ -1,0 +1,77 @@
+metric_record_taken_over 0
+prepare                  632025
+overlap                  133
+send                     621644
+foreign                  137
+origin_mismatch          1
+migrated                 0
+overlap_young            133
+no_owner                 0
+send_by_origin           {2: 481445, 3: 140218}
+prepare_by_origin        {2: 481600, 3: 150464}
+foreign_by_sender_origin {2: 137}
+foreign_by_record_origin {3: 137}
+overlap_by_new_origin    {3: 133}
+overlap_by_inflight_origin {2: 133}
+events recorded: 270
+foreign sends logged: 137, decoder rejects: 124, decoder accepts (silent): 13
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=330us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=341us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=348us | record: tid=3217364 origin=3 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=326us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=338us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=350us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=340us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=356us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=341us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=353us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=347us | record: tid=3217364 origin=3 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=350us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=152 golang=152 thread=0 vend=152 frames=7 malformed=0
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=339us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=350us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=325us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=338us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=331us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=345us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=3us | record: tid=3217364 origin=3 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=344us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=355us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=332us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=344us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=330us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=342us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=347us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=359us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=152 golang=152 thread=0 vend=152 frames=7 malformed=0
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=342us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=354us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=338us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=355us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=354us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=370us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 frames=8 malformed=1
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=2us | record: tid=3217364 origin=3 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=325us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=339us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=331us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=365us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=337us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=350us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=326us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=338us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=176 golang=152 thread=0 vend=176 frames=9 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=332us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=347us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=336us
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=327us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=361us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=338us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=350us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=365us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=383us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=328us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=342us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=326us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=341us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=372us
+FOREIGN_SEND cpu=13 sender_tid=3217368 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=411us | record: tid=3217364 origin=3 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 frames=8 malformed=1
+OVERLAP cpu=13 new_tid=3217364 new_origin=3 inflight_tid=3217368 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=326us

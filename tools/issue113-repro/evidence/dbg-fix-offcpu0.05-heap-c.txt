@@ -1,0 +1,27 @@
+metric_record_taken_over 19
+metric_record_busy       1
+prepare                  555936
+overlap                  9
+send                     552454
+foreign                  0
+origin_mismatch          0
+migrated                 0
+overlap_young            9
+no_owner                 0
+send_by_origin           {2: 63412, 3: 489066}
+prepare_by_origin        {2: 66884, 3: 489099}
+foreign_by_sender_origin {}
+foreign_by_record_origin {}
+overlap_by_new_origin    {2: 9}
+overlap_by_inflight_origin {3: 9}
+events recorded: 9
+foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=34us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=48us
+OVERLAP cpu=13 new_tid=3308083 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=24us
+OVERLAP cpu=13 new_tid=96 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=26us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=24us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=40us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=24us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=33us
+OVERLAP cpu=13 new_tid=3308344 new_origin=2 inflight_tid=3308345 inflight_origin=3 inflight_prepared_on_cpu=13 inflight_age=23us

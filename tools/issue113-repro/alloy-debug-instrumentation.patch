@@ -1,0 +1,316 @@
+--- a/support/ebpf/tracemgmt.h
++++ b/support/ebpf/tracemgmt.h
+@@ -8,6 +8,7 @@
+ #include "extmaps.h"
+ #include "frametypes.h"
+ #include "types.h"
++#include "issue113_debug.h"
+ 
+ #if defined(TESTING_COREDUMP)
+ 
+@@ -725,6 +726,7 @@
+ // Send a trace to userspace via the `trace_events` ringbuffer.
+ static inline EBPF_INLINE void send_trace(UNUSED void *ctx, Trace *trace)
+ {
++  dbg113_on_send(trace);
+   // Explicitly clamp frame_data_len for the verifier. In production the value
+   // is always within bounds, but when send_trace is inlined into the same
+   // program as push_frame (e.g. the integration test), the verifier cannot
+@@ -1201,6 +1203,7 @@
+   if (bpf_get_current_comm(&(trace->comm), sizeof(trace->comm)) < 0) {
+     increment_metric(metricID_ErrBPFCurrentComm);
+   }
++  dbg113_on_prepare(origin);
+ 
+   // Capture kernel stack and push each frame into frame_data.
+   push_kernel_frames(ctx, trace);
+--- a/support/ebpf/interpreter_dispatcher.ebpf.c
++++ b/support/ebpf/interpreter_dispatcher.ebpf.c
+@@ -30,6 +30,13 @@
+   __uint(max_entries, 1);
+ } per_cpu_records_kp SEC(".maps");
+ 
++// Issue 113 debug maps, see issue113_debug.h.
++struct dbg113_ctr_t dbg113_ctr SEC(".maps");
++struct dbg113_own_t dbg113_own SEC(".maps");
++struct dbg113_infl_t dbg113_infl SEC(".maps");
++struct dbg113_evt_t dbg113_evt SEC(".maps");
++struct dbg113_idx_t dbg113_idx SEC(".maps");
++
+ // metrics maps metric ID to a value
+ struct metrics_t {
+   __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
+--- a/support/ebpf/issue113_debug.h
++++ b/support/ebpf/issue113_debug.h
+@@ -0,0 +1,239 @@
++// Debug instrumentation for issue 113 (shared probe scratch record), pyroscope_alloy port.
++// Not for production builds: see tools/issue113-repro/README.md.
++//
++// It answers, from inside the kernel:
++//  - does a probe program find the per-CPU record of the probe path in use by
++//    another task's unwind when it calls prepare_trace (overlap)?
++//  - does a program send a record that was prepared by another task
++//    (trace->tid != current tid) or another origin (foreign send)?
++// Every foreign send is logged with the record's section ends, so that
++// dbgdump.py can tell which of them the userspace decoder rejects.
++// Perf-sampling traces (origin 1) use a different record and are ignored.
++#pragma once
++
++#define DBG113_ORIGIN_SAMPLING 1
++#define DBG113_MAX_EVENTS      16384
++
++enum {
++  DBG113_PREPARE = 0,      // prepare_trace on the probe path
++  DBG113_OVERLAP,          // prepare found another task's unwind in flight
++  DBG113_SEND,             // send_trace on the probe path
++  DBG113_FOREIGN,          // sent record prepared by another task (tid mismatch)
++  DBG113_UNUSED4,
++  DBG113_UNUSED5,
++  DBG113_UNUSED6,
++  DBG113_ORIGIN_MISMATCH,  // tid matches but record origin != sender origin
++  DBG113_MIGRATED,         // send on another CPU than this task's prepare
++  DBG113_OVERLAP_YOUNG,    // overlap where the in-flight owner prepared < 20 ms ago
++  DBG113_NO_OWNER,         // send without an owner entry for the current task
++  DBG113_IDX_SEND_ORIGIN       = 16, // + record origin: sends
++  DBG113_IDX_PREP_ORIGIN       = 32, // + origin: prepares
++  DBG113_IDX_FOREIGN_SENDER    = 48, // + origin of the sending task's own prepare
++  DBG113_IDX_FOREIGN_RECORD    = 64, // + origin found in the sent record
++  DBG113_IDX_OVERLAP_NEW       = 80, // + origin of the program entering prepare
++  DBG113_IDX_OVERLAP_INFLIGHT  = 96, // + origin of the in-flight unwind
++  DBG113_NUM_COUNTERS          = 128,
++};
++
++typedef struct Dbg113Owner {
++  u64 pid_tgid;
++  u64 ts;
++  u32 cpu;
++  u16 origin;
++  u16 pad;
++} Dbg113Owner;
++
++typedef struct Dbg113Event {
++  u64 ts;
++  u64 owner_ts;   // prepare time of the sending task (kind 1) / in-flight owner (kind 2)
++  u32 kind;       // 1 = foreign send, 2 = overlap at prepare
++  u32 cpu;
++  u32 owner_cpu;
++  u32 cur_tid;
++  u32 rec_tid;    // kind 1: tid in the sent record; kind 2: in-flight owner tid
++  u16 my_origin;
++  u16 rec_origin;
++  u16 ctx_end;
++  u16 kern_end;
++  u16 frame_end;
++  u16 golang_end;
++  u16 thread_end;
++  u16 var_end;
++  u16 num_frames;
++  u16 pad;
++} Dbg113Event;
++
++struct dbg113_ctr_t {
++  __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
++  __type(key, u32);
++  __type(value, u64);
++  __uint(max_entries, DBG113_NUM_COUNTERS);
++};
++struct dbg113_own_t {
++  __uint(type, BPF_MAP_TYPE_LRU_HASH);
++  __type(key, u64);
++  __type(value, Dbg113Owner);
++  __uint(max_entries, 65536);
++};
++struct dbg113_infl_t {
++  __uint(type, BPF_MAP_TYPE_PERCPU_ARRAY);
++  __type(key, u32);
++  __type(value, Dbg113Owner);
++  __uint(max_entries, 1);
++};
++struct dbg113_evt_t {
++  __uint(type, BPF_MAP_TYPE_ARRAY);
++  __type(key, u32);
++  __type(value, Dbg113Event);
++  __uint(max_entries, DBG113_MAX_EVENTS);
++};
++struct dbg113_idx_t {
++  __uint(type, BPF_MAP_TYPE_ARRAY);
++  __type(key, u32);
++  __type(value, u64);
++  __uint(max_entries, 1);
++};
++
++extern struct dbg113_ctr_t dbg113_ctr;
++extern struct dbg113_own_t dbg113_own;
++extern struct dbg113_infl_t dbg113_infl;
++extern struct dbg113_evt_t dbg113_evt;
++extern struct dbg113_idx_t dbg113_idx;
++
++static inline EBPF_INLINE void dbg113_inc(u32 idx)
++{
++  u64 *c = bpf_map_lookup_elem(&dbg113_ctr, &idx);
++  if (c)
++    *c += 1;
++}
++
++static inline EBPF_INLINE Dbg113Event *dbg113_new_event(void)
++{
++  u32 zero = 0;
++  u64 *idx = bpf_map_lookup_elem(&dbg113_idx, &zero);
++  if (!idx)
++    return NULL;
++  // -mcpu=v2 has no fetch-and-add with result; a lost slot under a race is fine here.
++  u64 n = *idx;
++  *idx  = n + 1;
++  if (n >= DBG113_MAX_EVENTS)
++    return NULL;
++  u32 key = (u32)n;
++  return bpf_map_lookup_elem(&dbg113_evt, &key);
++}
++
++// Called by prepare_trace after the record was reset and the header filled in.
++static inline EBPF_INLINE void dbg113_on_prepare(u16 origin)
++{
++  if (origin == DBG113_ORIGIN_SAMPLING)
++    return;
++  u64 pid_tgid = bpf_get_current_pid_tgid();
++  u64 now      = bpf_ktime_get_ns();
++  u32 cpu      = bpf_get_smp_processor_id();
++  u32 zero     = 0;
++
++  dbg113_inc(DBG113_PREPARE);
++  dbg113_inc(DBG113_IDX_PREP_ORIGIN + (origin & 15));
++
++  Dbg113Owner *infl = bpf_map_lookup_elem(&dbg113_infl, &zero);
++  if (infl) {
++    if (infl->pid_tgid != 0 && infl->pid_tgid != pid_tgid) {
++      dbg113_inc(DBG113_OVERLAP);
++      dbg113_inc(DBG113_IDX_OVERLAP_NEW + (origin & 15));
++      dbg113_inc(DBG113_IDX_OVERLAP_INFLIGHT + (infl->origin & 15));
++      if (now - infl->ts < 20000000ULL) {
++        dbg113_inc(DBG113_OVERLAP_YOUNG);
++        Dbg113Event *ev = dbg113_new_event();
++        if (ev) {
++          ev->ts         = now;
++          ev->owner_ts   = infl->ts;
++          ev->kind       = 2;
++          ev->cpu        = cpu;
++          ev->owner_cpu  = infl->cpu;
++          ev->cur_tid    = (u32)pid_tgid;
++          ev->rec_tid    = (u32)infl->pid_tgid;
++          ev->my_origin  = origin;
++          ev->rec_origin = infl->origin;
++        }
++      }
++    }
++    infl->pid_tgid = pid_tgid;
++    infl->ts       = now;
++    infl->cpu      = cpu;
++    infl->origin   = origin;
++  }
++
++  Dbg113Owner own = {.pid_tgid = pid_tgid, .ts = now, .cpu = cpu, .origin = origin};
++  bpf_map_update_elem(&dbg113_own, &pid_tgid, &own, BPF_ANY);
++}
++
++// Called when an unwind ends without send_trace.
++static inline EBPF_INLINE void dbg113_on_abandon(void)
++{
++  u32 zero      = 0;
++  u64 pid_tgid  = bpf_get_current_pid_tgid();
++  Dbg113Owner *infl = bpf_map_lookup_elem(&dbg113_infl, &zero);
++  if (infl && infl->pid_tgid == pid_tgid)
++    infl->pid_tgid = 0;
++}
++
++// Called by send_trace before the record is copied to the ring buffer.
++static inline EBPF_INLINE void dbg113_on_send(const Trace *trace)
++{
++  if (trace->origin == DBG113_ORIGIN_SAMPLING)
++    return;
++  u64 pid_tgid = bpf_get_current_pid_tgid();
++  u32 cpu      = bpf_get_smp_processor_id();
++  u64 now      = bpf_ktime_get_ns();
++  u32 zero     = 0;
++
++  dbg113_inc(DBG113_SEND);
++  dbg113_inc(DBG113_IDX_SEND_ORIGIN + (trace->origin & 15));
++
++  Dbg113Owner *infl = bpf_map_lookup_elem(&dbg113_infl, &zero);
++  if (infl && infl->pid_tgid == pid_tgid)
++    infl->pid_tgid = 0;
++
++  Dbg113Owner *own = bpf_map_lookup_elem(&dbg113_own, &pid_tgid);
++  u16 my_origin    = 0;
++  u64 own_ts       = 0;
++  u32 own_cpu      = 0;
++  if (own) {
++    my_origin = own->origin;
++    own_ts    = own->ts;
++    own_cpu   = own->cpu;
++    if (own->cpu != cpu)
++      dbg113_inc(DBG113_MIGRATED);
++  } else {
++    dbg113_inc(DBG113_NO_OWNER);
++  }
++
++  bool foreign = trace->tid != (u32)pid_tgid;
++  if (!foreign) {
++    if (own && my_origin != trace->origin)
++      dbg113_inc(DBG113_ORIGIN_MISMATCH);
++    return;
++  }
++
++  dbg113_inc(DBG113_FOREIGN);
++  dbg113_inc(DBG113_IDX_FOREIGN_SENDER + (my_origin & 15));
++  dbg113_inc(DBG113_IDX_FOREIGN_RECORD + (trace->origin & 15));
++
++  Dbg113Event *ev = dbg113_new_event();
++  if (ev) {
++    ev->ts         = now;
++    ev->owner_ts   = own_ts;
++    ev->kind       = 1;
++    ev->cpu        = cpu;
++    ev->owner_cpu  = own_cpu;
++    ev->cur_tid    = (u32)pid_tgid;
++    ev->rec_tid    = trace->tid;
++    ev->my_origin  = my_origin;
++    ev->rec_origin = trace->origin;
++    // pyroscope_alloy record layout: kernel frames lead frame_data.
++    ev->kern_end   = trace->num_kernel_frames;
++    ev->frame_end  = trace->frame_data_len;
++    ev->var_end    = trace->frame_data_len;
++    ev->num_frames = trace->num_frames;
++  }
++}
+--- a/tracer/events.go
++++ b/tracer/events.go
+@@ -224,9 +224,9 @@
+ 					log.Warnf("skip trace handling: %v", err)
+ 					continue
+ 				case errors.Is(err, errRecordTooSmall), errors.Is(err, errRecordUnexpectedSize):
+-					log.Errorf("Stop receiving traces: %v", err)
+-					t.signalDone()
+-					return
++					// issue 113 measurement aid: keep going.
++					log.Warnf("Skipped 1 malformed trace record(s), last: %v", err)
++					continue
+ 				default:
+ 					log.Warnf("unexpected error handling trace: %v", err)
+ 					continue
+--- a/tracer/tracer.go
++++ b/tracer/tracer.go
+@@ -1136,6 +1136,14 @@
+ 	// manager splits and symbolizes them so all frame processing shares one cache.
+ 	frameData := unsafe.Slice((*uint64)(unsafe.Pointer(unsafe.SliceData(raw[traceHeaderSize:]))), frameDataWords)
+ 	copy(trace.FrameData, frameData)
++	// issue 113 measurement aid: reject frame data that HandleTrace cannot walk.
++	for frames := libpf.EbpfFrame(trace.FrameData[numKernelFrames:]); len(frames) > 0; {
++		n := int(frames.Length())
++		if n == 0 || n > len(frames) {
++			return nil, fmt.Errorf("frame length %d: %w", n, errRecordUnexpectedSize)
++		}
++		frames = frames[n:]
++	}
+ 
+ 	return trace, nil
+ }

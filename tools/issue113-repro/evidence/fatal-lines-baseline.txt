@@ -1,0 +1,11 @@
+# 'Stop receiving traces' lines from unfixed (36fadc88) collector runs, one per run
+095649-offcpu_heap: 2026-12-01T09:57:01.333Z	error	Stop receiving traces: kernel_frame end 128: not in range [264, 376]: unexpected record size
+095703-offcpu_heap: 2026-12-01T09:57:19.262Z	error	Stop receiving traces: kernel_frame end 128: not in range [264, 376]: unexpected record size
+095825-offcpu_heap: 2026-12-01T09:58:33.348Z	error	Stop receiving traces: 216 < 312: unexpected record size
+095836-offcpu_heap: 2026-12-01T09:58:54.170Z	error	Stop receiving traces: 216 < 312: unexpected record size
+095856-offcpu_heap: 2026-12-01T09:59:06.407Z	error	Stop receiving traces: golang label end 208: not in range [216, 216]: unexpected record size
+095909-offcpu_heap: 2026-12-01T09:59:16.678Z	error	Stop receiving traces: golang label end 208: not in range [232, 232]: unexpected record size
+095919-offcpu_heap: 2026-12-01T09:59:31.475Z	error	Stop receiving traces: golang label end 208: not in range [224, 224]: unexpected record size
+100805-heap_kprobe_epoll: 2026-12-01T10:08:08.395Z	error	Stop receiving traces: golang label end 152: not in range [168, 168]: unexpected record size
+100811-heap_kprobe_epoll: 2026-12-01T10:08:12.787Z	error	Stop receiving traces: golang label end 152: not in range [160, 160]: unexpected record size
+100815-heap_kprobe_epoll: 2026-12-01T10:08:17.694Z	error	Stop receiving traces: golang label end 152: not in range [160, 160]: unexpected record size

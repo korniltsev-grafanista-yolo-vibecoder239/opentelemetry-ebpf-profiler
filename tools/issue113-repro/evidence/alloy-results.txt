@@ -1,0 +1,7 @@
+# pyroscope_alloy 01c49966, unmodified build, PROBES=offcpu,uprobe/alloc OFFCPU_THRESHOLD=0.05 CLOBBER=go
+102857-offcpu_uprobe_alloc: RESULT probes=offcpu,uprobe/alloc clobber=go outcome=fatal t=3s errors=1 first="840 < 928: unexpected record size"
+102906-offcpu_uprobe_alloc: RESULT probes=offcpu,uprobe/alloc clobber=go outcome=fatal t=11s errors=1 first="840 < 968: unexpected record size"
+102934-offcpu_uprobe_alloc: [debug build, decoder keeps going; the collector process PANICKED in HandleTrace ~1 s in, see panics.txt] RESULT probes=offcpu,uprobe/alloc clobber=go outcome=clean t=60s errors=0 first=""
+103038-offcpu_uprobe_alloc: [debug build, decoder keeps going; the collector process PANICKED in HandleTrace ~1 s in] RESULT probes=offcpu,uprobe/alloc clobber=c outcome=clean t=60s errors=0 first=""
+103215-offcpu_uprobe_alloc: [debug build + frame length check, see alloy-dbg-103215*.txt] RESULT probes=offcpu,uprobe/alloc clobber=go outcome=errors t=60s errors=2 first="frame length 0: unexpected record size"
+103325-offcpu_uprobe_alloc: [debug build + frame length check, see alloy-dbg-103325*.txt] RESULT probes=offcpu,uprobe/alloc clobber=c outcome=errors t=60s errors=2 first="frame length 0: unexpected record size"

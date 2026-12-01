@@ -1,0 +1,18 @@
+gofix offcpu0.05+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=errors t=60s errors=21 first="golang label end 208: not in range [216, 216]: unexpected record size" run=103459-offcpu_heap
+gofix offcpu0.05+heap/go #2 RESULT probes=offcpu,heap clobber=go outcome=errors t=60s errors=14 first="golang label end 208: not in range [216, 216]: unexpected record size" run=103604-offcpu_heap
+gofix offcpu0.05+heap/go #3 RESULT probes=offcpu,heap clobber=go outcome=errors t=60s errors=16 first="golang label end 208: not in range [216, 216]: unexpected record size" run=103709-offcpu_heap
+fix offcpu0.05+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=103814-offcpu_heap
+fix offcpu0.05+heap/go #2 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=103948-offcpu_heap
+fix offcpu0.05+heap/go #3 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=104122-offcpu_heap
+fix offcpu1.0+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=104256-offcpu_heap
+fix offcpu1.0+heap/go #2 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=104430-offcpu_heap
+fix offcpu1.0+heap/go #3 RESULT probes=offcpu,heap clobber=go outcome=clean t=90s errors=0 first="" run=104604-offcpu_heap
+fix offcpu0.05+heap/c #1 RESULT probes=offcpu,heap clobber=c outcome=clean t=90s errors=0 first="" run=104738-offcpu_heap
+fix offcpu0.05+heap/c #2 RESULT probes=offcpu,heap clobber=c outcome=clean t=90s errors=0 first="" run=104915-offcpu_heap
+fix heap+kprobe-epoll/go #1 RESULT probes=heap,kprobe/epoll clobber=go outcome=clean t=90s errors=0 first="" run=105052-heap_kprobe_epoll
+fix heap+kprobe-epoll/go #2 RESULT probes=heap,kprobe/epoll clobber=go outcome=clean t=90s errors=0 first="" run=105226-heap_kprobe_epoll
+fix heap+kprobe-epoll/go #3 RESULT probes=heap,kprobe/epoll clobber=go outcome=clean t=90s errors=0 first="" run=105400-heap_kprobe_epoll
+# committed tree (blobs rebuilt after clang-format, identical code), metrics read with dbgdump.py:
+fix-committed heap+kprobe-epoll/go #1 RESULT probes=heap,kprobe/epoll clobber=go outcome=clean t=90s errors=0 first="" run=105727-heap_kprobe_epoll
+    metric_record_taken_over 352
+    metric_record_busy       7

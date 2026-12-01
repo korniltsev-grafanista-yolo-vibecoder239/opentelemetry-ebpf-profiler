@@ -1,0 +1,18 @@
+metric_record_taken_over 0
+metric_record_busy       0
+prepare                  581320
+overlap                  0
+send                     581322
+foreign                  0
+origin_mismatch          0
+migrated                 0
+overlap_young            0
+no_owner                 0
+send_by_origin           {2: 581339}
+prepare_by_origin        {2: 581358}
+foreign_by_sender_origin {}
+foreign_by_record_origin {}
+overlap_by_new_origin    {}
+overlap_by_inflight_origin {}
+events recorded: 0
+foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0

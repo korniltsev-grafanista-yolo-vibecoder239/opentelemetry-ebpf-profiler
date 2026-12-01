@@ -1,0 +1,19 @@
+offcpu+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=fatal t=10s errors=1 first=" kernel_frame end 128: not in range [264, 376]" run=095649-offcpu_heap
+offcpu+heap/go #2 RESULT probes=offcpu,heap clobber=go outcome=fatal t=14s errors=1 first=" kernel_frame end 128: not in range [264, 376]" run=095703-offcpu_heap
+offcpu+heap/go #3 RESULT probes=offcpu,heap clobber=go outcome=clean t=60s errors=0 first="" run=095721-offcpu_heap
+offcpu+heap/go #4 RESULT probes=offcpu,heap clobber=go outcome=fatal t=6s errors=1 first="" run=095825-offcpu_heap
+offcpu+heap/go #5 RESULT probes=offcpu,heap clobber=go outcome=fatal t=17s errors=1 first="" run=095836-offcpu_heap
+offcpu0.05+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=fatal t=8s errors=1 first=" golang label end 208: not in range [216, 216]" run=095856-offcpu_heap
+offcpu0.05+heap/go #2 RESULT probes=offcpu,heap clobber=go outcome=fatal t=6s errors=1 first=" golang label end 208: not in range [232, 232]" run=095909-offcpu_heap
+offcpu0.05+heap/go #3 RESULT probes=offcpu,heap clobber=go outcome=fatal t=11s errors=1 first=" golang label end 208: not in range [224, 224]" run=095919-offcpu_heap
+offcpu+heap/none #1 RESULT probes=offcpu,heap clobber=none outcome=clean t=60s errors=0 first="" run=095934-offcpu_heap
+offcpu+heap/none #2 
+heap/go #1 RESULT probes=heap clobber=go outcome=clean t=60s errors=0 first="" run=100141-heap
+heap/go #2 RESULT probes=heap clobber=go outcome=clean t=60s errors=0 first="" run=100245-heap
+heap/heap #1 RESULT probes=heap clobber=heap outcome=clean t=60s errors=0 first="" run=100349-heap
+heap/heap #2 RESULT probes=heap clobber=heap outcome=clean t=60s errors=0 first="" run=100453-heap
+offcpu/go #1 RESULT probes=offcpu clobber=go outcome=clean t=60s errors=0 first="" run=100557-offcpu
+offcpu/go #2 RESULT probes=offcpu clobber=go outcome=clean t=60s errors=0 first="" run=100701-offcpu
+heap+kprobe-epoll/go #1 RESULT probes=heap,kprobe/epoll clobber=go outcome=fatal t=2s errors=1 first=" golang label end 152: not in range [168, 168]" run=100805-heap_kprobe_epoll
+heap+kprobe-epoll/go #2 RESULT probes=heap,kprobe/epoll clobber=go outcome=fatal t=s errors=1 first=" golang label end 152: not in range [160, 160]" run=100811-heap_kprobe_epoll
+heap+kprobe-epoll/go #3 RESULT probes=heap,kprobe/epoll clobber=go outcome=fatal t=s errors=1 first=" golang label end 152: not in range [160, 160]" run=100815-heap_kprobe_epoll

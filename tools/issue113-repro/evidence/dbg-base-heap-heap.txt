@@ -1,0 +1,29 @@
+metric_record_taken_over 0
+prepare                  575333
+overlap                  6
+send                     575335
+foreign                  6
+origin_mismatch          0
+migrated                 0
+overlap_young            6
+no_owner                 0
+send_by_origin           {2: 575354}
+prepare_by_origin        {2: 575372}
+foreign_by_sender_origin {2: 6}
+foreign_by_record_origin {2: 6}
+overlap_by_new_origin    {2: 6}
+overlap_by_inflight_origin {2: 6}
+events recorded: 12
+foreign sends logged: 6, decoder rejects: 0, decoder accepts (silent): 6
+OVERLAP cpu=13 new_tid=3199442 new_origin=2 inflight_tid=3199437 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=40us
+FOREIGN_SEND cpu=13 sender_tid=3199437 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=5521us | record: tid=3199442 origin=2 ctx=24 kern=0 frame=144 golang=0 thread=0 vend=144 frames=8 malformed=0
+OVERLAP cpu=13 new_tid=3199442 new_origin=2 inflight_tid=3199437 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=23us
+FOREIGN_SEND cpu=13 sender_tid=3199437 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=3517us | record: tid=3199442 origin=2 ctx=24 kern=0 frame=152 golang=0 thread=0 vend=152 frames=8 malformed=0
+OVERLAP cpu=13 new_tid=3199442 new_origin=2 inflight_tid=3199437 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=36us
+FOREIGN_SEND cpu=13 sender_tid=3199437 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=3727us | record: tid=3199442 origin=2 ctx=24 kern=0 frame=144 golang=0 thread=0 vend=144 frames=8 malformed=0
+OVERLAP cpu=13 new_tid=3199437 new_origin=2 inflight_tid=3199442 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=26us
+FOREIGN_SEND cpu=13 sender_tid=3199442 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=3773us | record: tid=3199437 origin=2 ctx=24 kern=0 frame=144 golang=0 thread=0 vend=144 frames=8 malformed=0
+OVERLAP cpu=13 new_tid=3199442 new_origin=2 inflight_tid=3199437 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=26us
+FOREIGN_SEND cpu=13 sender_tid=3199437 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=4065us | record: tid=3199442 origin=2 ctx=24 kern=0 frame=144 golang=0 thread=0 vend=144 frames=8 malformed=0
+OVERLAP cpu=13 new_tid=3199437 new_origin=2 inflight_tid=3199442 inflight_origin=2 inflight_prepared_on_cpu=13 inflight_age=37us
+FOREIGN_SEND cpu=13 sender_tid=3199442 sender_origin=2 sender_prepared_on_cpu=13 prepare->send=3412us | record: tid=3199437 origin=2 ctx=24 kern=0 frame=152 golang=0 thread=0 vend=152 frames=8 malformed=0

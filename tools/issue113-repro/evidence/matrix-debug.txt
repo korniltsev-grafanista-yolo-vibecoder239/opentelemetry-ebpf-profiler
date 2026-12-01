@@ -1,0 +1,78 @@
+dbg-base offcpu0.05+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=errors t=60s errors=15 first="golang label end 208: not in range [216, 216]: unexpected record size" run=101723-offcpu_heap
+    metric_record_taken_over 0
+    prepare                  539285
+    overlap                  22
+    send                     526720
+    foreign                  22
+    origin_mismatch          0
+    foreign sends logged: 22, decoder rejects: 17, decoder accepts (silent): 5
+dbg-base offcpu1.0+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=errors t=60s errors=4 first="216 < 312: unexpected record size" run=101829-offcpu_heap
+dbg-base offcpu0.05+heap/c #1 RESULT probes=offcpu,heap clobber=c outcome=errors t=60s errors=2 first="kernel_frame end 144: not in range [280, 392]: unexpected record size" run=101933-offcpu_heap
+    metric_record_taken_over 0
+    prepare                  531684
+    overlap                  16
+    send                     529125
+    foreign                  15
+    origin_mismatch          2
+    foreign sends logged: 15, decoder rejects: 1, decoder accepts (silent): 14
+dbg-base heap/heap #1 RESULT probes=heap clobber=heap outcome=clean t=60s errors=0 first="" run=102039-heap
+    metric_record_taken_over 0
+    prepare                  575333
+    overlap                  6
+    send                     575335
+    foreign                  6
+    origin_mismatch          0
+    foreign sends logged: 6, decoder rejects: 0, decoder accepts (silent): 6
+dbg-base heap+kprobe-epoll/go #1 RESULT probes=heap,kprobe/epoll clobber=go outcome=errors t=60s errors=89 first="golang label end 152: not in range [160, 160]: unexpected record size" run=102144-heap_kprobe_epoll
+    metric_record_taken_over 0
+    prepare                  632025
+    overlap                  133
+    send                     621644
+    foreign                  137
+    origin_mismatch          1
+    foreign sends logged: 137, decoder rejects: 124, decoder accepts (silent): 13
+dbg-fix offcpu0.05+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=clean t=60s errors=0 first="" run=102249-offcpu_heap
+    metric_record_taken_over 16
+    metric_record_busy       0
+    prepare                  556466
+    overlap                  14
+    send                     550341
+    foreign                  0
+    origin_mismatch          0
+    foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+dbg-fix offcpu1.0+heap/go #1 RESULT probes=offcpu,heap clobber=go outcome=clean t=60s errors=0 first="" run=102357-offcpu_heap
+    metric_record_taken_over 97
+    metric_record_busy       10
+    prepare                  1740994
+    overlap                  94
+    send                     1678812
+    foreign                  0
+    origin_mismatch          0
+    foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+dbg-fix offcpu0.05+heap/c #1 RESULT probes=offcpu,heap clobber=c outcome=clean t=60s errors=0 first="" run=102504-offcpu_heap
+    metric_record_taken_over 19
+    metric_record_busy       1
+    prepare                  555936
+    overlap                  9
+    send                     552454
+    foreign                  0
+    origin_mismatch          0
+    foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+dbg-fix heap/heap #1 RESULT probes=heap clobber=heap outcome=clean t=60s errors=0 first="" run=102612-heap
+    metric_record_taken_over 0
+    metric_record_busy       0
+    prepare                  581320
+    overlap                  0
+    send                     581322
+    foreign                  0
+    origin_mismatch          0
+    foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0
+dbg-fix heap+kprobe-epoll/go #1 RESULT probes=heap,kprobe/epoll clobber=go outcome=clean t=60s errors=0 first="" run=102720-heap_kprobe_epoll
+    metric_record_taken_over 81
+    metric_record_busy       3
+    prepare                  610716
+    overlap                  82
+    send                     608138
+    foreign                  0
+    origin_mismatch          0
+    foreign sends logged: 0, decoder rejects: 0, decoder accepts (silent): 0

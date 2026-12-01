@@ -1,0 +1,25 @@
+# main 36fadc88 debug build, offcpu 1.0 + heap, Go task (run 101829): collector process crashed
+2026-12-01T10:19:01.484Z	warn	Lost 15 perf mmap events
+2026-12-01T10:19:01.489Z	warn	Lost 1 perf mmap events
+panic: runtime error: slice bounds out of range [:15] with capacity 6
+
+goroutine 164 [running]:
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace(0x2a9625c86000, 0x2a96281bf508, 0x2a96282a02d0)
+	<worktree>/processmanager/manager.go:386 +0xb0f
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace(0x2a962697a200, 0x2a96281bf508)
+	<worktree>/tracer/tracer.go:1619 +0x92
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1()
+	<worktree>/collector/receiver_linux.go:211 +0x105
+created by go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler in goroutine 1
+	<worktree>/collector/receiver_linux.go:206 +0x74e
+
+# pyroscope_alloy 01c49966 debug build with keep-going decoder, offcpu 0.05 + uprobe (run 102934): collector process crashed
+panic: runtime error: index out of range [0] with length 0
+
+goroutine 147 [running]:
+go.opentelemetry.io/ebpf-profiler/libpf.EbpfFrame.Flags(...)
+	<worktree>/.scratch/alloy/libpf/trace.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace(0x49d7ba60280, 0x49d7deda008, 0x49d7b94f9f0)
+	<worktree>/.scratch/alloy/processmanager/manager.go:438 +0xc2f
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace(0x49d7ba648c0, 0x49d7deda008)
+	<worktree>/.scratch/alloy/tracer/tracer.go:1347 +0xdd
