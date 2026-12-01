@@ -1,0 +1,240 @@
+# pyroscope_alloy 01c49966 + the two truncate_test.go files, go test ./libpf/pfelf ./nativeunwind/elfunwindinfo -run AfterTruncate -v
+=== RUN   TestReadAfterTruncate
+=== RUN   TestReadAfterTruncate/VirtualMemory
+    truncate_test.go:125: child process crashed (exit status 2):
+        === RUN   TestReadAfterTruncate
+        === RUN   TestReadAfterTruncate/VirtualMemory
+        unexpected fault address 0x778643178540
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x778643178540 pc=0x6f49bd]
+        
+        goroutine 22 gp=0x9f0f6904f00 m=0 mp=0xb1da20 [running]:
+        runtime.throw({0x74aaf1?, 0x1?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x9f0f681bde8 sp=0x9f0f681bdb8 pc=0x48d588
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x9f0f681be48 sp=0x9f0f681bde8 pc=0x48efaa
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.touch(...)
+        	libpf/pfelf/truncate_test.go:73
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func2(0x9f0f699e908, 0x9f0f699e908?)
+        	libpf/pfelf/truncate_test.go:104 +0x7d fp=0x9f0f681be98 sp=0x9f0f681be48 pc=0x6f49bd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func4(0x9f0f699e908)
+        	libpf/pfelf/truncate_test.go:133 +0x2c3 fp=0x9f0f681bf70 sp=0x9f0f681be98 pc=0x6f47e3
+        testing.tRunner(0x9f0f699e908, 0x9f0f6936740)
+        	GOROOT/src/testing/testing.go:2195 +0xea fp=0x9f0f681bfc0 sp=0x9f0f681bf70 pc=0x5296ea
+        testing.(*T).Run.gowrap1()
+        	GOROOT/src/testing/testing.go:2260 +0x1b fp=0x9f0f681bfe0 sp=0x9f0f681bfc0 pc=0x52f4db
+        runtime.goexit({})
+        	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x9f0f681bfe8 sp=0x9f0f681bfe0 pc=0x494181
+        created by testing.(*T).Run in goroutine 21
+        	GOROOT/src/testing/testing.go:2260 +0x4d4
+        
+        goroutine 1 gp=0x9f0f678e1e0 m=nil [chan receive]:
+        runtime.gopark(0xab67e0?, 0x778650d5cb48?, 0x48?, 0xe7?, 0xa6a498?)
+        	GOROOT/src/runtime/proc.go:474 +0xca fp=0x9f0f67bd908 sp=0x9f0f67bd8e8 pc=0x48d6aa
+        runtime.chanrecv(0x9f0f6988280, 0x9f0f67bd9ef, 0x1)
+=== RUN   TestReadAfterTruncate/DynString
+    truncate_test.go:125: child process crashed (exit status 2):
+        === RUN   TestReadAfterTruncate
+        === RUN   TestReadAfterTruncate/DynString
+        unexpected fault address 0x7e549c12acf2
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x7e549c12acf2 pc=0x494d0d]
+        
+        goroutine 24 gp=0xe371cb852c0 m=0 mp=0xb1da20 [running]:
+        runtime.throw({0x74aaf1?, 0xb1da20?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0xe371ca90bb8 sp=0xe371ca90b88 pc=0x48d588
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0xe371ca90c18 sp=0xe371ca90bb8 pc=0x48efaa
+        runtime.memmove()
+        	GOROOT/src/runtime/memmove_amd64.s:354 +0x3ed fp=0xe371ca90c20 sp=0xe371ca90c18 pc=0x494d0d
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf/internal/mmap.(*ReaderAt).ReadAt(0x1?, {0xe371cbb4400?, 0x400, 0x7e54e49c96c8?}, 0x400?)
+        	libpf/pfelf/internal/mmap/mmap.go:70 +0xfd fp=0xe371ca90c70 sp=0xe371ca90c20 pc=0x6b127d
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*Prog).ReadAt(0xe371cc12aa8, {0xe371cbb4400, 0x400, 0x400}, 0x24972)
+        	libpf/pfelf/file.go:992 +0x82 fp=0xe371ca90cc8 sp=0xe371ca90c70 pc=0x6ed302
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).ReadAt(0x10?, {0xe371cbb4400?, 0x3468?, 0x3468?}, 0xe371ca90d58?)
+        	libpf/pfelf/file.go:1088 +0xfb fp=0xe371ca90d10 sp=0xe371ca90cc8 pc=0x6ed7fb
+        go.opentelemetry.io/ebpf-profiler/remotememory.RemoteMemory.String({{0xab6960?, 0xe371cbce180?}, 0xe371ca90de0?}, 0x24972)
+        	remotememory/remotememory.go:109 +0x62 fp=0xe371ca90d68 sp=0xe371ca90d10 pc=0x6b1722
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).DynString(0xe371cbce180, 0xe371cc1e908?)
+        	libpf/pfelf/file.go:1328 +0x249 fp=0xe371ca90e28 sp=0xe371ca90d68 pc=0x6ee609
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func3(0xe371cc1e908, 0xe371cc1e908?)
+        	libpf/pfelf/truncate_test.go:115 +0x25 fp=0xe371ca90e98 sp=0xe371ca90e28 pc=0x6f4a65
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func4(0xe371cc1e908)
+        	libpf/pfelf/truncate_test.go:133 +0x2c3 fp=0xe371ca90f70 sp=0xe371ca90e98 pc=0x6f47e3
+        testing.tRunner(0xe371cc1e908, 0xe371cbba880)
+        	GOROOT/src/testing/testing.go:2195 +0xea fp=0xe371ca90fc0 sp=0xe371ca90f70 pc=0x5296ea
+        testing.(*T).Run.gowrap1()
+=== RUN   TestReadAfterTruncate/ReadAt
+    truncate_test.go:125: child process crashed (exit status 2):
+        === RUN   TestReadAfterTruncate
+        === RUN   TestReadAfterTruncate/ReadAt
+        unexpected fault address 0x73cf8c314540
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x73cf8c314540 pc=0x494a9a]
+        
+        goroutine 9 gp=0x2dc1648d0780 m=0 mp=0xb1da20 [running]:
+        runtime.throw({0x74aaf1?, 0x400000?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x2dc1648a1cf0 sp=0x2dc1648a1cc0 pc=0x48d588
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x2dc1648a1d50 sp=0x2dc1648a1cf0 pc=0x48efaa
+        runtime.memmove()
+        	GOROOT/src/runtime/memmove_amd64.s:205 +0x17a fp=0x2dc1648a1d58 sp=0x2dc1648a1d50 pc=0x494a9a
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf/internal/mmap.(*ReaderAt).ReadAt(0x2dc1648a1df0?, {0x2dc1648304c0?, 0x40, 0x73cfd5dc9920?}, 0x73cfd5dc0108?)
+        	libpf/pfelf/internal/mmap/mmap.go:70 +0xfd fp=0x2dc1648a1da8 sp=0x2dc1648a1d58 pc=0x6b127d
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*Prog).ReadAt(0x2dc1649c80f8, {0x2dc1648304c0, 0x40, 0x40}, 0x95540)
+        	libpf/pfelf/file.go:992 +0x82 fp=0x2dc1648a1e00 sp=0x2dc1648a1da8 pc=0x6ed302
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).ReadAt(0x6dc68e?, {0x2dc1648304c0?, 0x2dc1649b0908?, 0x0?}, 0x0?)
+        	libpf/pfelf/file.go:1088 +0xfb fp=0x2dc1648a1e48 sp=0x2dc1648a1e00 pc=0x6ed7fb
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func1(0x2dc1649b0908, 0x2dc1648f0180)
+        	libpf/pfelf/truncate_test.go:95 +0x4d fp=0x2dc1648a1e98 sp=0x2dc1648a1e48 pc=0x6f48cd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.TestReadAfterTruncate.func4(0x2dc1649b0908)
+        	libpf/pfelf/truncate_test.go:133 +0x2c3 fp=0x2dc1648a1f70 sp=0x2dc1648a1e98 pc=0x6f47e3
+        testing.tRunner(0x2dc1649b0908, 0x2dc1648ae7e0)
+        	GOROOT/src/testing/testing.go:2195 +0xea fp=0x2dc1648a1fc0 sp=0x2dc1648a1f70 pc=0x5296ea
+        testing.(*T).Run.gowrap1()
+        	GOROOT/src/testing/testing.go:2260 +0x1b fp=0x2dc1648a1fe0 sp=0x2dc1648a1fc0 pc=0x52f4db
+        runtime.goexit({})
+        	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x2dc1648a1fe8 sp=0x2dc1648a1fe0 pc=0x494181
+        created by testing.(*T).Run in goroutine 8
+--- FAIL: TestReadAfterTruncate (0.05s)
+    --- FAIL: TestReadAfterTruncate/VirtualMemory (0.02s)
+    --- FAIL: TestReadAfterTruncate/DynString (0.02s)
+    --- FAIL: TestReadAfterTruncate/ReadAt (0.01s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/libpf/pfelf	0.061s
+=== RUN   TestGopclntabSymbolizeAfterTruncate
+    truncate_test.go:70: child process crashed (exit status 2):
+        === RUN   TestGopclntabSymbolizeAfterTruncate
+            truncate_test.go:89: before truncate: runtime.main GOROOT/src/runtime/proc.go:153
+        unexpected fault address 0x77394df426a8
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x77394df426a8 pc=0x701834]
+        
+        goroutine 8 gp=0x3257fd318780 m=0 mp=0xb77700 [running]:
+        runtime.throw({0x762ea5?, 0x3257fd2e9df8?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x3257fd2e9d90 sp=0x3257fd2e9d60 pc=0x48d548
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x3257fd2e9df0 sp=0x3257fd2e9d90 pc=0x48ef6a
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).getFuncMapEntry(...)
+        	nativeunwind/elfunwindinfo/elfgopclntab.go:534
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).Symbolize.func1(...)
+        	nativeunwind/elfunwindinfo/elfgopclntab.go:616
+        sort.Search(...)
+        	GOROOT/src/sort/search.go:65
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.(*Gopclntab).Symbolize(0xada8d0?, 0x3257fd37c6c8?)
+        	nativeunwind/elfunwindinfo/elfgopclntab.go:615 +0x54 fp=0x3257fd2e9e50 sp=0x3257fd2e9df0 pc=0x701834
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.TestGopclntabSymbolizeAfterTruncate(0x3257fd37c6c8)
+        	nativeunwind/elfunwindinfo/truncate_test.go:92 +0x3ff fp=0x3257fd2e9f70 sp=0x3257fd2e9e50 pc=0x708ddf
+        testing.tRunner(0x3257fd37c6c8, 0xadca70)
+        	GOROOT/src/testing/testing.go:2195 +0xea fp=0x3257fd2e9fc0 sp=0x3257fd2e9f70 pc=0x527c4a
+        testing.(*T).Run.gowrap1()
+        	GOROOT/src/testing/testing.go:2260 +0x1b fp=0x3257fd2e9fe0 sp=0x3257fd2e9fc0 pc=0x52da3b
+        runtime.goexit({})
+        	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x3257fd2e9fe8 sp=0x3257fd2e9fe0 pc=0x494141
+        created by testing.(*T).Run in goroutine 1
+        	GOROOT/src/testing/testing.go:2260 +0x4d4
+--- FAIL: TestGopclntabSymbolizeAfterTruncate (0.02s)
+=== RUN   TestParseAfterTruncate
+=== RUN   TestParseAfterTruncate/NewGopclntab
+    truncate_test.go:134: child process crashed (exit status 2):
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/NewGopclntab
+        unexpected fault address 0x74e882428500
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x74e882428500 pc=0x700772]
+        
+        goroutine 22 gp=0x160d001850e0 m=0 mp=0xb77700 [running]:
+        runtime.throw({0x762ea5?, 0x74e8827fc0fd?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x160d00149c58 sp=0x160d00149c28 pc=0x48d548
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x160d00149cb8 sp=0x160d00149c58 pc=0x48ef6a
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.NewGopclntab(0x160d001ca480)
+        	nativeunwind/elfunwindinfo/elfgopclntab.go:438 +0xb2 fp=0x160d00149e50 sp=0x160d00149cb8 pc=0x700772
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.TestParseAfterTruncate.func1(0xada8d0?)
+        	nativeunwind/elfunwindinfo/truncate_test.go:113 +0x13 fp=0x160d00149e78 sp=0x160d00149e50 pc=0x70b1b3
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.TestParseAfterTruncate.func2(0x160d00224908)
+        	nativeunwind/elfunwindinfo/truncate_test.go:144 +0x2de fp=0x160d00149f70 sp=0x160d00149e78 pc=0x70b05e
+        testing.tRunner(0x160d00224908, 0x160d001b6760)
+        	GOROOT/src/testing/testing.go:2195 +0xea fp=0x160d00149fc0 sp=0x160d00149f70 pc=0x527c4a
+        testing.(*T).Run.gowrap1()
+        	GOROOT/src/testing/testing.go:2260 +0x1b fp=0x160d00149fe0 sp=0x160d00149fc0 pc=0x52da3b
+        runtime.goexit({})
+        	GOROOT/src/runtime/asm_amd64.s:1264 +0x1 fp=0x160d00149fe8 sp=0x160d00149fe0 pc=0x494141
+        created by testing.(*T).Run in goroutine 21
+        	GOROOT/src/testing/testing.go:2260 +0x4d4
+        
+        goroutine 1 gp=0x160d000ba1e0 m=nil [chan receive]:
+        runtime.gopark(0xad96e0?, 0x74e8cfc703a8?, 0x12?, 0x6e?, 0xa8dc18?)
+        	GOROOT/src/runtime/proc.go:474 +0xca fp=0x160d000eb908 sp=0x160d000eb8e8 pc=0x48d66a
+        runtime.chanrecv(0x160d0020e280, 0x160d000eb9ef, 0x1)
+=== RUN   TestParseAfterTruncate/ExtractELF/go
+    truncate_test.go:134: child process crashed (exit status 2):
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/ExtractELF/go
+        unexpected fault address 0x7f987eebb4e0
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x7f987eebb4e0 pc=0x494ccd]
+        
+        goroutine 9 gp=0x30c8e620a960 m=0 mp=0xb77700 [running]:
+        runtime.throw({0x762ea5?, 0x0?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x30c8e615ba08 sp=0x30c8e615b9d8 pc=0x48d548
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x30c8e615ba68 sp=0x30c8e615ba08 pc=0x48ef6a
+        runtime.memmove()
+        	GOROOT/src/runtime/memmove_amd64.s:354 +0x3ed fp=0x30c8e615ba70 sp=0x30c8e615ba68 pc=0x494ccd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf/internal/mmap.(*ReaderAt).ReadAt(0x4292c5?, {0x30c8e6214400?, 0x400, 0x7f98cc7a8108?}, 0x400?)
+        	libpf/pfelf/internal/mmap/mmap.go:70 +0xfd fp=0x30c8e615bac0 sp=0x30c8e615ba70 pc=0x6af3fd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*Prog).ReadAt(0x30c8e6286148, {0x30c8e6214400, 0x400, 0x400}, 0x2d0160)
+        	libpf/pfelf/file.go:992 +0x82 fp=0x30c8e615bb18 sp=0x30c8e615bac0 pc=0x6b2be2
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).ReadAt(0x10?, {0x30c8e6214400?, 0x7f98cc7b1560?, 0x400000?}, 0x30c8e615bba8?)
+        	libpf/pfelf/file.go:1088 +0xfb fp=0x30c8e615bb60 sp=0x30c8e615bb18 pc=0x6b32bb
+        go.opentelemetry.io/ebpf-profiler/remotememory.RemoteMemory.String({{0xad9d00?, 0x30c8e622a480?}, 0x7f98cc7b1560?}, 0xa32160)
+        	remotememory/remotememory.go:109 +0x62 fp=0x30c8e615bbb8 sp=0x30c8e615bb60 pc=0x6af8a2
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).DynString(0x30c8e622a480, 0x7f98cc7b1880?)
+        	libpf/pfelf/file.go:1328 +0x249 fp=0x30c8e615bc78 sp=0x30c8e615bbb8 pc=0x6b3bc9
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.isLibGenericRegsAllowed(0x20?)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:102 +0x1c fp=0x30c8e615bcb0 sp=0x30c8e615bc78 pc=0x70407c
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.extractFile(0x30c8e622a480, 0x30c8e60dfe00)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:167 +0x7a fp=0x30c8e615be20 sp=0x30c8e615bcb0 pc=0x70433a
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.ExtractELF(0x30c8e60dfe00)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:153 +0x2f fp=0x30c8e615be40 sp=0x30c8e615be20 pc=0x70428f
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.extractOpened(0x30c8e622a480)
+=== RUN   TestParseAfterTruncate/ExtractELF/libc
+    truncate_test.go:134: child process crashed (exit status 2):
+        === RUN   TestParseAfterTruncate
+        === RUN   TestParseAfterTruncate/ExtractELF/libc
+        unexpected fault address 0x76af404accf2
+        fatal error: fault
+        [signal SIGBUS: bus error code=0x2 addr=0x76af404accf2 pc=0x494ccd]
+        
+        goroutine 9 gp=0x13f80cee6960 m=0 mp=0xb77700 [running]:
+        runtime.throw({0x762ea5?, 0x13f80ce34900?})
+        	GOROOT/src/runtime/panic.go:1245 +0x48 fp=0x13f80ceb7a08 sp=0x13f80ceb79d8 pc=0x48d548
+        runtime.sigpanic()
+        	GOROOT/src/runtime/signal_unix.go:928 +0x10a fp=0x13f80ceb7a68 sp=0x13f80ceb7a08 pc=0x48ef6a
+        runtime.memmove()
+        	GOROOT/src/runtime/memmove_amd64.s:354 +0x3ed fp=0x13f80ceb7a70 sp=0x13f80ceb7a68 pc=0x494ccd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf/internal/mmap.(*ReaderAt).ReadAt(0x400?, {0x13f80cef0400?, 0x400, 0x76af87ce8108?}, 0x400?)
+        	libpf/pfelf/internal/mmap/mmap.go:70 +0xfd fp=0x13f80ceb7ac0 sp=0x13f80ceb7a70 pc=0x6af3fd
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*Prog).ReadAt(0x13f80cfc2aa8, {0x13f80cef0400, 0x400, 0x400}, 0x24972)
+        	libpf/pfelf/file.go:992 +0x82 fp=0x13f80ceb7b18 sp=0x13f80ceb7ac0 pc=0x6b2be2
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).ReadAt(0x10?, {0x13f80cef0400?, 0x76af87cf1560?, 0x11?}, 0x13f80ceb7ba8?)
+        	libpf/pfelf/file.go:1088 +0xfb fp=0x13f80ceb7b60 sp=0x13f80ceb7b18 pc=0x6b32bb
+        go.opentelemetry.io/ebpf-profiler/remotememory.RemoteMemory.String({{0xad9d00?, 0x13f80cefe180?}, 0x76af87cf1560?}, 0x24972)
+        	remotememory/remotememory.go:109 +0x62 fp=0x13f80ceb7bb8 sp=0x13f80ceb7b60 pc=0x6af8a2
+        go.opentelemetry.io/ebpf-profiler/libpf/pfelf.(*File).DynString(0x13f80cefe180, 0x76af87cf1880?)
+        	libpf/pfelf/file.go:1328 +0x249 fp=0x13f80ceb7c78 sp=0x13f80ceb7bb8 pc=0x6b3bc9
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.isLibGenericRegsAllowed(0x20?)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:102 +0x1c fp=0x13f80ceb7cb0 sp=0x13f80ceb7c78 pc=0x70407c
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.extractFile(0x13f80cefe180, 0x13f80cfe00f0)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:167 +0x7a fp=0x13f80ceb7e20 sp=0x13f80ceb7cb0 pc=0x70433a
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.ExtractELF(0x13f80cfe00f0)
+        	nativeunwind/elfunwindinfo/stackdeltaextraction.go:153 +0x2f fp=0x13f80ceb7e40 sp=0x13f80ceb7e20 pc=0x70428f
+        go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo.extractOpened(0x13f80cefe180)
+--- FAIL: TestParseAfterTruncate (0.05s)
+    --- FAIL: TestParseAfterTruncate/NewGopclntab (0.02s)
+    --- FAIL: TestParseAfterTruncate/ExtractELF/go (0.01s)
+    --- FAIL: TestParseAfterTruncate/ExtractELF/libc (0.01s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/nativeunwind/elfunwindinfo	0.074s
+FAIL

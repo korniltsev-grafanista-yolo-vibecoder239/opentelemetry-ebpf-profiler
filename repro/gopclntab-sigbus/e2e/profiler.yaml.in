@@ -1,0 +1,32 @@
+# Profiler config template for run.sh: samples only CPU @CPU@, own BPF pin
+# root, samples to the local sink, metrics on 127.0.0.1:@MPORT@.
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "@CPU@"
+    bpf_fs_root: @PIN@
+exporters:
+  otlp_grpc:
+    endpoint: @SINK@
+    compression: none
+    tls:
+      insecure: true
+service:
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: @MPORT@
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]
