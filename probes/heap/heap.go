@@ -11,10 +11,12 @@ import (
 	"fmt"
 	"io"
 	"math"
+	"os"
 	"sync"
 
 	cebpf "github.com/cilium/ebpf"
 	"github.com/cilium/ebpf/link"
+	"golang.org/x/sys/unix"
 
 	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libpf"
@@ -67,6 +69,9 @@ type Probe struct {
 	programs       map[string]*cebpf.Program
 	usdtSpecs      *cebpf.Map
 	mapScaleFactor uint
+
+	// refresher reopens events whose task has exited (see threadgroup.Link).
+	refresher *threadgroup.Refresher
 
 	mu          sync.Mutex
 	unloaded    bool
@@ -230,6 +235,7 @@ func (hp *Probe) Load(_ context.Context, reg tracer.ProbeRegistrar,
 	if err := pctx.AddAttacher(hp); err != nil {
 		return err
 	}
+	hp.refresher = threadgroup.StartRefresher(threadgroup.RefreshInterval, hp.refresh)
 	return nil
 }
 
@@ -327,10 +333,6 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 	if !ok {
 		return fmt.Errorf("mapping %s has no file descriptor", mapping.Path)
 	}
-	ex, err := link.OpenExecutable(fmt.Sprintf("/proc/self/fd/%d", fdFile.Fd()))
-	if err != nil {
-		return fmt.Errorf("open mapping %s as executable: %w", mapping.Path, err)
-	}
 
 	// targetTID is the task the uprobe events are opened for: the leader, or
 	// a live thread if the leader has already exited. Remembered across sites
@@ -391,18 +393,15 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 		hp.attachments[pid][candidate.key] = pending
 		hp.mu.Unlock()
 
-		lnk, tid, err := threadgroup.Open(pid, targetTID, func(tid int) (link.Link, error) {
-			return ex.Uprobe("", candidate.prog, &link.UprobeOptions{
-				PID:          tid,
-				Address:      candidate.point.Location,
-				RefCtrOffset: candidate.point.SemaphoreOffset,
-			})
+		lnk, err := openLink(pid, targetTID, fdFile.Fd(), candidate.prog, link.UprobeOptions{
+			Address:      candidate.point.Location,
+			RefCtrOffset: candidate.point.SemaphoreOffset,
 		})
 		if err == nil {
-			if tid != pid && tid != targetTID {
+			if tid := lnk.TID(); tid != pid && tid != targetTID {
 				log.Debugf("heap probe: PID %d leader has exited, attaching via TID %d", pid, tid)
 			}
-			targetTID = tid
+			targetTID = lnk.TID()
 		}
 		if err != nil {
 			hp.mu.Lock()
@@ -444,6 +443,67 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 		hp.mu.Unlock()
 	}
 	return nil
+}
+
+// openLink opens a USDT uprobe event for pid on a duplicate of the mapping
+// file descriptor fd. The returned link keeps the duplicate open so that it can
+// reopen the event for another thread when the traced one exits.
+func openLink(pid, hint libpf.PID, fd uintptr, prog *cebpf.Program,
+	opts link.UprobeOptions,
+) (*threadgroup.Link, error) {
+	dup, err := unix.FcntlInt(fd, unix.F_DUPFD_CLOEXEC, 0)
+	if err != nil {
+		return nil, fmt.Errorf("duplicate mapping file descriptor: %w", err)
+	}
+	file := os.NewFile(uintptr(dup), "")
+	ex, err := link.OpenExecutable(fmt.Sprintf("/proc/self/fd/%d", dup))
+	if err != nil {
+		file.Close()
+		return nil, fmt.Errorf("open mapping as executable: %w", err)
+	}
+	lnk, err := threadgroup.OpenLink(pid, hint, file, func(tid int) (io.Closer, error) {
+		o := opts
+		o.PID = tid
+		l, err := ex.Uprobe("", prog, &o)
+		if err != nil {
+			return nil, err
+		}
+		return l, nil
+	})
+	if err != nil {
+		file.Close()
+		return nil, err
+	}
+	return lnk, nil
+}
+
+// refresh reopens the per-PID events whose task has exited while the process
+// is still running, for example when the main thread calls pthread_exit.
+func (hp *Probe) refresh() {
+	type entry struct {
+		pid libpf.PID
+		lnk *threadgroup.Link
+	}
+	hp.mu.Lock()
+	entries := make([]entry, 0, len(hp.attachments))
+	for pid, byKey := range hp.attachments {
+		for _, attached := range byKey {
+			if lnk, ok := attached.lnk.(*threadgroup.Link); ok && !attached.detaching {
+				entries = append(entries, entry{pid, lnk})
+			}
+		}
+	}
+	hp.mu.Unlock()
+
+	// Detach and Unload may close a link concurrently; Refresh then does nothing.
+	for _, e := range entries {
+		if ok, err := e.lnk.Refresh(); err != nil {
+			log.Debugf("heap probe: PID %d: %v", e.pid, err)
+		} else if ok {
+			log.Debugf("heap probe: PID %d: traced thread exited, reattached via TID %d",
+				e.pid, e.lnk.TID())
+		}
+	}
 }
 
 // Detach implements processmanager.ProbeAttacher.
@@ -508,6 +568,7 @@ func (hp *Probe) Detach(pid libpf.PID) {
 // lifecycle is clear and does not rely on Detach being called for every PID
 // during shutdown.
 func (hp *Probe) Unload() error {
+	hp.refresher.Stop()
 	hp.mu.Lock()
 	if hp.unloaded {
 		hp.mu.Unlock()

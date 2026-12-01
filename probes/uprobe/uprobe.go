@@ -21,6 +21,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"io"
 	"path/filepath"
 	"sync"
 
@@ -61,9 +62,12 @@ type probe struct {
 	// prog is the shared eBPF program loaded once in Load, reused across Attach calls.
 	prog *cebpf.Program
 
+	// refresher reopens events whose task has exited (see threadgroup.Link).
+	refresher *threadgroup.Refresher
+
 	mu       sync.Mutex
 	unloaded bool
-	links    map[libpf.PID][]link.Link
+	links    map[libpf.PID][]*threadgroup.Link
 }
 
 func (p *probe) String() string {
@@ -77,7 +81,7 @@ func New(cfg Config) (tracer.Probe, error) {
 	return &probe{
 		target: cfg.Target,
 		symbol: cfg.Symbol,
-		links:  make(map[libpf.PID][]link.Link),
+		links:  make(map[libpf.PID][]*threadgroup.Link),
 	}, nil
 }
 
@@ -139,7 +143,34 @@ func (p *probe) Load(_ context.Context, reg tracer.ProbeRegistrar, probeCtx *tra
 		p.prog = nil
 		return fmt.Errorf("registering process attacher: %w", err)
 	}
+	p.refresher = threadgroup.StartRefresher(threadgroup.RefreshInterval, p.refresh)
 	return nil
+}
+
+// refresh reopens the per-PID events whose task has exited while the process
+// is still running, for example when the main thread calls pthread_exit.
+func (p *probe) refresh() {
+	p.mu.Lock()
+	type entry struct {
+		pid libpf.PID
+		lnk *threadgroup.Link
+	}
+	entries := make([]entry, 0, len(p.links))
+	for pid, pidLinks := range p.links {
+		for _, lnk := range pidLinks {
+			entries = append(entries, entry{pid, lnk})
+		}
+	}
+	p.mu.Unlock()
+
+	for _, e := range entries {
+		if ok, err := e.lnk.Refresh(); err != nil {
+			log.Debugf("%s: PID %d: %v", p, e.pid, err)
+		} else if ok {
+			log.Debugf("%s: PID %d: traced thread exited, reattached via TID %d",
+				p, e.pid, e.lnk.TID())
+		}
+	}
 }
 
 // Match implements processmanager.ProbeAttacher.
@@ -158,28 +189,35 @@ func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 	if err != nil {
 		return fmt.Errorf("%s: open mapping %s: %w", p, mapping.Path, err)
 	}
-	defer mappingFile.Close()
 
 	fdFile, ok := mappingFile.(interface{ Fd() uintptr })
 	if !ok {
+		mappingFile.Close()
 		return fmt.Errorf("%s: mapping %s has no file descriptor", p, mapping.Path)
 	}
 	mappingPath := fmt.Sprintf("/proc/self/fd/%d", fdFile.Fd())
 
 	ex, err := link.OpenExecutable(mappingPath)
 	if err != nil {
+		mappingFile.Close()
 		return fmt.Errorf("%s: open mapping %s: %w", p, mapping.Path, err)
 	}
 
 	// The event is bound to one task of the process: the leader, or a live
-	// thread if the leader has already exited.
-	lnk, tid, err := threadgroup.Open(pid, 0, func(tid int) (link.Link, error) {
-		return ex.Uprobe(p.symbol, p.prog, &link.UprobeOptions{PID: tid})
+	// thread if the leader has already exited. The link keeps mappingFile open
+	// so that refresh can reopen the event through mappingPath.
+	lnk, err := threadgroup.OpenLink(pid, 0, mappingFile, func(tid int) (io.Closer, error) {
+		l, err := ex.Uprobe(p.symbol, p.prog, &link.UprobeOptions{PID: tid})
+		if err != nil {
+			return nil, err
+		}
+		return l, nil
 	})
 	if err != nil {
+		mappingFile.Close()
 		return fmt.Errorf("%s: attach to PID %d: %w", p, pid, err)
 	}
-	if tid != pid {
+	if tid := lnk.TID(); tid != pid {
 		log.Debugf("%s: PID %d leader has exited, attached via TID %d", p, pid, tid)
 	}
 
@@ -208,6 +246,7 @@ func (p *probe) Detach(pid libpf.PID) {
 }
 
 func (p *probe) Unload() error {
+	p.refresher.Stop()
 	p.mu.Lock()
 	defer p.mu.Unlock()
 	p.unloaded = true
