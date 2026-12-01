@@ -246,9 +246,9 @@ func (cd *CoredumpProcess) OpenMappingFile(m *RawMapping) (fs.File, error) {
 	return cd.Open(pfelf.FSPath(m.Path))
 }
 
-// GetMappingFileLastModified implements the Process interface.
-func (cd *CoredumpProcess) GetMappingFileLastModified(_ *RawMapping) int64 {
-	return 0
+// GetMappingFileStamp implements the Process interface.
+func (cd *CoredumpProcess) GetMappingFileStamp(_ *RawMapping) FileStamp {
+	return FileStamp{}
 }
 
 // CalculateMappingFileID implements the Process interface.

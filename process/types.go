@@ -76,6 +76,19 @@ func (m *RawMapping) IsVDSO() bool {
 	return m.Path == VdsoPathName
 }
 
+// FileStamp identifies one version of the file behind a (device, inode) pair.
+// The pair alone only identifies a file while it exists: filesystems such as
+// ext4 hand a freed inode number to the next file they create, and tools that
+// preserve or fix modification times (cp -p, tar, rsync -t, SOURCE_DATE_EPOCH
+// builds, the Nix store) give the new file the old one's mtime. The change
+// time cannot be set from user space and is updated when the inode is created
+// and on every content or metadata change, so it tells such files apart.
+type FileStamp struct {
+	ModTime    int64 // st_mtim in nanoseconds
+	ChangeTime int64 // st_ctim in nanoseconds
+	Size       int64 // st_size
+}
+
 func (m *RawMapping) GetOnDiskFileIdentifier() util.OnDiskFileIdentifier {
 	return util.OnDiskFileIdentifier{
 		DeviceID: m.Device,
@@ -159,9 +172,10 @@ type Process interface {
 	// even if it was deleted or replaced on disk after being mapped.
 	OpenMappingFile(*RawMapping) (fs.File, error)
 
-	// GetMappingFileLastModifed returns the timestamp when the backing file was last modified
-	// or zero if an error occurs or mapping file is not accessible via filesystem.
-	GetMappingFileLastModified(*RawMapping) int64
+	// GetMappingFileStamp returns the FileStamp of the backing file, or the
+	// zero FileStamp if an error occurs or the mapping file is not accessible
+	// via the filesystem.
+	GetMappingFileStamp(*RawMapping) FileStamp
 
 	// CalculateMappingFileID calculates FileID of the backing file.
 	CalculateMappingFileID(*RawMapping) (libpf.FileID, error)

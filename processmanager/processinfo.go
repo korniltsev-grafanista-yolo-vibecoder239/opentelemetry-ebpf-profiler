@@ -252,9 +252,11 @@ func (pm *ProcessManager) attachProbesForMapping(pr process.Process, m *process.
 func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMapping,
 	elfRef *pfelf.Reference,
 ) elfInfo {
+	// The (device, inode) key is reused once the file is deleted, so an entry
+	// is only valid for the same version of the file: see process.FileStamp.
 	key := mapping.GetOnDiskFileIdentifier()
-	lastModified := pr.GetMappingFileLastModified(mapping)
-	if info, ok := pm.elfInfoCache.Get(key); ok && info.lastModified == lastModified {
+	stamp := pr.GetMappingFileStamp(mapping)
+	if info, ok := pm.elfInfoCache.Get(key); ok && info.stamp == stamp {
 		// Cached data ok
 		pm.elfInfoCacheHit.Add(1)
 		return info
@@ -264,7 +266,7 @@ func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMap
 	pm.elfInfoCacheMiss.Add(1)
 
 	info := elfInfo{
-		lastModified: lastModified,
+		stamp: stamp,
 	}
 
 	var fileID libpf.FileID

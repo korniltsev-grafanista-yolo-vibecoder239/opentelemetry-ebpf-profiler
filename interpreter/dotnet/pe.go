@@ -1322,11 +1322,12 @@ func (pi *peInfo) parse(r io.ReaderAt) error {
 }
 
 // peErrEntry caches a previously-observed open/parse error against the
-// (dev,inode,mtime) of the mapping that produced it. mtime invalidation lets
-// us retry once the broken file is replaced.
+// (dev,inode) and FileStamp of the mapping that produced it. Stamp
+// invalidation lets us retry once the broken file is replaced, also when the
+// replacement reuses the inode number and keeps the mtime.
 type peErrEntry struct {
-	err          error
-	lastModified int64
+	err   error
+	stamp process.FileStamp
 }
 
 type peCache struct {
@@ -1376,9 +1377,9 @@ func (pc *peCache) init() error {
 
 func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo {
 	odk := mapping.GetOnDiskFileIdentifier()
-	lastModified := pr.GetMappingFileLastModified(mapping)
+	stamp := pr.GetMappingFileStamp(mapping)
 
-	if e, ok := pc.peInfoErrCache.Get(odk); ok && e.lastModified == lastModified {
+	if e, ok := pc.peInfoErrCache.Get(odk); ok && e.stamp == stamp {
 		pc.peInfoErrCacheHit.Add(1)
 		return &peInfo{err: e.err}
 	}
@@ -1386,7 +1387,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo 
 	f, err := pr.OpenMappingFile(mapping)
 	if err != nil {
 		if !errors.Is(err, os.ErrNotExist) {
-			pc.peInfoErrCache.Add(odk, peErrEntry{err, lastModified})
+			pc.peInfoErrCache.Add(odk, peErrEntry{err, stamp})
 		}
 		return &peInfo{err: err}
 	}
@@ -1394,7 +1395,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo 
 	file, ok := f.(io.ReaderAt)
 	if !ok {
 		err = errors.New("mapping file does not support io.ReaderAt")
-		pc.peInfoErrCache.Add(odk, peErrEntry{err, lastModified})
+		pc.peInfoErrCache.Add(odk, peErrEntry{err, stamp})
 		return &peInfo{err: err}
 	}
 
@@ -1406,7 +1407,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo 
 	var hdr [4096]byte
 	n, err := file.ReadAt(hdr[:], 0)
 	if err != nil && !errors.Is(err, io.EOF) {
-		pc.peInfoErrCache.Add(odk, peErrEntry{err, lastModified})
+		pc.peInfoErrCache.Add(odk, peErrEntry{err, stamp})
 		return &peInfo{err: err}
 	}
 	key := peHashFromHeader(hdr[:n])
@@ -1420,7 +1421,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo 
 	info := &peInfo{hash: key}
 	info.err = info.parse(file)
 	if info.err != nil {
-		pc.peInfoErrCache.Add(odk, peErrEntry{info.err, lastModified})
+		pc.peInfoErrCache.Add(odk, peErrEntry{info.err, stamp})
 		return info
 	}
 

@@ -587,17 +587,21 @@ func (sp *systemProcess) OpenMappingFile(m *RawMapping) (fs.File, error) {
 	return sp.getMappingFile(m)
 }
 
-func (sp *systemProcess) GetMappingFileLastModified(m *RawMapping) int64 {
+func (sp *systemProcess) GetMappingFileStamp(m *RawMapping) FileStamp {
 	f, err := sp.getMappingFile(m)
 	if err != nil {
-		return 0
+		return FileStamp{}
 	}
 	defer f.Close()
 	var st unix.Stat_t
 	if err := unix.Fstat(int(f.Fd()), &st); err == nil {
-		return st.Mtim.Nano()
+		return FileStamp{
+			ModTime:    st.Mtim.Nano(),
+			ChangeTime: st.Ctim.Nano(),
+			Size:       st.Size,
+		}
 	}
-	return 0
+	return FileStamp{}
 }
 
 // vdsoFileID caches the VDSO FileID. This assumes there is single instance of

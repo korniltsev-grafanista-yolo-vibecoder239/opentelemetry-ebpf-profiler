@@ -29,7 +29,7 @@ import (
 // error. This avoids inspection of non-ELF or corrupted files again and again.
 type elfInfo struct {
 	err           error
-	lastModified  int64
+	stamp         process.FileStamp
 	mappingFile   libpf.FrameMappingFile
 	addressMapper pfelf.AddressMapper
 }

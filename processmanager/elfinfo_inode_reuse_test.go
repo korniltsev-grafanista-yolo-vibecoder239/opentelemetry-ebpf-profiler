@@ -31,8 +31,12 @@ func (p *inodeReuseProcess) OpenMappingFile(*process.RawMapping) (fs.File, error
 	return os.Open(p.path)
 }
 
-func (p *inodeReuseProcess) GetMappingFileLastModified(*process.RawMapping) int64 {
-	return p.mtime
+func (p *inodeReuseProcess) GetMappingFileStamp(*process.RawMapping) process.FileStamp {
+	st, err := os.Stat(p.path)
+	if err != nil {
+		return process.FileStamp{}
+	}
+	return process.FileStamp{ModTime: p.mtime, ChangeTime: p.ctime, Size: st.Size()}
 }
 
 func (p *inodeReuseProcess) CalculateMappingFileID(*process.RawMapping) (libpf.FileID, error) {

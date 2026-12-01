@@ -81,8 +81,8 @@ func (tc *trackedCoredump) openFromSysroot(name string) (fs.File, error) {
 	return f, nil
 }
 
-func (tc *trackedCoredump) GetMappingFileLastModified(_ *process.RawMapping) int64 {
-	return 0
+func (tc *trackedCoredump) GetMappingFileStamp(_ *process.RawMapping) process.FileStamp {
+	return process.FileStamp{}
 }
 
 func (tc *trackedCoredump) warnMissing(fileName string) {

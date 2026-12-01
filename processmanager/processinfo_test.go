@@ -184,8 +184,8 @@ func (tp *testProcess) OpenMappingFile(*process.RawMapping) (fs.File, error) {
 	return nil, errors.New("not implemented")
 }
 
-func (tp *testProcess) GetMappingFileLastModified(*process.RawMapping) int64 {
-	return 0
+func (tp *testProcess) GetMappingFileStamp(*process.RawMapping) process.FileStamp {
+	return process.FileStamp{}
 }
 
 func (tp *testProcess) CalculateMappingFileID(*process.RawMapping) (libpf.FileID, error) {
