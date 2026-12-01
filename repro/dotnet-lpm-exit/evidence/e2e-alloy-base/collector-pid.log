@@ -1,0 +1,51 @@
+# collector debug lines mentioning PID 2970956 (3870 'symbolization failed' lines omitted)
+2026-12-01T18:47:14.666Z	debug	=> PID: 2970956 TID: 2970956
+2026-12-01T18:47:14.666Z	debug	= PID: 2970956
+2026-12-01T18:47:14.670Z	debug	Loading symbol addresses into eBPF map for PID 2970956 type 11
+2026-12-01T18:47:14.670Z	debug	Attached to Go go1.24.9 interpreter in PID 2970956
+2026-12-01T18:47:14.671Z	debug	Added 5 mappings, removed 0 mappings for PID 2970956 with 1 interpreters
+2026-12-01T18:47:14.671Z	debug	+ PID: 2970956
+2026-12-01T18:47:14.738Z	debug	=> PID: 2970956 TID: 2970956
+2026-12-01T18:47:14.738Z	debug	= PID: 2970956
+2026-12-01T18:47:14.797Z	debug	Attach PID 2970956, bias 7651bb61b000
+2026-12-01T18:47:14.797Z	debug	Loading symbol addresses into eBPF map for PID 2970956 type 10
+2026-12-01T18:47:14.797Z	debug	Attached to dotnet 8.0.34 interpreter in PID 2970956
+2026-12-01T18:47:14.834Z	debug	Removing symbol addresses from eBPF map for PID 2970956 type 11
+2026-12-01T18:47:14.835Z	debug	Added 13 mappings, removed 5 mappings for PID 2970956 with 1 interpreters
+2026-12-01T18:47:34.800Z	debug	=> PID: 2970956 TID: 2970956
+2026-12-01T18:47:34.800Z	debug	= PID: 2970956
+2026-12-01T18:47:34.800Z	debug	removing pid due to mappings read error: open /proc/2970956/maps: no such file or directory
+2026-12-01T18:47:34.800Z	debug	- PID: 2970956
+2026-12-01T18:47:34.800Z	debug	Removing symbol addresses from eBPF map for PID 2970956 type 10
+2026-12-01T18:47:35.457Z	debug	PID 2970956 deleted
+2026-12-01T18:47:35.457Z	debug	PID 2970956 exit latency 656 ms
+2026-12-01T18:48:07.068Z	debug	=> PID: 2970956 TID: 2970956
+2026-12-01T18:48:07.068Z	debug	= PID: 2970956
+2026-12-01T18:48:07.069Z	debug	Added 5 mappings, removed 0 mappings for PID 2970956 with 0 interpreters
+2026-12-01T18:48:07.069Z	debug	+ PID: 2970956
+2026-12-01T18:48:22.081Z	debug	=> PID: 2970956 TID: 2970956
+2026-12-01T18:48:22.081Z	debug	= PID: 2970956
+2026-12-01T18:48:22.081Z	debug	removing pid due to mappings read error: open /proc/2970956/maps: no such file or directory
+2026-12-01T18:48:22.081Z	debug	- PID: 2970956
+2026-12-01T18:48:22.707Z	debug	PID 2970956 deleted
+2026-12-01T18:48:22.707Z	debug	PID 2970956 exit latency 625 ms
+# .NET range sections and PE mappings (all PIDs on the CPU)
+2026-12-01T18:47:04.475Z	debug	Found offsets: task stack 0x20, pt_regs 0x3f48, tpbase 0x2608, vma vm_file 0x58, vma vm_flags 0x20, group_leader 0x0, start_time 0x0, target_pid_ns_level 0
+2026-12-01T18:47:14.797Z	debug	Attach PID 2970956, bias 7651bb61b000
+2026-12-01T18:47:14.834Z	debug	Found code range list head at 7651bbccb7b8
+2026-12-01T18:47:14.835Z	debug	76513d390000-76513d3a0000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d3a0000-76513d3b0000 flags:4  rangeListPtr 0x7651bbcb6fc8, type 4
+2026-12-01T18:47:14.835Z	debug	76513d3d0000-76513d3e0000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d3f0000-76513d400000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d410000-76513d420000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d450000-76513d4d0000 flags:2  heap: next:0 76513d450010-76513d4520d4 mapBase: 76513d450000 headerMap: 76513d423468
+2026-12-01T18:47:14.835Z	debug	76513d440000-76513d450000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d4e0000-76513d4f0000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d510000-76513d520000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d5c0000-76513d5d0000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d5e0000-76513d5f0000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d660000-76513d670000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	76513d700000-76513d710000 flags:4  rangeListPtr 0x7651bbcb7118, type 5
+2026-12-01T18:47:14.835Z	debug	Found link stub range list head at 5bb00b0ec0f0
+2026-12-01T18:47:14.835Z	debug	Found thunk stub range list head at 5bb00b0ec230
+2026-12-01T18:47:14.835Z	debug	Found VC/cache stub range list head at 5bb00b0cded0

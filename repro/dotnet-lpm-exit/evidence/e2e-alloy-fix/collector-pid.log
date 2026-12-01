@@ -1,0 +1,68 @@
+# collector debug lines mentioning PID 3001731 (0 'symbolization failed' lines omitted)
+2026-12-01T18:48:51.304Z	debug	=> PID: 3001731 TID: 3001731
+2026-12-01T18:48:51.408Z	debug	=> PID: 3001731 TID: 3001731
+2026-12-01T18:48:51.411Z	debug	= PID: 3001731
+2026-12-01T18:48:51.476Z	debug	Attach PID 3001731, bias 751d56a2c000
+2026-12-01T18:48:51.476Z	debug	Loading symbol addresses into eBPF map for PID 3001731 type 10
+2026-12-01T18:48:51.476Z	debug	Attached to dotnet 8.0.34 interpreter in PID 3001731
+2026-12-01T18:48:51.553Z	debug	Added 14 mappings, removed 0 mappings for PID 3001731 with 1 interpreters
+2026-12-01T18:48:51.553Z	debug	+ PID: 3001731
+2026-12-01T18:48:51.555Z	debug	= PID: 3001731
+2026-12-01T18:48:51.562Z	debug	Added 1 mappings, removed 0 mappings for PID 3001731 with 1 interpreters
+2026-12-01T18:49:11.438Z	debug	=> PID: 3001731 TID: 3001731
+2026-12-01T18:49:11.438Z	debug	= PID: 3001731
+2026-12-01T18:49:11.438Z	debug	removing pid due to mappings read error: open /proc/3001731/maps: no such file or directory
+2026-12-01T18:49:11.438Z	debug	- PID: 3001731
+2026-12-01T18:49:11.439Z	debug	Removing symbol addresses from eBPF map for PID 3001731 type 10
+2026-12-01T18:49:11.934Z	debug	PID 3001731 deleted
+2026-12-01T18:49:11.934Z	debug	PID 3001731 exit latency 495 ms
+2026-12-01T18:49:31.038Z	debug	=> PID: 3001731 TID: 3001731
+2026-12-01T18:49:31.038Z	debug	= PID: 3001731
+2026-12-01T18:49:31.039Z	debug	Added 5 mappings, removed 0 mappings for PID 3001731 with 0 interpreters
+2026-12-01T18:49:31.039Z	debug	+ PID: 3001731
+2026-12-01T18:49:46.036Z	debug	=> PID: 3001731 TID: 3001731
+2026-12-01T18:49:46.036Z	debug	= PID: 3001731
+2026-12-01T18:49:46.037Z	debug	removing pid due to mappings read error: open /proc/3001731/maps: no such file or directory
+2026-12-01T18:49:46.037Z	debug	- PID: 3001731
+2026-12-01T18:49:46.684Z	debug	PID 3001731 deleted
+2026-12-01T18:49:46.684Z	debug	PID 3001731 exit latency 647 ms
+# .NET range sections and PE mappings (all PIDs on the CPU)
+2026-12-01T18:48:40.558Z	debug	Found offsets: task stack 0x20, pt_regs 0x3f48, tpbase 0x2608, vma vm_file 0x58, vma vm_flags 0x20, group_leader 0x0, start_time 0x0, target_pid_ns_level 0
+2026-12-01T18:48:51.476Z	debug	Attach PID 3001731, bias 751d56a2c000
+2026-12-01T18:48:51.528Z	debug	Found code range list head at 751d570dc7b8
+2026-12-01T18:48:51.553Z	debug	mapped 751cd7a70000-751cd86f0000 System.Private.CoreLib.dll
+2026-12-01T18:48:51.553Z	debug	mapped 751d511fd000-751d51e2d000 System.Private.CoreLib.dll
+2026-12-01T18:48:51.553Z	debug	751cd7a70000-751cd86ef200 flags:0  module: 751cd7a54000 -> System.Private.CoreLib.dll
+2026-12-01T18:48:51.553Z	debug	751cd8770000-751cd8780000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd8780000-751cd8790000 flags:4  rangeListPtr 0x751d570c7fc8, type 4
+2026-12-01T18:48:51.553Z	debug	751cd87b0000-751cd87c0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd87d0000-751cd87e0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd87f0000-751cd8800000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd8830000-751cd88b0000 flags:2  heap: next:0 751cd8830010-751cd88320d4 mapBase: 751cd8830000 headerMap: 751cd8803468
+2026-12-01T18:48:51.553Z	debug	751cd8820000-751cd8830000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd88c0000-751cd88d0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd88f0000-751cd8900000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd89a0000-751cd89b0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd89c0000-751cd89d0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd8a40000-751cd8a50000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	751cd8ae0000-751cd8af0000 flags:4  rangeListPtr 0x751d570c8118, type 5
+2026-12-01T18:48:51.553Z	debug	Found link stub range list head at 578c78d250f0
+2026-12-01T18:48:51.553Z	debug	Found thunk stub range list head at 578c78d25230
+2026-12-01T18:48:51.553Z	debug	Found VC/cache stub range list head at 578c78d06ed0
+2026-12-01T18:48:51.561Z	debug	mapped 751cd7a70000-751cd86f0000 System.Private.CoreLib.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751cd8900000-751cd897f000 System.Console.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751cd89d0000-751cd8a30000 System.Threading.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751cd8a50000-751cd8ab3000 System.Runtime.InteropServices.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d501ad000-751d501c0000 System.Runtime.InteropServices.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d501c0000-751d501d0000 System.Threading.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d501d0000-751d501ff000 System.Console.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d50e03000-751d50e05000 Microsoft.Win32.Primitives.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d50e06000-751d50e0f000 System.Runtime.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d50e0f000-751d50e11000 app.dll
+2026-12-01T18:48:51.561Z	debug	mapped 751d511fd000-751d51e2d000 System.Private.CoreLib.dll
+2026-12-01T18:48:51.561Z	debug	751cd8900000-751cd897e600 flags:0  module: 751cd88ef790 -> System.Console.dll
+2026-12-01T18:48:51.561Z	debug	751cd89d0000-751cd8a2f800 flags:0  module: 751cd89be720 -> System.Threading.dll
+2026-12-01T18:48:51.561Z	debug	751cd8a50000-751cd8ab2800 flags:0  module: 751cd8a37060 -> System.Runtime.InteropServices.dll
+2026-12-01T18:48:51.562Z	debug	Found link stub range list head at 578c78d250f0
+2026-12-01T18:48:51.562Z	debug	Found thunk stub range list head at 578c78d25230
+2026-12-01T18:48:51.562Z	debug	Found VC/cache stub range list head at 578c78d06ed0

@@ -1,0 +1,124 @@
+// Copyright The OpenTelemetry Authors
+// SPDX-License-Identifier: Apache-2.0
+
+package ebpf // import "go.opentelemetry.io/ebpf-profiler/processmanager/ebpf"
+
+// DIAGNOSTIC ONLY (lead 2 of the dotnet LPM investigation). Tracks the last
+// writer of every pid_page_to_mapping_info key so that a native delete of a
+// missing key can be attributed to whoever removed it earlier.
+
+import (
+	"fmt"
+	"runtime"
+	"sort"
+	"strings"
+	"sync"
+	"time"
+	"unsafe"
+
+	"go.opentelemetry.io/ebpf-profiler/libpf"
+	"go.opentelemetry.io/ebpf-profiler/lpm"
+	"go.opentelemetry.io/ebpf-profiler/support"
+)
+
+type diagRec struct {
+	op  string // last operation on the key and who issued it
+	at  time.Time
+	val support.PIDPageMappingInfo
+}
+
+var (
+	diagMu       sync.Mutex
+	diagKeys     = make(map[support.PIDPage]diagRec)
+	diagLastMiss string
+)
+
+const diagMaxKeys = 1 << 20
+
+// diagWho returns up to n caller function names outside this package.
+func diagWho(n int) string {
+	pc := make([]uintptr, 12)
+	c := runtime.Callers(3, pc)
+	frames := runtime.CallersFrames(pc[:c])
+	var out []string
+	for {
+		f, more := frames.Next()
+		if !strings.Contains(f.Function, "processmanager/ebpf.") {
+			name := f.Function
+			if i := strings.LastIndex(name, "/"); i >= 0 {
+				name = name[i+1:]
+			}
+			out = append(out, name)
+			if len(out) == n {
+				break
+			}
+		}
+		if !more {
+			break
+		}
+	}
+	return strings.Join(out, "<")
+}
+
+func diagNote(k support.PIDPage, op string, v *support.PIDPageMappingInfo) {
+	diagMu.Lock()
+	defer diagMu.Unlock()
+	if len(diagKeys) >= diagMaxKeys {
+		diagKeys = make(map[support.PIDPage]diagRec)
+	}
+	r := diagRec{op: op, at: time.Now()}
+	if v != nil {
+		r.val = *v
+	} else if old, ok := diagKeys[k]; ok {
+		r.val = old.val
+	}
+	diagKeys[k] = r
+}
+
+// diagPreDelete is called before a native delete of prefixes. It looks every key
+// up, and for the missing ones summarises who touched the key last.
+func (impl *ebpfMapsImpl) diagPreDelete(pid libpf.PID, prefixes []lpm.Prefix) {
+	var v support.PIDPageMappingInfo
+	byOp := map[string]int{}
+	missing := 0
+	oldest := time.Duration(0)
+	for _, p := range prefixes {
+		k := getPIDPageFromPrefix(pid, p)
+		if err := impl.PidPageToMappingInfo.Lookup(unsafe.Pointer(&k), unsafe.Pointer(&v)); err == nil {
+			continue
+		}
+		missing++
+		diagMu.Lock()
+		r, ok := diagKeys[k]
+		diagMu.Unlock()
+		if !ok {
+			byOp["never-seen"]++
+			continue
+		}
+		prog := r.val.Bias_and_unwind_program >> 56
+		byOp[fmt.Sprintf("%s[prog%d]", r.op, prog)]++
+		if d := time.Since(r.at); d > oldest {
+			oldest = d
+		}
+	}
+	diagMu.Lock()
+	defer diagMu.Unlock()
+	if missing == 0 {
+		diagLastMiss = ""
+		return
+	}
+	ops := make([]string, 0, len(byOp))
+	for op, n := range byOp {
+		ops = append(ops, fmt.Sprintf("%dx %s", n, op))
+	}
+	sort.Strings(ops)
+	diagLastMiss = fmt.Sprintf("missing=%d/%d oldest=%s last=[%s]", missing, len(prefixes),
+		oldest.Round(time.Millisecond), strings.Join(ops, "; "))
+}
+
+// DiagLastMissing returns the summary of the last diagPreDelete call.
+func (impl *ebpfMapsImpl) DiagLastMissing() string {
+	diagMu.Lock()
+	defer diagMu.Unlock()
+	return diagLastMiss
+}

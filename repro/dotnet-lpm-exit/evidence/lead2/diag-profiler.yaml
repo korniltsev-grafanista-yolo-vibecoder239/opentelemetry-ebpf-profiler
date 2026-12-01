@@ -1,0 +1,27 @@
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    bpf_fs_root: /sys/fs/bpf/kk-dotnet-lpm-exit-investigation/diag/
+exporters:
+  debug:
+    verbosity: basic
+service:
+  telemetry:
+    logs:
+      level: info
+      sampling:
+        enabled: false
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48561
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

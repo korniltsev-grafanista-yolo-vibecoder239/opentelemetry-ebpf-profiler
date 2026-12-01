@@ -1,0 +1,52 @@
+# collector debug lines mentioning PID 2776371 (3864 'symbolization failed' lines omitted)
+2026-12-01T18:37:24.547Z	debug	=> PID: 2776371 TID: 2776371
+2026-12-01T18:37:24.547Z	debug	= PID: 2776371
+2026-12-01T18:37:24.551Z	debug	Loading symbol addresses into eBPF map for PID 2776371 type 11
+2026-12-01T18:37:24.551Z	debug	Attached to Go go1.24.9 interpreter in PID 2776371
+2026-12-01T18:37:24.552Z	debug	Added 5 mappings, removed 0 mappings for PID 2776371 with 1 interpreters
+2026-12-01T18:37:24.552Z	debug	+ PID: 2776371
+2026-12-01T18:37:24.641Z	debug	=> PID: 2776371 TID: 2776371
+2026-12-01T18:37:24.641Z	debug	= PID: 2776371
+2026-12-01T18:37:24.693Z	debug	Attach PID 2776371, bias 73ffbb207000
+2026-12-01T18:37:24.693Z	debug	Attached to dotnet 8.0.34 interpreter in PID 2776371
+2026-12-01T18:37:24.716Z	debug	Removing symbol addresses from eBPF map for PID 2776371 type 11
+2026-12-01T18:37:24.728Z	debug	Added 13 mappings, removed 5 mappings for PID 2776371 with 1 interpreters
+2026-12-01T18:37:44.683Z	debug	=> PID: 2776371 TID: 2776371
+2026-12-01T18:37:44.685Z	debug	= PID: 2776371
+2026-12-01T18:37:44.685Z	debug	removing pid due to mappings read error: open /proc/2776371/maps: no such file or directory
+2026-12-01T18:37:44.685Z	debug	- PID: 2776371
+2026-12-01T18:37:45.303Z	debug	PID 2776371 deleted
+2026-12-01T18:37:45.303Z	debug	PID 2776371 exit latency 618 ms
+2026-12-01T18:38:20.641Z	debug	=> PID: 2776371 TID: 2776371
+2026-12-01T18:38:20.641Z	debug	= PID: 2776371
+2026-12-01T18:38:20.642Z	debug	Added 5 mappings, removed 0 mappings for PID 2776371 with 0 interpreters
+2026-12-01T18:38:20.642Z	debug	+ PID: 2776371
+2026-12-01T18:38:35.644Z	debug	=> PID: 2776371 TID: 2776371
+2026-12-01T18:38:35.644Z	debug	= PID: 2776371
+2026-12-01T18:38:35.644Z	debug	removing pid due to mappings read error: open /proc/2776371/maps: no such file or directory
+2026-12-01T18:38:35.644Z	debug	- PID: 2776371
+2026-12-01T18:38:36.304Z	debug	PID 2776371 deleted
+2026-12-01T18:38:36.304Z	debug	PID 2776371 exit latency 660 ms
+# .NET range sections and PE mappings (all PIDs on the CPU)
+2026-12-01T18:37:16.321Z	debug	Found offsets: task stack 0x20, pt_regs 0x3f48, tpbase 0x2608, vma vm_file 0x58, vma vm_flags 0x20, group_leader 0x0, start_boottime 0x0, target_pid_ns_level 0
+2026-12-01T18:37:24.693Z	debug	Attach PID 2776371, bias 73ffbb207000
+2026-12-01T18:37:24.716Z	debug	Found code range list head at 73ffbb8b77b8
+2026-12-01T18:37:24.728Z	debug	mapped 73ff3c260000-73ff3cee0000 System.Private.CoreLib.dll
+2026-12-01T18:37:24.728Z	debug	mapped 73ffb59d5000-73ffb6605000 System.Private.CoreLib.dll
+2026-12-01T18:37:24.728Z	debug	73ff3c260000-73ff3cedf200 flags:0  module: 73ff3c244000 -> System.Private.CoreLib.dll
+2026-12-01T18:37:24.728Z	debug	73ff3cf70000-73ff3cf80000 flags:4  rangeListPtr 0x73ffbb8a2fc8, type 4
+2026-12-01T18:37:24.728Z	debug	73ff3cf60000-73ff3cf70000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3cfa0000-73ff3cfb0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3cfc0000-73ff3cfd0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3cfe0000-73ff3cff0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d010000-73ff3d020000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d020000-73ff3d0a0000 flags:2  heap: next:0 73ff3d020010-73ff3d0220d4 mapBase: 73ff3d020000 headerMap: 73ff3cff3468
+2026-12-01T18:37:24.728Z	debug	73ff3d0b0000-73ff3d0c0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d0e0000-73ff3d0f0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d190000-73ff3d1a0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d1b0000-73ff3d1c0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d230000-73ff3d240000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	73ff3d2d0000-73ff3d2e0000 flags:4  rangeListPtr 0x73ffbb8a3118, type 5
+2026-12-01T18:37:24.728Z	debug	Found link stub range list head at 558c743430f0
+2026-12-01T18:37:24.728Z	debug	Found thunk stub range list head at 558c74343230
+2026-12-01T18:37:24.728Z	debug	Found VC/cache stub range list head at 558c74324ed0

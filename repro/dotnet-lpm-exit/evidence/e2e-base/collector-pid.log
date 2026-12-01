@@ -1,0 +1,61 @@
+# collector debug lines mentioning PID 2546225 (0 'symbolization failed' lines omitted)
+2026-12-01T18:25:23.556Z	debug	=> PID: 2546225 TID: 2546225
+2026-12-01T18:25:23.556Z	debug	= PID: 2546225
+2026-12-01T18:25:23.563Z	debug	Loading symbol addresses into eBPF map for PID 2546225 type 11
+2026-12-01T18:25:23.563Z	debug	Attached to Go go1.24.9 interpreter in PID 2546225
+2026-12-01T18:25:23.564Z	debug	Added 5 mappings, removed 0 mappings for PID 2546225 with 1 interpreters
+2026-12-01T18:25:23.564Z	debug	+ PID: 2546225
+2026-12-01T18:25:23.618Z	debug	=> PID: 2546225 TID: 2546225
+2026-12-01T18:25:23.618Z	debug	= PID: 2546225
+2026-12-01T18:25:23.663Z	debug	Removing symbol addresses from eBPF map for PID 2546225 type 11
+2026-12-01T18:25:23.663Z	debug	Added 11 mappings, removed 5 mappings for PID 2546225 with 0 interpreters
+2026-12-01T18:25:23.724Z	debug	=> PID: 2546225 TID: 2546225
+2026-12-01T18:25:23.724Z	debug	= PID: 2546225
+2026-12-01T18:25:23.768Z	debug	Attach PID 2546225, bias 77329595c000
+2026-12-01T18:25:23.768Z	debug	Attached to dotnet 8.0.34 interpreter in PID 2546225
+2026-12-01T18:25:23.776Z	debug	Added 4 mappings, removed 0 mappings for PID 2546225 with 1 interpreters
+2026-12-01T18:25:43.674Z	debug	=> PID: 2546225 TID: 2546225
+2026-12-01T18:25:43.674Z	debug	= PID: 2546225
+2026-12-01T18:25:43.674Z	debug	removing pid due to mappings read error: open /proc/2546225/maps: no such file or directory
+2026-12-01T18:25:43.674Z	debug	- PID: 2546225
+2026-12-01T18:25:44.257Z	debug	PID 2546225 deleted
+2026-12-01T18:25:44.257Z	debug	PID 2546225 exit latency 583 ms
+2026-12-01T18:25:59.133Z	debug	=> PID: 2546225 TID: 2546225
+2026-12-01T18:25:59.133Z	debug	= PID: 2546225
+2026-12-01T18:25:59.134Z	debug	Added 5 mappings, removed 0 mappings for PID 2546225 with 0 interpreters
+2026-12-01T18:25:59.134Z	debug	+ PID: 2546225
+# .NET range sections and PE mappings (all PIDs on the CPU)
+2026-12-01T18:25:14.818Z	debug	Found offsets: task stack 0x20, pt_regs 0x3f48, tpbase 0x2608, vma vm_file 0x58, vma vm_flags 0x20, group_leader 0x0, start_boottime 0x0, target_pid_ns_level 0
+2026-12-01T18:25:23.768Z	debug	Attach PID 2546225, bias 77329595c000
+2026-12-01T18:25:23.769Z	debug	Found code range list head at 77329600c7b8
+2026-12-01T18:25:23.776Z	debug	mapped 7732169e0000-773217660000 System.Private.CoreLib.dll
+2026-12-01T18:25:23.776Z	debug	mapped 773217870000-7732178ef000 System.Console.dll
+2026-12-01T18:25:23.776Z	debug	mapped 773217940000-7732179a0000 System.Threading.dll
+2026-12-01T18:25:23.776Z	debug	mapped 7732179c0000-773217a23000 System.Runtime.InteropServices.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fce1000-77328fce3000 Microsoft.Win32.Primitives.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fce3000-77328fcf6000 System.Runtime.InteropServices.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fcf6000-77328fd06000 System.Threading.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fd06000-77328fd35000 System.Console.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fd36000-77328fd3f000 System.Runtime.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77328fd3f000-77328fd41000 app.dll
+2026-12-01T18:25:23.776Z	debug	mapped 77329012d000-773290d5d000 System.Private.CoreLib.dll
+2026-12-01T18:25:23.776Z	debug	7732169e0000-77321765f200 flags:0  module: 7732169c4000 -> System.Private.CoreLib.dll
+2026-12-01T18:25:23.776Z	debug	7732176f0000-773217700000 flags:4  rangeListPtr 0x773295ff7fc8, type 4
+2026-12-01T18:25:23.776Z	debug	7732176e0000-7732176f0000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217720000-773217730000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217740000-773217750000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217760000-773217770000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217790000-7732177a0000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	7732177a0000-773217820000 flags:2  heap: next:0 7732177a0010-7732177a20d4 mapBase: 7732177a0000 headerMap: 773217773468
+2026-12-01T18:25:23.776Z	debug	773217830000-773217840000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217870000-7732178ee600 flags:0  module: 77321785f790 -> System.Console.dll
+2026-12-01T18:25:23.776Z	debug	773217860000-773217870000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217910000-773217920000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217930000-773217940000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	773217940000-77321799f800 flags:0  module: 77321792e720 -> System.Threading.dll
+2026-12-01T18:25:23.776Z	debug	7732179b0000-7732179c0000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	7732179c0000-773217a22800 flags:0  module: 7732179a7060 -> System.Runtime.InteropServices.dll
+2026-12-01T18:25:23.776Z	debug	773217a50000-773217a60000 flags:4  rangeListPtr 0x773295ff8118, type 5
+2026-12-01T18:25:23.776Z	debug	Found link stub range list head at 593f7089b0f0
+2026-12-01T18:25:23.776Z	debug	Found thunk stub range list head at 593f7089b230
+2026-12-01T18:25:23.776Z	debug	Found VC/cache stub range list head at 593f7087ced0

@@ -1,0 +1,35 @@
+# Profiler config for the .NET LPM exit e2e check. Only CPU 12 is sampled;
+# run.sh pins the workloads to it. Samples go to the local sink, metrics to
+# 127.0.0.1:48572.
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "12"
+    bpf_fs_root: /sys/fs/bpf/kk-dotnet-lpm-exit-investigation/e2e/
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48571
+    compression: none
+    tls:
+      insecure: true
+service:
+  telemetry:
+    logs:
+      level: debug
+      sampling:
+        enabled: false
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48572
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]

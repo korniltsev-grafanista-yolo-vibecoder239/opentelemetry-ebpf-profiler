@@ -1,0 +1,5 @@
+agent_hashmap_pid_page_to_mapping_info_size 1.01171e+06
+bpf_dotnet_attempts 1934
+bpf_dotnet_frames 3868
+bpf_errors_empty_stack 52
+bpf_native_errors_wrong_text_section 82

@@ -1,0 +1,20 @@
+PID 2845469
+  map live      : total= 120 dummy=True  by_prog={'1': 71, '8': 49}
+  map exit      : total=   0 dummy=False by_prog={}
+  map reuse     : total=  16 dummy=True  by_prog={'1': 16}
+  map reuse-exit: total=   0 dummy=False by_prog={}
+  sled pages by unwinder (512 pages): {'prog1': 512}
+  bpf_dotnet_attempts during reuse: +0
+  bpf_errors_empty_stack during reuse: +4
+  bpf_dotnet_errors_bad_fp during reuse: +0
+  bpf_native_errors_wrong_text_section during reuse: +9
+  samples exe=dotnet: 1918
+     1553  leaf dotnet:Program.Main
+      357  leaf dotnet:Program.Work
+        6  leaf abort-marker:err=4012
+        1  leaf kernel:e1000_xmit_frame
+        1  leaf kernel:mas_ascend
+  samples exe=spinat: 1441
+     1439  leaf native:...@libsled.so
+        1  leaf kernel:e1000_xmit_frame
+        1  leaf kernel:irqentry_exit

@@ -1,0 +1,5 @@
+spinat PID 2712083: SPINAT pid 2712083 sled 0x7e0000000000-0x7e0000200000
+syncs of the PID: 9
+      1 2026-12-01T18:33:54.127Z	debug	Added 5 mappings, removed 0 mappings for PID 2712083 with 0 interpreters
+      1 2026-12-01T18:33:54.127Z	error	Failed to update pid_page_to_mapping_info (pid: 2712083, mapping: 0x7e0000000000): unsupported bias value (too large): 0xffff7dfffffff000
+samples by leaf: {'abort-marker:err=4012': 764, 'kernel:irqentry_exit': 2, 'kernel:handle_softirqs': 1, 'kernel:e1000_clean': 1, 'kernel:e1000_xmit_frame': 1}

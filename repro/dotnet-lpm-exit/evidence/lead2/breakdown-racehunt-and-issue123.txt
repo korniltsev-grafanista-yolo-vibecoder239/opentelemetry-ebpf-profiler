@@ -1,0 +1,18 @@
+r07/prof/inst-28.log: 545 lines, 11 PIDs
+     545 lines  11 PIDs  node+hugemaps preload (V8, issue 125)
+r07/prof/inst-29.log: 1094 lines, 15 PIDs
+    1094 lines  15 PIDs  node+hugemaps preload (V8, issue 125)
+r08/prof/inst-31.log: 7 lines, 6 PIDs
+       2 lines   1 PIDs  insert failed earlier: unsupported bias value (too large): 0xffff7b1186000000
+       2 lines   2 PIDs  issue 125 e2e node
+       1 lines   1 PIDs  unattributed
+       1 lines   1 PIDs  insert failed earlier: unsupported bias value (too large): 0xe8007b1186000000
+       1 lines   1 PIDs  insert failed earlier: unsupported bias value (too large): 0xff017b1186000000
+issue123-churn1/base.log: 38467 lines, 13 PIDs
+   38467 lines  13 PIDs  node+hugemaps preload (V8, issue 125)
+issue123-churn1/fixcount.log: 38897 lines, 12 PIDs
+   38897 lines  12 PIDs  node+hugemaps preload (V8, issue 125)
+issue123-churn1/alloy-base.log: 38376 lines, 14 PIDs
+   38376 lines  14 PIDs  node+hugemaps preload (V8, issue 125)
+issue123-churn1/alloy-fixcount.log: 38636 lines, 14 PIDs
+   38636 lines  14 PIDs  node+hugemaps preload (V8, issue 125)

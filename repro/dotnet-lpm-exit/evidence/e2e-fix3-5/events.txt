@@ -1,0 +1,13 @@
+1796150436752321253 COLLECTOR 2842900 .scratch/bin/otelcol-fix3
+1796150445254139419 DOTNET 2845469 dotnet /app/app.dll 
+1796150467491882180 SNAP live {"total": 120, "by_prog": {"1": 71, "8": 49}, "dummy": true}
+1796150467535971569 DOTNET-EXIT 2845469
+1796150482834059566 SNAP exit {"total": 0, "by_prog": {}, "dummy": false}
+1796150482872719716 REUSE-WINDOW 0 entries=0
+1796150482882218926 no .NET entries left after exit; mapping the sled at the window of the live snapshot
+1796150482908183361 REUSE-WINDOW(live) 0x73733e800000 entries=19
+1796150483922516697 REUSE-START SPINAT pid 2845469 sled 0x73733e800000-0x73733ea00000 
+1796150493087441488 SNAP reuse {"total": 16, "by_prog": {"1": 16}, "dummy": true}
+1796150497959167230 REUSE-EXIT SPINAT pid 2845469 sled 0x73733e800000-0x73733ea00000
+1796150503143489302 SNAP reuse-exit {"total": 0, "by_prog": {}, "dummy": false}
+sled pages by unwinder (512 pages): {'prog1': 512}

@@ -1,0 +1,6 @@
+spinat PID 2680792: SPINAT pid 2680792 sled 0x7e0000000000-0x7e0000200000
+syncs of the PID: 9
+      1 2026-12-01T18:32:12.905Z	error	Failed to update pid_page_to_mapping_info (pid: 2680792, page: 0x7e0000000000/43): unsupported bias value (too large): 0xffff7dfffffff000
+      1 2026-12-01T18:32:12.906Z	debug	Added 5 mappings, removed 0 mappings for PID 2680792 with 0 interpreters
+      1 2026-12-01T18:32:20.910Z	error	Failed to delete mappings for PID 2680792: batch delete: key does not exist
+samples by leaf: {'abort-marker:err=4012': 762, 'kernel:e1000_clean': 5, 'kernel:handle_softirqs': 2}

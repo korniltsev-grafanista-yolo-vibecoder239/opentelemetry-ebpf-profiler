@@ -1,0 +1,27 @@
+diagnostic profiler (main 36fadc88 + diag/diag.patch), all CPUs, 19 Hz, started 2026-12-01T18:15:01Z, stopped 18:50:35Z
+'Failed to delete mappings ... key does not exist': 152068 (first 2026-12-01T18:30:03.080Z, last 2026-12-01T18:50:30.323Z)
+'Failed to update pid_page_to_mapping_info': no space left on device 152113, unsupported bias 2 (the bias ones are this investigation's insertfail e2e)
+DIAG lines: 152068; PID had a failed insert earlier in the log: 152068; did not: 0
+by caller: {'sync': 48815, 'exit': 103253}
+by last writer of the missing keys:
+  151753 missing keys never inserted (no insert seen by the diag tracker)
+    294 missing keys last removed by an earlier native delete of the same PID (older mapping at that address; the new mapping insert failed)
+     21 both of the above
+missing keys last deleted by an interpreter (idel): 0
+by executable (top 15):
+  145761 lpmfill
+   3032 node
+    654 python3.14
+    387 mapper
+    172 date
+    112 java
+    108 sleep
+    104 curl
+    100 touch
+     94 ln
+     86 cat
+     69 python3.13
+     64 udevadm
+     62 seq
+     61 pidreuse
+  ... 135 executables in total

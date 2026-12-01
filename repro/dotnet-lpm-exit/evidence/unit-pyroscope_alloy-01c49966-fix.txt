@@ -1,0 +1,18 @@
+# pyroscope_alloy 01c49966 + both fixes (pyroscope_alloy/fix.patch)
+=== RUN   TestDotnetDetachRemovesLPMPrefixes
+    lpm_detach_test.go:123: live process: 10 pid_page_to_mapping_info prefixes for PID 4242
+    lpm_detach_test.go:131: after Detach: 0 prefixes left for PID 4242; lookup(0x7f1234560010) routed=false prog=0
+--- PASS: TestDotnetDetachRemovesLPMPrefixes (0.00s)
+=== RUN   TestDotnetDetachAfterDoubleAddRange
+--- PASS: TestDotnetDetachAfterDoubleAddRange (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/interpreter/dotnet	0.009s
+=== RUN   TestNativeLPMInsertFailureIsRetriedAndNotDeletedTwice
+time=2026-12-01T18:42:08.680Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T18:42:08.682Z level=ERROR msg="Failed to update pid_page_to_mapping_info (pid: 5151, page: 0x7f3000004000/50): update: no space left on device"
+    lpm_insert_failure_test.go:178: sync 1 (map full): 2 of 5 prefixes of /usr/lib/x86_64-linux-gnu/libz.so.1 inserted
+    lpm_insert_failure_test.go:186: sync 2 (space available, mapping unchanged): 5 of 5 prefixes inserted
+    lpm_insert_failure_test.go:192: exit: delete errors [], entries left 0
+--- PASS: TestNativeLPMInsertFailureIsRetriedAndNotDeletedTwice (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager	0.011s

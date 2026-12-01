@@ -1,0 +1,9 @@
+# Unfixed (main 36fadc88) and fixed (both fixes) profilers side by side on CPU 12, same .NET 8 process each round.
+# agent_dotnet_symbolization_failures (absent = 0) and bpf_dotnet_frames at the end of each round.
+round 1: unfixed (side) 726 failures / 3867 .NET frames | fixed (run.sh) 0 failures / 3806 .NET frames
+round 2: unfixed (side) 2342 failures / 3874 .NET frames | fixed (run.sh) 3818 failures / 3872 .NET frames
+round 3: unfixed (side) 3506 failures / 3872 .NET frames | fixed (run.sh) 3520 failures / 3878 .NET frames
+# Fixed profiler in the same rounds, map entries of the .NET PID (prog 8 / total):
+round 1:  map live : total= 126 dummy=True by_prog={'1': 83, '8': 43}; map exit : total= 0 dummy=False by_prog={};
+round 2:  map live : total= 69 dummy=True by_prog={'1': 53, '8': 16}; map exit : total= 0 dummy=False by_prog={};
+round 3:  map live : total= 68 dummy=True by_prog={'1': 53, '8': 15}; map exit : total= 0 dummy=False by_prog={};

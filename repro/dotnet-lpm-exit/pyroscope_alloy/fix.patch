@@ -1,0 +1,254 @@
+diff --git a/interpreter/dotnet/instance.go b/interpreter/dotnet/instance.go
+index 1857fdda..fa2c908d 100644
+--- a/interpreter/dotnet/instance.go
++++ b/interpreter/dotnet/instance.go
+@@ -4,6 +4,7 @@
+ package dotnet // import "go.opentelemetry.io/ebpf-profiler/interpreter/dotnet"
+ 
+ import (
++	"errors"
+ 	"fmt"
+ 	"slices"
+ 	"strings"
+@@ -13,6 +14,7 @@ import (
+ 	"go.opentelemetry.io/ebpf-profiler/internal/log"
+ 	"go.opentelemetry.io/ebpf-profiler/support"
+ 
++	cebpf "github.com/cilium/ebpf"
+ 	"github.com/elastic/go-freelru"
+ 
+ 	"go.opentelemetry.io/ebpf-profiler/host"
+@@ -261,18 +263,46 @@ func (i *dotnetInstance) addRange(ebpf interpreter.EbpfHandler, pid libpf.PID,
+ 		unwinder = support.ProgUnwindDotnet10
+ 	}
+ 
+-	rs := dotnetRangeSection{
+-		prefixes: prefixes,
+-	}
+-	i.ranges[lowAddress] = rs
+-
+-	for _, prefix := range rs.prefixes {
++	// Remember only the prefixes this instance inserted, so that Detach does
++	// not delete keys that belong to someone else (UpdateNoExist fails when
++	// the key already exists, e.g. for a native mapping). addRangeSection can
++	// call this twice for the same lowAddress (stub RangeList, then code heap
++	// or R2R module), so extend an existing entry instead of replacing it.
++	rs := i.ranges[lowAddress]
++	for _, prefix := range prefixes {
+ 		err := ebpf.UpdatePidInterpreterMapping(pid, prefix, unwinder,
+ 			host.FileID(stubTypeOrHdrMap), uint64(mapBase))
+ 		if err != nil {
+ 			log.Debugf("Failed to update interpreter mapping: %v", err)
++			continue
++		}
++		rs.prefixes = append(rs.prefixes, prefix)
++	}
++	i.ranges[lowAddress] = rs
++}
++
++// Detach removes the pid_page_to_mapping_info prefixes this instance inserted.
++// It is called when the process exits or the runtime is unmapped; without it
++// the prefixes outlive the process and route a reused PID to the .NET unwinder.
++func (i *dotnetInstance) Detach(ebpf interpreter.EbpfHandler, pid libpf.PID) error {
++	i.mu.Lock()
++	defer i.mu.Unlock()
++
++	err := ebpf.DeleteProcData(libpf.Dotnet, pid)
++	for addr, rs := range i.ranges {
++		for _, prefix := range rs.prefixes {
++			if err2 := ebpf.DeletePidInterpreterMapping(pid, prefix); err2 != nil &&
++				!errors.Is(err2, cebpf.ErrKeyNotExist) {
++				err = errors.Join(err, fmt.Errorf("failed to remove page 0x%x/%d: %w",
++					prefix.Key, prefix.Length, err2))
++			}
+ 		}
++		delete(i.ranges, addr)
++	}
++	if err != nil {
++		return fmt.Errorf("failed to detach dotnetInstance from PID %d: %w", pid, err)
+ 	}
++	return nil
+ }
+ 
+ // walkRangeList processes stub ranges from a RangeList
+@@ -650,10 +680,6 @@ func (i *dotnetInstance) getMethod(codeHeaderPtr libpf.Address) (*dotnetMethod,
+ 	return method, nil
+ }
+ 
+-func (i *dotnetInstance) Detach(ebpf interpreter.EbpfHandler, pid libpf.PID) error {
+-	return ebpf.DeleteProcData(libpf.Dotnet, pid)
+-}
+-
+ func (i *dotnetInstance) getDacSlot(slot uint) libpf.Address {
+ 	// dotnet6 records everything as RVAs and starting dotnet7 they are pointers
+ 	// see: https://github.com/dotnet/runtime/pull/68065
+diff --git a/processmanager/processinfo.go b/processmanager/processinfo.go
+index 52fdc37a..383f29c9 100644
+--- a/processmanager/processinfo.go
++++ b/processmanager/processinfo.go
+@@ -22,6 +22,7 @@ import (
+ 	"syscall"
+ 	"time"
+ 
++	cebpf "github.com/cilium/ebpf"
+ 	"go.opentelemetry.io/otel/attribute"
+ 	"golang.org/x/sys/unix"
+ 
+@@ -317,32 +318,51 @@ func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMap
+ 	return info
+ }
+ 
+-func (pm *ProcessManager) processNewMapping(pid libpf.PID, m *Mapping) uint64 {
++// processNewMapping inserts the pid_page_to_mapping_info prefixes of m. It
++// returns the number of prefixes inserted and the resulting state, which the
++// caller stores in the mapping so that a failed insert is retried at the next
++// synchronization and not deleted when the mapping goes away.
++func (pm *ProcessManager) processNewMapping(pid libpf.PID, m *Mapping) (uint64, lpmState) {
+ 	mf := m.FrameMapping.Value()
+ 
+ 	// Update the eBPF maps with information about this mapping.
+ 	prefixes, err := lpm.CalculatePrefixList(uint64(m.Vaddr), uint64(m.Vaddr+mf.End-mf.Start))
+ 	if err != nil {
+ 		log.Errorf("Failed to create LPM entries for PID %d: %v", pid, err)
+-		return 0
++		return 0, lpmNone
+ 	}
+ 
+-	added := uint64(0)
+ 	bias := uint64(m.Vaddr - mf.Start)
++	if _, err = support.EncodeBiasAndUnwindProgram(bias, support.ProgUnwindNative); err != nil {
++		// The same for every prefix and every retry.
++		log.Errorf("Failed to update pid_page_to_mapping_info (pid: %d, mapping: 0x%x): %v",
++			pid, uint64(m.Vaddr), err)
++		return 0, lpmNone
++	}
++
++	added := uint64(0)
+ 	fileID := uint64(host.FileIDFromLibpf(mf.File.Value().FileID))
+ 	for _, prefix := range prefixes {
+ 		if err = pm.ebpf.UpdatePidPageMappingInfo(pid, prefix, fileID, bias); err != nil {
+ 			log.Errorf("Failed to update pid_page_to_mapping_info (pid: %d, page: 0x%x/%d): %v",
+ 				pid, prefix.Key, prefix.Length, err)
+-			break
++			return added, lpmIncomplete
+ 		}
+ 		added++
+ 	}
+-	return added
++	return added, lpmComplete
+ }
+ 
+ func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint64 {
+ 	mf := m.FrameMapping.Value()
++	fileID := host.FileIDFromLibpf(mf.File.Value().FileID)
++	defer pm.eim.DecRef(fileID)
++
++	if m.lpm == lpmNone {
++		// Nothing was inserted for this mapping.
++		return 0
++	}
++
+ 	prefixes, err := lpm.CalculatePrefixList(uint64(m.Vaddr), uint64(m.Vaddr+mf.End-mf.Start))
+ 	if err != nil {
+ 		log.Errorf("Failed to create LPM entries for PID %d: %v", pid, err)
+@@ -351,11 +371,14 @@ func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint6
+ 
+ 	deleted, err := pm.ebpf.DeletePidPageMappingInfo(pid, prefixes)
+ 	if err != nil {
+-		log.Errorf("Failed to delete mappings for PID %d: %v", pid, err)
++		if m.lpm == lpmIncomplete && errors.Is(err, cebpf.ErrKeyNotExist) {
++			// Expected: some prefixes were never inserted.
++			log.Debugf("Deleted %d of %d prefixes of an incomplete mapping for PID %d",
++				deleted, len(prefixes), pid)
++		} else {
++			log.Errorf("Failed to delete mappings for PID %d: %v", pid, err)
++		}
+ 	}
+-
+-	fileID := host.FileIDFromLibpf(mf.File.Value().FileID)
+-	pm.eim.DecRef(fileID)
+ 	return deleted
+ }
+ 
+@@ -664,7 +687,8 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	interpretersValid := make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
+ 	capHint := max(32, min(len(oldMappings), 256))
+ 	mappings := make([]Mapping, 0, capHint)
+-	mpAdd := make([]*Mapping, 0, capHint)
++	// Indices into mappings: the slice may still grow while it is filled.
++	mpAdd := make([]int, 0, capHint)
+ 
+ 	pm.mappingStats.numProcAttempts.Add(1)
+ 	start := time.Now()
+@@ -701,10 +725,12 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 
+ 		if mappingNeeded {
+ 			var fm libpf.FrameMapping
++			state := lpmComplete
+ 			if oldm, ok := mpRemove[m.Vaddr]; ok {
+ 				if oldm.Length == m.Length && oldm.Device == m.Device && oldm.Inode == m.Inode {
+ 					delete(mpRemove, m.Vaddr)
+ 					fm = oldm.FrameMapping
++					state = oldm.lpm
+ 				}
+ 			}
+ 			newMapping := false
+@@ -729,9 +755,11 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 					Device:       m.Device,
+ 					Inode:        m.Inode,
+ 					FrameMapping: fm,
++					lpm:          state,
+ 				})
+-				if newMapping {
+-					mpAdd = append(mpAdd, &mappings[len(mappings)-1])
++				// Retry the prefixes of a mapping whose insert failed earlier.
++				if newMapping || state == lpmIncomplete {
++					mpAdd = append(mpAdd, len(mappings)-1)
+ 				}
+ 			}
+ 		}
+@@ -802,8 +830,11 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 
+ 	// Add new mappings
+ 	numChanges = 0
+-	for _, m := range mpAdd {
+-		numChanges += pm.processNewMapping(pid, m)
++	for _, idx := range mpAdd {
++		m := &mappings[idx]
++		added, state := pm.processNewMapping(pid, m)
++		m.lpm = state
++		numChanges += added
+ 	}
+ 
+ 	pm.mu.Lock()
+diff --git a/processmanager/types.go b/processmanager/types.go
+index 31d16eb9..a1faa325 100644
+--- a/processmanager/types.go
++++ b/processmanager/types.go
+@@ -162,8 +162,26 @@ type Mapping struct {
+ 
+ 	// FrameMapping data for this mapping.
+ 	FrameMapping libpf.FrameMapping
++
++	// lpm records whether the pid_page_to_mapping_info prefixes of this
++	// mapping are in place.
++	lpm lpmState
+ }
+ 
++// lpmState is the state of a native mapping's pid_page_to_mapping_info prefixes.
++type lpmState uint8
++
++const (
++	// lpmComplete: all prefixes were inserted.
++	lpmComplete lpmState = iota
++	// lpmIncomplete: an insert failed (e.g. the map was full); the missing
++	// prefixes are retried at the next synchronization.
++	lpmIncomplete
++	// lpmNone: the mapping cannot be represented (e.g. its bias does not fit);
++	// nothing was inserted and there is nothing to delete.
++	lpmNone
++)
++
+ // GetOnDiskFileIdentifier returns the OnDiskFileIdentifier for the mapping
+ func (m *Mapping) GetOnDiskFileIdentifier() util.OnDiskFileIdentifier {
+ 	return util.OnDiskFileIdentifier{

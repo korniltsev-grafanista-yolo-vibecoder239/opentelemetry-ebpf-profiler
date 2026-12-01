@@ -1,0 +1,15 @@
+run            build                        .NET(prog8)/total entries      sled pages      reuse samples          .NET app samples    syncs before exit (ms after docker run)
+                                            live     exit    reuse         -> .NET         total  .NET-error      total  unsymbolized
+e2e-base       main 36fadc88                46/130   46/46   46/62           399/512      1448   1117        1940        0      -133 -34 78
+e2e-base-2     main 36fadc88                43/123   43/43   43/60           399/512      1440   1125        1944        0      -142 43 52
+e2e-base-3     main 36fadc88                48/124   48/48   48/63           367/512      1450   1034        1889        0      561
+e2e-base-4     main 36fadc88                15/73    15/15   15/31           224/512      1453    620        1935     1926      -142 5
+e2e-base-5     main 36fadc88                49/130   49/49   49/66           351/512      1452   1001        1939        0      -111 126 127
+e2e-base-6     main 36fadc88                48/119   48/48   48/64           367/512      1451   1042        1901        0      -138 586 587 590
+e2e-fix        dotnet fix v1                30/89    0/0     0/15              0/512      1452      0        1943     1928      -120 23
+e2e-fix-2      dotnet fix v1                16/79    0/0     0/15              0/512      1445      0        1945     1930      -147 35
+e2e-fix-3      dotnet fix v1                26/94    0/0     0/15              0/512      1443      0        1944     1924      -144 30
+e2e-fix3-4     final (both fixes)           29/92    0/0     0/16              0/512      1453      0        1942     1929      -145 30
+e2e-fix3-5     final (both fixes)           49/120   0/0     0/16              0/512      1441      0        1918        0      271
+e2e-alloy-base pyroscope_alloy 01c49966     16/80    16/16   16/32           224/512      1454    657        1944     1932      -177 -13
+e2e-alloy-fix  pyroscope_alloy + fix.patch  52/125   0/0     0/16              0/512      1454      0        1941        0      25 34

@@ -1,0 +1,142 @@
+diff --git a/processmanager/ebpf/ebpf.go b/processmanager/ebpf/ebpf.go
+index f6248bf6..a59d7ee6 100644
+--- a/processmanager/ebpf/ebpf.go
++++ b/processmanager/ebpf/ebpf.go
+@@ -244,8 +244,12 @@ func (impl *ebpfMapsImpl) UpdatePidInterpreterMapping(pid libpf.PID, prefix lpm.
+ 		Bias_and_unwind_program: biasAndUnwindProgram,
+ 	}
+ 
+-	return impl.PidPageToMappingInfo.Update(unsafe.Pointer(&cKey), unsafe.Pointer(&cValue),
++	err = impl.PidPageToMappingInfo.Update(unsafe.Pointer(&cKey), unsafe.Pointer(&cValue),
+ 		cebpf.UpdateNoExist)
++	if err == nil {
++		diagNote(cKey, "ins:"+diagWho(1), &cValue)
++	}
++	return err
+ }
+ 
+ // DeletePidInterpreterMapping removes the element specified by pid, prefix and a corresponding
+@@ -254,7 +258,11 @@ func (impl *ebpfMapsImpl) UpdatePidInterpreterMapping(pid libpf.PID, prefix lpm.
+ // longer needed.
+ func (impl *ebpfMapsImpl) DeletePidInterpreterMapping(pid libpf.PID, prefix lpm.Prefix) error {
+ 	cKey := getPIDPageFromPrefix(pid, prefix)
+-	return impl.PidPageToMappingInfo.Delete(unsafe.Pointer(&cKey))
++	err := impl.PidPageToMappingInfo.Delete(unsafe.Pointer(&cKey))
++	if err == nil {
++		diagNote(cKey, "idel:"+diagWho(1), nil)
++	}
++	return err
+ }
+ 
+ // trackMapError is a wrapper to report issues with changes to eBPF maps.
+@@ -607,9 +615,13 @@ func (impl *ebpfMapsImpl) UpdatePidPageMappingInfo(pid libpf.PID, prefix lpm.Pre
+ 	cValue := getPIDPageMappingInfo(fileID, biasAndUnwindProgram)
+ 	defer poolPIDPageMappingInfo.Put(cValue)
+ 
+-	return impl.trackMapError(metrics.IDPidPageToMappingInfoUpdate,
++	err = impl.trackMapError(metrics.IDPidPageToMappingInfoUpdate,
+ 		impl.PidPageToMappingInfo.Update(unsafe.Pointer(cKey), unsafe.Pointer(cValue),
+ 			cebpf.UpdateAny))
++	if err == nil {
++		diagNote(*cKey, "nins:"+diagWho(1), cValue)
++	}
++	return err
+ }
+ 
+ // DeletePidPageMappingInfo removes the elements specified by prefixes from eBPF map
+@@ -617,6 +629,13 @@ func (impl *ebpfMapsImpl) UpdatePidPageMappingInfo(pid libpf.PID, prefix lpm.Pre
+ func (impl *ebpfMapsImpl) DeletePidPageMappingInfo(pid libpf.PID, prefixes []lpm.Prefix) (uint64,
+ 	error,
+ ) {
++	impl.diagPreDelete(pid, prefixes)
++	defer func() {
++		who := "ndel:" + diagWho(2)
++		for _, p := range prefixes {
++			diagNote(getPIDPageFromPrefix(pid, p), who, nil)
++		}
++	}()
+ 	if impl.hasLPMTrieBatchOperations {
+ 		deleted, err := impl.DeletePidPageMappingInfoBatch(pid, prefixes)
+ 		if err != nil {
+diff --git a/processmanager/processinfo.go b/processmanager/processinfo.go
+index a4088ef7..d8704589 100644
+--- a/processmanager/processinfo.go
++++ b/processmanager/processinfo.go
+@@ -343,6 +343,45 @@ func (pm *ProcessManager) processNewMapping(pid libpf.PID, m *Mapping) uint64 {
+ }
+ 
+ func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint64 {
++	return pm.processRemovedMappingDiag(pid, m, "")
++}
++
++// diagContext describes the PID for the lead 2 diagnostics. locked: pm.mu held.
++func (pm *ProcessManager) diagContext(pid libpf.PID, m *Mapping, locked bool) string {
++	if !locked {
++		pm.mu.RLock()
++		defer pm.mu.RUnlock()
++	}
++	exe := ""
++	overlaps := 0
++	dups := 0
++	n := 0
++	if info, ok := pm.pidToProcessInfo[pid]; ok {
++		exe = info.meta.Executable.String()
++		n = len(info.mappings)
++		for idx := range info.mappings {
++			o := &info.mappings[idx]
++			if o == m {
++				continue
++			}
++			if o.Vaddr == m.Vaddr {
++				dups++
++			}
++			if o.Vaddr < m.Vaddr+libpf.Address(m.Length) && m.Vaddr < o.Vaddr+libpf.Address(o.Length) {
++				overlaps++
++			}
++		}
++	}
++	interps := []string{}
++	for _, inst := range pm.interpreters[pid] {
++		interps = append(interps, fmt.Sprintf("%T", inst))
++	}
++	comm, _ := os.ReadFile(fmt.Sprintf("/proc/%d/comm", pid))
++	return fmt.Sprintf("exe=%q comm=%q nmappings=%d overlaps=%d samevaddr=%d interps=%v",
++		exe, strings.TrimSpace(string(comm)), n, overlaps, dups, interps)
++}
++
++func (pm *ProcessManager) processRemovedMappingDiag(pid libpf.PID, m *Mapping, caller string) uint64 {
+ 	mf := m.FrameMapping.Value()
+ 	prefixes, err := lpm.CalculatePrefixList(uint64(m.Vaddr), uint64(m.Vaddr+mf.End-mf.Start))
+ 	if err != nil {
+@@ -353,6 +392,13 @@ func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint6
+ 	deleted, err := pm.ebpf.DeletePidPageMappingInfo(pid, prefixes)
+ 	if err != nil {
+ 		log.Errorf("Failed to delete mappings for PID %d: %v", pid, err)
++		miss := ""
++		if d, ok := pm.ebpf.(interface{ DiagLastMissing() string }); ok {
++			miss = d.DiagLastMissing()
++		}
++		log.Warnf("DIAG delete-missing pid=%d caller=%s file=%s vaddr=%#x len=%#x nprefixes=%d %s %s",
++			pid, caller, mf.File.Value().FileName.String(), uint64(m.Vaddr), m.Length,
++			len(prefixes), miss, pm.diagContext(pid, m, caller != "sync"))
+ 	}
+ 
+ 	fileID := host.FileIDFromLibpf(mf.File.Value().FileID)
+@@ -527,7 +573,7 @@ func (pm *ProcessManager) processPIDExit(pid libpf.PID) {
+ 	}
+ 
+ 	for idx := range info.mappings {
+-		deleted += pm.processRemovedMapping(pid, &info.mappings[idx])
++		deleted += pm.processRemovedMappingDiag(pid, &info.mappings[idx], "exit")
+ 	}
+ 	pm.pidPageToMappingInfoSize -= min(pm.pidPageToMappingInfoSize, deleted)
+ 	pm.processRemovedInterpreters(pid, libpf.Set[util.OnDiskFileIdentifier]{})
+@@ -790,7 +836,7 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	// Detach removed interpreters and remove old mappings
+ 	numChanges := uint64(0)
+ 	for _, m := range mpRemove {
+-		numChanges += pm.processRemovedMapping(pid, m)
++		numChanges += pm.processRemovedMappingDiag(pid, m, "sync")
+ 	}
+ 	pm.mu.Lock()
+ 	pm.pidPageToMappingInfoSize -= min(pm.pidPageToMappingInfoSize, numChanges)

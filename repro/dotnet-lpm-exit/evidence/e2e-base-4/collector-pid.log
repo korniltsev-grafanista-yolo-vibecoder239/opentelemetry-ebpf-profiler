@@ -1,0 +1,49 @@
+# collector debug lines mentioning PID 2810404 (3868 'symbolization failed' lines omitted)
+2026-12-01T18:39:04.037Z	debug	=> PID: 2810404 TID: 2810404
+2026-12-01T18:39:04.037Z	debug	= PID: 2810404
+2026-12-01T18:39:04.049Z	debug	Loading symbol addresses into eBPF map for PID 2810404 type 11
+2026-12-01T18:39:04.049Z	debug	Attached to Go go1.24.9 interpreter in PID 2810404
+2026-12-01T18:39:04.049Z	debug	Added 5 mappings, removed 0 mappings for PID 2810404 with 1 interpreters
+2026-12-01T18:39:04.049Z	debug	+ PID: 2810404
+2026-12-01T18:39:04.108Z	debug	=> PID: 2810404 TID: 2810404
+2026-12-01T18:39:04.108Z	debug	= PID: 2810404
+2026-12-01T18:39:04.147Z	debug	Attach PID 2810404, bias 79634c675000
+2026-12-01T18:39:04.147Z	debug	Attached to dotnet 8.0.34 interpreter in PID 2810404
+2026-12-01T18:39:04.197Z	debug	Removing symbol addresses from eBPF map for PID 2810404 type 11
+2026-12-01T18:39:04.197Z	debug	Added 13 mappings, removed 5 mappings for PID 2810404 with 1 interpreters
+2026-12-01T18:39:24.161Z	debug	=> PID: 2810404 TID: 2810404
+2026-12-01T18:39:24.161Z	debug	= PID: 2810404
+2026-12-01T18:39:24.161Z	debug	removing pid due to mappings read error: open /proc/2810404/maps: no such file or directory
+2026-12-01T18:39:24.161Z	debug	- PID: 2810404
+2026-12-01T18:39:24.691Z	debug	PID 2810404 deleted
+2026-12-01T18:39:24.691Z	debug	PID 2810404 exit latency 530 ms
+2026-12-01T18:39:56.160Z	debug	=> PID: 2810404 TID: 2810404
+2026-12-01T18:39:56.160Z	debug	= PID: 2810404
+2026-12-01T18:39:56.161Z	debug	Added 5 mappings, removed 0 mappings for PID 2810404 with 0 interpreters
+2026-12-01T18:39:56.161Z	debug	+ PID: 2810404
+2026-12-01T18:40:11.170Z	debug	=> PID: 2810404 TID: 2810404
+2026-12-01T18:40:11.170Z	debug	= PID: 2810404
+2026-12-01T18:40:11.170Z	debug	removing pid due to mappings read error: open /proc/2810404/maps: no such file or directory
+2026-12-01T18:40:11.170Z	debug	- PID: 2810404
+2026-12-01T18:40:11.687Z	debug	PID 2810404 deleted
+2026-12-01T18:40:11.687Z	debug	PID 2810404 exit latency 516 ms
+# .NET range sections and PE mappings (all PIDs on the CPU)
+2026-12-01T18:38:55.236Z	debug	Found offsets: task stack 0x20, pt_regs 0x3f48, tpbase 0x2608, vma vm_file 0x58, vma vm_flags 0x20, group_leader 0x0, start_boottime 0x0, target_pid_ns_level 0
+2026-12-01T18:39:04.147Z	debug	Attach PID 2810404, bias 79634c675000
+2026-12-01T18:39:04.197Z	debug	Found code range list head at 79634cd257b8
+2026-12-01T18:39:04.197Z	debug	7962ce3f0000-7962ce400000 flags:4  rangeListPtr 0x79634cd10fc8, type 4
+2026-12-01T18:39:04.197Z	debug	7962ce3e0000-7962ce3f0000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce420000-7962ce430000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce440000-7962ce450000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce460000-7962ce470000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce490000-7962ce4a0000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce4a0000-7962ce520000 flags:2  heap: next:0 7962ce4a0010-7962ce4a20d4 mapBase: 7962ce4a0000 headerMap: 7962ce473468
+2026-12-01T18:39:04.197Z	debug	7962ce530000-7962ce540000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce560000-7962ce570000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce610000-7962ce620000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce630000-7962ce640000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce6b0000-7962ce6c0000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	7962ce750000-7962ce760000 flags:4  rangeListPtr 0x79634cd11118, type 5
+2026-12-01T18:39:04.197Z	debug	Found link stub range list head at 5691489890f0
+2026-12-01T18:39:04.197Z	debug	Found thunk stub range list head at 569148989230
+2026-12-01T18:39:04.197Z	debug	Found VC/cache stub range list head at 56914896aed0

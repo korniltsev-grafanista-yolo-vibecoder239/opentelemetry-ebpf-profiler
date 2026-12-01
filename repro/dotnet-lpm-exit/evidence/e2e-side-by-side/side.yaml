@@ -1,0 +1,29 @@
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "12"
+    bpf_fs_root: /sys/fs/bpf/kk-dotnet-lpm-exit-investigation/side/
+exporters:
+  debug:
+    verbosity: basic
+service:
+  telemetry:
+    logs:
+      level: debug
+      sampling:
+        enabled: false
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48576
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

@@ -1,0 +1,11 @@
+1796150335599992945 COLLECTOR 2807191 .scratch/bin/otelcol-base
+1796150344191464708 DOTNET 2810404 dotnet /app/app.dll 
+1796150358387592692 SNAP live {"total": 73, "by_prog": {"1": 58, "8": 15}, "dummy": true}
+1796150364396547904 DOTNET-EXIT 2810404
+1796150396109435026 SNAP exit {"total": 15, "by_prog": {"8": 15}, "dummy": false}
+1796150396143030539 REUSE-WINDOW 0x7962ce400000 entries=9
+1796150397162094198 REUSE-START SPINAT pid 2810404 sled 0x7962ce400000-0x7962ce600000 
+1796150406311273360 SNAP reuse {"total": 31, "by_prog": {"1": 16, "8": 15}, "dummy": true}
+1796150411168072431 REUSE-EXIT SPINAT pid 2810404 sled 0x7962ce400000-0x7962ce600000
+1796150431495658110 SNAP reuse-exit {"total": 315, "by_prog": {"8": 315}, "dummy": false}
+sled pages by unwinder (512 pages): {'prog1': 288, 'prog8': 224}
