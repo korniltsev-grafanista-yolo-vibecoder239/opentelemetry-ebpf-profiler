@@ -1,0 +1,317 @@
+//go:build linux
+
+package kallsyms
+
+// Race-hunt overlay stress test: BPF program churn feeding the ksymbol perf
+// monitor, repeated monitor restarts, module/kallsyms reloads on one writer
+// goroutine, and lookups from reader goroutines.
+
+import (
+	"context"
+	"errors"
+	"fmt"
+	"math/rand/v2"
+	"os"
+	"runtime"
+	"strconv"
+	"sync"
+	"sync/atomic"
+	"syscall"
+	"testing"
+	"time"
+
+	"github.com/cilium/ebpf"
+	"github.com/cilium/ebpf/asm"
+
+	"go.opentelemetry.io/ebpf-profiler/libpf"
+	"go.opentelemetry.io/ebpf-profiler/rlimit"
+)
+
+func rhDur(name string, def time.Duration) time.Duration {
+	if v, err := time.ParseDuration(os.Getenv(name)); err == nil {
+		return v
+	}
+	return def
+}
+
+func rhInt(name string, def int) int {
+	if v, err := strconv.Atoi(os.Getenv(name)); err == nil {
+		return v
+	}
+	return def
+}
+
+func rhCPUs() []int {
+	c := make([]int, runtime.NumCPU())
+	for i := range c {
+		c[i] = i
+	}
+	return c
+}
+
+func TestRHStressKallsyms(t *testing.T) {
+	if os.Geteuid() != 0 {
+		t.Skip("root")
+	}
+	restore, err := rlimit.MaximizeMemlock()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer restore()
+
+	dur := rhDur("RH_DUR", 20*time.Second)
+	maxProgs := rhInt("RH_PROGS", 24)
+	deadline := time.Now().Add(dur)
+
+	s, err := NewSymbolizer()
+	if err != nil {
+		t.Fatal(err)
+	}
+
+	var wg sync.WaitGroup
+	var loads, lookups, bpfHits, modHits, restarts, reloads atomic.Int64
+
+	// Monitor goroutine owner: restart the bpf monitor every few hundred ms.
+	var monMu sync.Mutex
+	ctx, cancel := context.WithCancel(context.Background())
+	defer cancel()
+	if err := s.bpf.startMonitor(ctx, rhCPUs()); err != nil {
+		t.Fatal(err)
+	}
+	wg.Go(func() {
+		for time.Now().Before(deadline) {
+			time.Sleep(time.Duration(50+rand.IntN(400)) * time.Millisecond)
+			monMu.Lock()
+			s.bpf.close()
+			if err := s.bpf.startMonitor(ctx, rhCPUs()); err != nil {
+				t.Errorf("restart: %v", err)
+			}
+			monMu.Unlock()
+			restarts.Add(1)
+		}
+	})
+
+	// Program churn.
+	wg.Go(func() {
+		var progs []*ebpf.Program
+		i := 0
+		for time.Now().Before(deadline) {
+			n := 1 + rand.IntN(4)
+			insns := asm.Instructions{}
+			for range n {
+				insns = append(insns, asm.Mov.Imm(asm.R0, int32(rand.IntN(100))))
+			}
+			insns = append(insns, asm.Return())
+			p, err := ebpf.NewProgram(&ebpf.ProgramSpec{
+				Name:         fmt.Sprintf("rh_w3_%d", i%1000),
+				Type:         ebpf.SocketFilter,
+				License:      "GPL",
+				Instructions: insns,
+			})
+			i++
+			if err == nil {
+				progs = append(progs, p)
+				loads.Add(1)
+			}
+			for len(progs) > maxProgs || (len(progs) > 0 && rand.IntN(3) == 0) {
+				k := rand.IntN(len(progs))
+				progs[k].Close()
+				progs = append(progs[:k], progs[k+1:]...)
+			}
+			if rand.IntN(20) == 0 {
+				time.Sleep(time.Duration(rand.IntN(5)) * time.Millisecond)
+			}
+		}
+		for _, p := range progs {
+			p.Close()
+		}
+	})
+
+	// Single writer for module tables (as kallsyms.reloadWorker).
+	wg.Go(func() {
+		for time.Now().Before(deadline) {
+			if _, err := s.loadModules(); err != nil {
+				t.Errorf("loadModules: %v", err)
+			}
+			if rand.IntN(3) == 0 {
+				if err := s.loadKallsyms(); err != nil {
+					t.Errorf("loadKallsyms: %v", err)
+				}
+			}
+			reloads.Add(1)
+			time.Sleep(time.Duration(rand.IntN(30)) * time.Millisecond)
+		}
+	})
+
+	// Readers.
+	for range rhInt("RH_READERS", 2) {
+		wg.Go(func() {
+			var bpfAddrs []libpf.Address
+			for time.Now().Before(deadline) {
+				snap := s.Snapshot()
+				if rand.IntN(50) == 0 {
+					bpfAddrs = bpfAddrs[:0]
+					if snap.bpf != nil {
+						for _, sym := range snap.bpf.symbols {
+							bpfAddrs = append(bpfAddrs, sym.address)
+						}
+					}
+				}
+				var addr libpf.Address
+				mods := snap.modules.Modules()
+				switch {
+				case len(bpfAddrs) > 0 && rand.IntN(2) == 0:
+					addr = bpfAddrs[rand.IntN(len(bpfAddrs))] + libpf.Address(rand.IntN(64))
+				case len(mods) > 0:
+					m := &mods[rand.IntN(len(mods))]
+					span := uint64(m.End() - m.Start())
+					if span == 0 {
+						span = 1
+					}
+					addr = m.Start() + libpf.Address(rand.Uint64N(span))
+				}
+				res, ok := snap.ResolveAddress(addr)
+				lookups.Add(1)
+				if ok {
+					switch res.Source {
+					case SymbolSourceBPF:
+						bpfHits.Add(1)
+						_ = len(res.BPFName)
+					case SymbolSourceModule:
+						modHits.Add(1)
+						if name, _, err := res.Module.LookupSymbolByAddress(addr); err == nil {
+							_ = len(name)
+						}
+						_ = res.Module.Name()
+					}
+					_ = s.Snapshot().IsGenerationValid(res.Generation)
+				}
+				if rand.IntN(200) == 0 {
+					if km, err := snap.GetModuleByName(Kernel); err == nil {
+						_ = km.LookupSymbolsByPrefix("bpf_prog_")
+						_, _ = km.LookupSymbol("do_exit")
+					}
+				}
+			}
+		})
+	}
+
+	wg.Wait()
+	monMu.Lock()
+	s.Close()
+	monMu.Unlock()
+	t.Logf("loads=%d lookups=%d bpfHits=%d modHits=%d restarts=%d reloads=%d",
+		loads.Load(), lookups.Load(), bpfHits.Load(), modHits.Load(), restarts.Load(), reloads.Load())
+}
+
+// TestRHDisownCleanupRace narrows TestRHStressKallsyms down to the suspected
+// cause: cilium/ebpf sys.FD.Disown calls cleanup.Stop() while the FD is no
+// longer reachable, so a GC cycle can still queue the FD cleanup, which later
+// closes the raw fd number a second time. Closers churn cilium FDs (maps, and
+// the production loadBPFPrograms path: NewProgramFromID + Info + Close) while
+// victims open, read and close /proc/kallsyms exactly like loadKallsyms and
+// count EBADF. A GC loop keeps cycles back to back to widen the window.
+func TestRHDisownCleanupRace(t *testing.T) {
+	if os.Geteuid() != 0 {
+		t.Skip("root")
+	}
+	restore, err := rlimit.MaximizeMemlock()
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer restore()
+
+	deadline := time.Now().Add(rhDur("RH_DUR", 20*time.Second))
+	s := &Symbolizer{bpf: &bpfSymbolizer{}}
+
+	// Keep RH_PROGS programs loaded so loadBPFPrograms has work to do.
+	var live []*ebpf.Program
+	for i := range rhInt("RH_PROGS", 200) {
+		p, err := ebpf.NewProgram(&ebpf.ProgramSpec{
+			Name:         fmt.Sprintf("rh_disown_%d", i),
+			Type:         ebpf.SocketFilter,
+			License:      "GPL",
+			Instructions: asm.Instructions{asm.Mov.Imm(asm.R0, 0), asm.Return()},
+		})
+		if err != nil {
+			t.Fatal(err)
+		}
+		live = append(live, p)
+	}
+	defer func() {
+		for _, p := range live {
+			p.Close()
+		}
+	}()
+
+	var wg sync.WaitGroup
+	var mapCloses, progScans, opens, gcs, victimEBADF, victimOther, closerEBADF atomic.Int64
+
+	for range rhInt("RH_CLOSERS", 2) {
+		wg.Go(func() {
+			spec := &ebpf.MapSpec{Type: ebpf.Array, KeySize: 4, ValueSize: 4, MaxEntries: 1}
+			for time.Now().Before(deadline) {
+				m, err := ebpf.NewMap(spec)
+				if err != nil {
+					continue
+				}
+				// A stale cleanup can also hit a freshly created map's fd;
+				// the map's own Close then fails with EBADF.
+				if err := m.Close(); errors.Is(err, syscall.EBADF) {
+					closerEBADF.Add(1)
+				}
+				mapCloses.Add(1)
+			}
+		})
+	}
+	for range rhInt("RH_SCANNERS", 1) {
+		wg.Go(func() {
+			for time.Now().Before(deadline) {
+				_ = s.bpf.loadBPFPrograms()
+				progScans.Add(1)
+			}
+		})
+	}
+	if rhInt("RH_GCLOOP", 1) != 0 {
+		wg.Go(func() {
+			for time.Now().Before(deadline) {
+				runtime.GC()
+				gcs.Add(1)
+			}
+		})
+	}
+	for range rhInt("RH_VICTIMS", 2) {
+		wg.Go(func() {
+			buf := make([]byte, 4096)
+			for time.Now().Before(deadline) {
+				f, err := os.Open("/proc/kallsyms")
+				if err != nil {
+					victimOther.Add(1)
+					continue
+				}
+				opens.Add(1)
+				_, rerr := f.Read(buf)
+				cerr := f.Close()
+				for _, e := range []error{rerr, cerr} {
+					if e == nil {
+						continue
+					}
+					if errors.Is(e, syscall.EBADF) {
+						if victimEBADF.Add(1) <= 5 {
+							t.Logf("victim: %v", e)
+						}
+					} else {
+						victimOther.Add(1)
+					}
+				}
+			}
+		})
+	}
+	wg.Wait()
+	t.Logf("mapCloses=%d progScans=%d gcs=%d opens=%d victimEBADF=%d victimOther=%d closerEBADF=%d",
+		mapCloses.Load(), progScans.Load(), gcs.Load(), opens.Load(),
+		victimEBADF.Load(), victimOther.Load(), closerEBADF.Load())
+	if n := victimEBADF.Load() + closerEBADF.Load(); n > 0 {
+		t.Errorf("%d EBADF on fds the failing goroutine had just opened itself", n)
+	}
+}

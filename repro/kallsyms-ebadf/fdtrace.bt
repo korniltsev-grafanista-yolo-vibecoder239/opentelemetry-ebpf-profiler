@@ -1,0 +1,41 @@
+// Catch foreign / double closes in the kallsyms stress test (comm ks_stress*).
+// (tracepoint:syscalls:sys_enter_openat drops events on this kernel, so use
+//  fexit + raw_syscalls instead.)
+//  KSCLOSE      first close(N) of an fd that was opened on /proc/kallsyms. Go
+//               goroutines migrate between threads, so ownership is decided
+//               offline: a KSCLOSE whose stack lacks loadKallsyms is foreign
+//               (see filter.sh)
+//  CLOSE_EBADF  close() of an fd number that was not open: a double close that
+//               did not hit a reused number
+//  READ_EBADF   read() failing with EBADF (the observed symptom)
+//  DUP_OVER     dup2/dup3 onto the kallsyms fd
+fexit:vmlinux:do_sys_openat2 /strncmp(comm, "ks_stress", 9) == 0 && retval >= 0/ {
+  if (str(uptr(args.filename)) == "/proc/kallsyms") {
+    @owner[pid, (int64)retval] = tid; @ksopens = count();
+  }
+}
+tracepoint:raw_syscalls:sys_enter /args.id == 3 && strncmp(comm, "ks_stress", 9) == 0/ {
+  $fd = (int64)args.args[0];
+  @closes = count();
+  @cfd[tid] = $fd;
+  if (has_key(@owner, (pid, $fd))) {
+    printf("KSCLOSE %s pid=%d tid=%d fd=%d opener_tid=%d\n%s\n",
+      strftime("%H:%M:%S.%f", nsecs), pid, tid, $fd, @owner[pid, $fd], ustack(perf, 40));
+    delete(@owner, (pid, $fd));
+  }
+}
+tracepoint:raw_syscalls:sys_exit /args.id == 3 && strncmp(comm, "ks_stress", 9) == 0/ {
+  if (args.ret == -9) {
+    printf("CLOSE_EBADF %s pid=%d tid=%d fd=%d\n%s\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, @cfd[tid], ustack(perf, 40));
+  }
+  delete(@cfd[tid]);
+}
+tracepoint:raw_syscalls:sys_exit /args.id == 0 && args.ret == -9 && strncmp(comm, "ks_stress", 9) == 0/ {
+  printf("READ_EBADF %s pid=%d tid=%d\n%s\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, ustack(perf, 40));
+}
+tracepoint:raw_syscalls:sys_enter /(args.id == 33 || args.id == 292) && strncmp(comm, "ks_stress", 9) == 0/ {
+  if (has_key(@owner, (pid, (int64)args.args[1]))) {
+    printf("DUP_OVER %s pid=%d tid=%d newfd=%d\n%s\n", strftime("%H:%M:%S.%f", nsecs), pid, tid, args.args[1], ustack(perf, 40));
+  }
+}
+interval:s:30 { printf("TICK %s ", strftime("%H:%M:%S", nsecs)); print(@closes); print(@ksopens); }
