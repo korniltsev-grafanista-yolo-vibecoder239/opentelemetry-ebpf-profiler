@@ -4,6 +4,7 @@
 package dotnet // import "go.opentelemetry.io/ebpf-profiler/interpreter/dotnet"
 
 import (
+	"errors"
 	"fmt"
 	"slices"
 	"strings"
@@ -13,6 +14,7 @@ import (
 	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/support"
 
+	cebpf "github.com/cilium/ebpf"
 	"github.com/elastic/go-freelru"
 
 	"go.opentelemetry.io/ebpf-profiler/host"
@@ -261,18 +263,46 @@ func (i *dotnetInstance) addRange(ebpf interpreter.EbpfHandler, pid libpf.PID,
 		unwinder = support.ProgUnwindDotnet10
 	}
 
-	rs := dotnetRangeSection{
-		prefixes: prefixes,
-	}
-	i.ranges[lowAddress] = rs
-
-	for _, prefix := range rs.prefixes {
+	// Remember only the prefixes this instance inserted, so that Detach does
+	// not delete keys that belong to someone else (UpdateNoExist fails when
+	// the key already exists, e.g. for a native mapping). addRangeSection can
+	// call this twice for the same lowAddress (stub RangeList, then code heap
+	// or R2R module), so extend an existing entry instead of replacing it.
+	rs := i.ranges[lowAddress]
+	for _, prefix := range prefixes {
 		err := ebpf.UpdatePidInterpreterMapping(pid, prefix, unwinder,
 			host.FileID(stubTypeOrHdrMap), uint64(mapBase))
 		if err != nil {
 			log.Debugf("Failed to update interpreter mapping: %v", err)
+			continue
 		}
+		rs.prefixes = append(rs.prefixes, prefix)
 	}
+	i.ranges[lowAddress] = rs
+}
+
+// Detach removes the pid_page_to_mapping_info prefixes this instance inserted.
+// It is called when the process exits or the runtime is unmapped; without it
+// the prefixes outlive the process and route a reused PID to the .NET unwinder.
+func (i *dotnetInstance) Detach(ebpf interpreter.EbpfHandler, pid libpf.PID) error {
+	i.mu.Lock()
+	defer i.mu.Unlock()
+
+	var err error
+	for addr, rs := range i.ranges {
+		for _, prefix := range rs.prefixes {
+			if err2 := ebpf.DeletePidInterpreterMapping(pid, prefix); err2 != nil &&
+				!errors.Is(err2, cebpf.ErrKeyNotExist) {
+				err = errors.Join(err, fmt.Errorf("failed to remove page 0x%x/%d: %w",
+					prefix.Key, prefix.Length, err2))
+			}
+		}
+		delete(i.ranges, addr)
+	}
+	if err != nil {
+		return fmt.Errorf("failed to detach dotnetInstance from PID %d: %w", pid, err)
+	}
+	return nil
 }
 
 // walkRangeList processes stub ranges from a RangeList
