@@ -529,6 +529,18 @@ func TestIssue119USDTSpecs(t *testing.T) {
 		env.requireSpecsMatchMappings(h, "after unmap")
 	})
 
+	// A full map is reported as full rather than as "key too big for map".
+	t.Run("full-map-error", func(t *testing.T) {
+		env := newIssue119Env(t, files, 1)
+		env.probe.mu.Lock()
+		defer env.probe.mu.Unlock()
+		require.NoError(t, env.probe.putSpec(support.USDTSpecKey{Pid: 1, Address: 1},
+			support.USDTSpec{}))
+		err := env.probe.putSpec(support.USDTSpecKey{Pid: 1, Address: 2}, support.USDTSpec{})
+		t.Logf("Put into a full map: %v", err)
+		require.ErrorContains(t, err, "usdt_specs map is full (1 entries)")
+	})
+
 	// A PID-scoped uprobe link is registered by inode and file offset, so it
 	// outlives the mapping it was created for and is armed in any later mapping
 	// of the same file in that process, before the profiler has seen it.

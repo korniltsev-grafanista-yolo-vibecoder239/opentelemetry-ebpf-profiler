@@ -12,6 +12,7 @@ package processmanager // import "go.opentelemetry.io/ebpf-profiler/processmanag
 // HA/tracer and tools/coredump modules only.
 
 import (
+	"debug/elf"
 	"errors"
 	"fmt"
 	"os"
@@ -246,6 +247,34 @@ func (pm *ProcessManager) attachProbesForMapping(pr process.Process, m *process.
 			pm.attachedProbes[pid] = make(map[ProbeAttacher]libpf.Void)
 		}
 		pm.attachedProbes[pid][a] = libpf.Void{}
+	}
+}
+
+// synchronizeProbeMappings passes the executable mappings that remain after a
+// synchronization to the attached probes that track per-mapping state, so they
+// can release the state of removed mappings. The caller must hold pm.mu for writing.
+func (pm *ProcessManager) synchronizeProbeMappings(pid libpf.PID, mappings []Mapping) {
+	var current []process.RawMapping
+	for a := range pm.attachedProbes[pid] {
+		s, ok := a.(ProbeMappingSynchronizer)
+		if !ok {
+			continue
+		}
+		if current == nil {
+			current = make([]process.RawMapping, 0, len(mappings))
+			for i := range mappings {
+				m := &mappings[i]
+				current = append(current, process.RawMapping{
+					Vaddr:      uint64(m.Vaddr),
+					Length:     m.Length,
+					Flags:      elf.PF_R | elf.PF_X,
+					FileOffset: m.FrameMapping.Value().FileOffset,
+					Device:     m.Device,
+					Inode:      m.Inode,
+				})
+			}
+		}
+		s.SynchronizeMappings(pid, current)
 	}
 }
 
@@ -795,6 +824,9 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	pm.mu.Lock()
 	pm.pidPageToMappingInfoSize -= min(pm.pidPageToMappingInfoSize, numChanges)
 	collectAnonymousMappings = pm.processRemovedInterpreters(pid, interpretersValid)
+	if len(mpRemove) > 0 {
+		pm.synchronizeProbeMappings(pid, mappings)
+	}
 	if collectAnonymousMappings != previousAnonymousMappingsWanted {
 		if err := pm.updatePIDAnonymousMappingInterest(pid, collectAnonymousMappings); err != nil {
 			log.Debugf("Failed to update anonymous mapping interest for PID %d: %v", pid, err)

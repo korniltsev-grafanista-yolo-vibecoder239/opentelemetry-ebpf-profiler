@@ -35,6 +35,24 @@ type ProbeAttacher interface {
 	Detach(pid libpf.PID)
 }
 
+// ProbeMappingSynchronizer is optionally implemented by a ProbeAttacher that
+// keeps per-mapping state, such as kernel map entries keyed by runtime address.
+// After SynchronizeProcess has removed one or more executable mappings of a PID
+// the attacher is attached to, it calls SynchronizeMappings with every executable
+// file-backed mapping the process still has. Only Vaddr, Length, Flags,
+// FileOffset, Device and Inode are set.
+//
+// Attach has already been called for the new mappings of the same
+// synchronization, which may reuse an address or a site of a removed mapping.
+// Implementations must therefore release only state that no current mapping
+// backs, rather than state derived from the removed mappings.
+//
+// SynchronizeMappings is called with the ProcessManager's internal lock held,
+// with the same restrictions as Attach and Detach.
+type ProbeMappingSynchronizer interface {
+	SynchronizeMappings(pid libpf.PID, mappings []process.RawMapping)
+}
+
 // RegisterProbeAttacher registers a per-process probe attacher. SynchronizeProcess
 // calls Match for each new executable mapping and Attach for every matching mapping.
 // Detach is called on process exit.

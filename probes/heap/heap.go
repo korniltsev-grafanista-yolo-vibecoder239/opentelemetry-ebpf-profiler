@@ -15,12 +15,14 @@ import (
 
 	cebpf "github.com/cilium/ebpf"
 	"github.com/cilium/ebpf/link"
+	"golang.org/x/sys/unix"
 
 	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
 	"go.opentelemetry.io/ebpf-profiler/metrics"
 	"go.opentelemetry.io/ebpf-profiler/process"
+	"go.opentelemetry.io/ebpf-profiler/processmanager"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
 	"go.opentelemetry.io/ebpf-profiler/rlimit"
 	"go.opentelemetry.io/ebpf-profiler/support"
@@ -60,7 +62,8 @@ type attachment struct {
 	detaching bool
 }
 
-// Probe implements tracer.Probe and processmanager.ProbeAttacher for USDT heap profiling.
+// Probe implements tracer.Probe, processmanager.ProbeAttacher and
+// processmanager.ProbeMappingSynchronizer for USDT heap profiling.
 type Probe struct {
 	discoverer     *usdt.Discoverer
 	programs       map[string]*cebpf.Program
@@ -74,6 +77,8 @@ type Probe struct {
 	// originAlloc is the dynamically-assigned origin ID for heap allocations.
 	originAlloc uint16
 }
+
+var _ processmanager.ProbeMappingSynchronizer = (*Probe)(nil)
 
 // New creates a heap probe.
 func New(cfg Config) (*Probe, error) {
@@ -353,7 +358,7 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 				hp.mu.Unlock()
 				continue
 			}
-			if err := hp.usdtSpecs.Put(candidate.specKey, candidate.spec); err != nil {
+			if err := hp.putSpec(candidate.specKey, candidate.spec); err != nil {
 				hp.mu.Unlock()
 				metrics.Add(metrics.IDUSDTSpecsUpdate, 1)
 				log.Warnf("heap probe: register arguments for %s:%s PID %d at address %#x: %v",
@@ -368,7 +373,7 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 			// the existing link fires for every mapping of that site in this process.
 			continue
 		}
-		if err := hp.usdtSpecs.Put(candidate.specKey, candidate.spec); err != nil {
+		if err := hp.putSpec(candidate.specKey, candidate.spec); err != nil {
 			hp.mu.Unlock()
 			metrics.Add(metrics.IDUSDTSpecsUpdate, 1)
 			log.Warnf("heap probe: register arguments for %s:%s PID %d at address %#x: %v",
@@ -430,6 +435,85 @@ func (hp *Probe) Attach(pr process.Process, mapping *process.RawMapping,
 		hp.mu.Unlock()
 	}
 	return nil
+}
+
+// putSpec registers the argument layout of one site. The caller must hold hp.mu.
+func (hp *Probe) putSpec(key support.USDTSpecKey, spec support.USDTSpec) error {
+	err := hp.usdtSpecs.Put(key, spec)
+	if errors.Is(err, unix.E2BIG) {
+		return fmt.Errorf("usdt_specs map is full (%d entries): %w",
+			hp.usdtSpecs.MaxEntries(), err)
+	}
+	return err
+}
+
+// siteMapped reports whether the site at fileOffset is mapped at address by one
+// of mappings.
+func siteMapped(mappings []*process.RawMapping, fileOffset, address uint64) bool {
+	for _, m := range mappings {
+		if va, ok := probeVirtualAddress(m, fileOffset); ok && va == address {
+			return true
+		}
+	}
+	return false
+}
+
+// SynchronizeMappings implements processmanager.ProbeMappingSynchronizer. It
+// deletes the argument specifications of sites that are no longer mapped at
+// their registered address, for example after dlclose or munmap, so that a
+// long-lived process does not accumulate entries in the shared usdt_specs map.
+//
+// The uprobe links are kept until Detach. A PID-scoped uprobe is registered by
+// inode and file offset, so the link stays valid while the file is not mapped
+// and is reused, without being reopened, when the file is mapped again.
+func (hp *Probe) SynchronizeMappings(pid libpf.PID, mappings []process.RawMapping) {
+	hp.mu.Lock()
+	defer hp.mu.Unlock()
+	byKey := hp.attachments[pid]
+	if hp.unloaded || len(byKey) == 0 {
+		return
+	}
+
+	byFile := make(map[util.OnDiskFileIdentifier][]*process.RawMapping, len(mappings))
+	for i := range mappings {
+		m := &mappings[i]
+		odfi := m.GetOnDiskFileIdentifier()
+		byFile[odfi] = append(byFile[odfi], m)
+	}
+
+	var released []support.USDTSpecKey
+	for key, attached := range byKey {
+		if attached.detaching {
+			// Detach owns this attachment and deletes its specs.
+			continue
+		}
+		for specKey := range attached.specKeys {
+			if !siteMapped(byFile[key.odfi], key.offset, specKey.Address) {
+				delete(attached.specKeys, specKey)
+				released = append(released, specKey)
+			}
+		}
+	}
+
+	for _, specKey := range released {
+		// Another file may now be mapped with a site at the same address. Its
+		// Attach already overwrote the entry, which must stay.
+		claimed := false
+		for _, attached := range byKey {
+			if _, ok := attached.specKeys[specKey]; ok {
+				claimed = true
+				break
+			}
+		}
+		if claimed {
+			continue
+		}
+		if err := hp.usdtSpecs.Delete(specKey); err != nil &&
+			!errors.Is(err, cebpf.ErrKeyNotExist) {
+			log.Warnf("heap probe: delete USDT arguments of unmapped site for PID %d "+
+				"at address %#x: %v", pid, specKey.Address, err)
+		}
+	}
 }
 
 // Detach implements processmanager.ProbeAttacher.
