@@ -5,6 +5,7 @@
 #   scripts/e2e.sh <label> <collector-binary> <settle-seconds> [exited] -- <spawner args...>
 #
 # "exited" kills all spawned children before SIGINT, so the links belong to dead PIDs.
+# KILL_AFTER=<s> sends SIGKILL that many seconds after SIGINT (like a stop grace period).
 # Output goes to out/e2e-<label>/ (log, goroutine dumps, mutex/block profiles, summary).
 set -u
 here=$(cd "$(dirname "$0")/.." && pwd)
@@ -54,6 +55,13 @@ while [ -d /proc/$cpid ]; do
     curl -s -m 10 "127.0.0.1:48114/debug/pprof/mutex" > "$o/mutex-5s.pb.gz"
     curl -s -m 10 "127.0.0.1:48114/debug/pprof/block" > "$o/block-5s.pb.gz"
     dumped=yes
+  fi
+  if [ -n "${KILL_AFTER:-}" ] && [ "${killed:-no}" = no ] && [ "$(echo "$el > $KILL_AFTER" | bc)" = 1 ]; then
+    sudo -n kill -KILL $cpid; killed=yes
+    echo "$(ts) SIGKILL sent ${el}s after SIGINT" >> "$o/summary.txt"
+    sleep 1
+    echo "$(ts) after SIGKILL: state=$(awk '{print $3}' /proc/$cpid/stat 2>/dev/null) threads=$(ls /proc/$cpid/task 2>/dev/null | wc -l)" >> "$o/summary.txt"
+    sudo -n sh -c "for t in /proc/$cpid/task/*; do cat \$t/stack; echo; done" 2>/dev/null | grep -v '^$' | sort | uniq -c | sort -rn | head -20 > "$o/kernel-stacks-after-sigkill.txt"
   fi
   if [ "$(echo "$el > 600" | bc)" = 1 ]; then echo "$(ts) still alive after 600s, SIGKILL" >> "$o/summary.txt"; sudo -n kill -KILL $cpid; fi
   sleep 0.2
