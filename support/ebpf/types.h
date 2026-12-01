@@ -362,6 +362,12 @@ enum {
   // number of thread context attribute payloads truncated to fit the buffer
   metricID_UnwindThreadContextAttrsTruncated,
 
+  // number of unwinds abandoned because another program took over the per-CPU record
+  metricID_UnwindErrRecordTakenOver,
+
+  // number of traces dropped because another unwind was sending the per-CPU record
+  metricID_UnwindErrRecordBusy,
+
   //
   // Metric IDs above are for counters (cumulative values)
   //
@@ -957,6 +963,15 @@ typedef struct PerCPURecord {
   // usesAnonymousMappings is copied from the per-PID marker in
   // pid_page_to_mapping_info during trace initialization.
   bool usesAnonymousMappings;
+  // sending is set while send_trace copies the record to the ring buffer,
+  // see unwind_stop() and prepare_trace().
+  bool sending;
+  // owner_pid_tgid and owner_sp identify the unwind that owns this record: the
+  // task and the stack pointer in the context of the program that called
+  // prepare_trace(). They are not reset by get_pristine_per_cpu_record().
+  // See get_per_cpu_record().
+  u64 owner_pid_tgid;
+  u64 owner_sp;
 } PerCPURecord;
 
 // https://github.com/torvalds/linux/blob/e9a6fb0bcdd7609be6969112f3fbfcce3b1d4a7c/include/linux/percpu.h#L24C39-L24C47

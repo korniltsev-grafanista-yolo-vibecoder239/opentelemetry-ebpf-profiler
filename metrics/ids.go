@@ -710,6 +710,12 @@ const (
 	// Number of malformed trace records received from the kernel and skipped (trace_events)
 	IDTraceEventMalformed = 316
 
+	// Number of probe unwinds abandoned because another program took over the per-CPU record
+	IDUnwindErrRecordTakenOver = 317
+
+	// Number of probe traces dropped because another unwind was sending the per-CPU record
+	IDUnwindErrRecordBusy = 318
+
 	// max number of ID values, keep this as *last entry*
-	IDMax = 317
+	IDMax = 319
 )

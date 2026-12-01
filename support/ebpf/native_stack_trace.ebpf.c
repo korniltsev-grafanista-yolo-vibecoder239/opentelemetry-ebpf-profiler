@@ -146,7 +146,7 @@ struct exe_id_to_stackdelta_meta_t {
 SEC("multi/unwind_native")
 static EBPF_INLINE int unwind_native(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record)
     return -1;
 

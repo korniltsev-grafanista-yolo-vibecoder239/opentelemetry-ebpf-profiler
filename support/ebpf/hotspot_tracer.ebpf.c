@@ -912,7 +912,7 @@ hotspot_unwind_one_frame(PerCPURecord *record, HotspotProcInfo *ji, bool maybe_t
 SEC("multi/unwind_hotspot")
 static EBPF_INLINE int unwind_hotspot(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record)
     return -1;
 

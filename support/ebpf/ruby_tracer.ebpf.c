@@ -525,7 +525,7 @@ save_state:
 SEC("multi/unwind_ruby")
 static EBPF_INLINE int unwind_ruby(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record)
     return -1;
 

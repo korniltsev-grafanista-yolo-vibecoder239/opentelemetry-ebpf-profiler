@@ -2316,5 +2316,19 @@
     "name": "TraceEventMalformed",
     "field": "agent.errors.trace_event_malformed",
     "id": 316
+  },
+  {
+    "description": "Number of probe unwinds abandoned because another program took over the per-CPU record",
+    "type": "counter",
+    "name": "UnwindErrRecordTakenOver",
+    "field": "bpf.errors.record_taken_over",
+    "id": 317
+  },
+  {
+    "description": "Number of probe traces dropped because another unwind was sending the per-CPU record",
+    "type": "counter",
+    "name": "UnwindErrRecordBusy",
+    "field": "bpf.errors.record_busy",
+    "id": 318
   }
 ]

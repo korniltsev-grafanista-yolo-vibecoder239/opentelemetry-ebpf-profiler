@@ -457,15 +457,59 @@ static inline EBPF_INLINE bool report_pid(void *ctx, u64 pid_tgid, int ratelimit
   return true;
 }
 
-// Return the per-cpu record.
+// Return the per-cpu record without any ownership check.
 // As each per-cpu array only has 1 entry, we hard-code 0 as the key.
-// The return value of get_per_cpu_record() can never be NULL and return value checks only exist
-// to pass the verifier. If the implementation of get_per_cpu_record() is changed so that NULL can
-// be returned, also add an error metric.
-static inline EBPF_INLINE PerCPURecord *get_per_cpu_record(void)
+// The return value of lookup_per_cpu_record() can never be NULL and return value checks only
+// exist to pass the verifier.
+static inline EBPF_INLINE PerCPURecord *lookup_per_cpu_record(void)
 {
   int key0 = 0;
   return bpf_map_lookup_elem(&per_cpu_records, &key0);
+}
+
+// Record ownership.
+//
+// The unwinder is a chain of tail-called programs that keeps all of its state
+// in one per-CPU record. Probe programs attached as uprobes (the heap USDT
+// probe, uprobe probes) run preemptible with only migration disabled and are
+// not covered by bpf_prog_active, so another probe program can run on the same
+// CPU in the middle of their unwind: the off-CPU kprobe on finish_task_switch
+// when the uprobe task is preempted, a uprobe hit by the next task, or a kprobe
+// in interrupt context. That program resets the record and unwinds into it.
+// prepare_trace() therefore stamps the record with the identity of its unwind
+// (the task and the stack pointer of the program context, which differs
+// between a task context and an interrupt on top of it), and every unwinder
+// program checks it on entry through get_per_cpu_record(). An unwind that lost
+// its record is abandoned instead of continuing on another unwind's data.
+
+static inline EBPF_INLINE bool record_owned(const PerCPURecord *record, struct pt_regs *ctx)
+{
+  return record->owner_pid_tgid == bpf_get_current_pid_tgid() && record->owner_sp == ctx->sp;
+}
+
+// abandon_lost_record is called by an unwind that found its record taken over.
+// The interrupted program may already have written into the new owner's data
+// before it got here, so it clears the owner to make the new owner abandon its
+// unwind too.
+static inline EBPF_INLINE void abandon_lost_record(PerCPURecord *record)
+{
+  record->owner_pid_tgid = 0;
+  record->owner_sp       = 0;
+  increment_metric(metricID_UnwindErrRecordTakenOver);
+}
+
+// Return the per-cpu record owned by the unwind running in ctx, or NULL if
+// another program took the record over since this unwind called prepare_trace().
+static inline EBPF_INLINE PerCPURecord *get_per_cpu_record(struct pt_regs *ctx)
+{
+  PerCPURecord *record = lookup_per_cpu_record();
+  if (!record)
+    return NULL;
+  if (!record_owned(record, ctx)) {
+    abandon_lost_record(record);
+    return NULL;
+  }
+  return record;
 }
 
 // Return the per-cpu record initialized with pristine values for state variables.
@@ -474,7 +518,7 @@ static inline EBPF_INLINE PerCPURecord *get_per_cpu_record(void)
 // changed so that NULL can be returned, also add an error metric.
 static inline EBPF_INLINE PerCPURecord *get_pristine_per_cpu_record()
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = lookup_per_cpu_record();
   if (!record)
     return record;
 
@@ -1168,11 +1212,12 @@ static inline EBPF_INLINE ErrorCode get_usermode_regs(struct pt_regs *ctx, Unwin
 
 #endif // TESTING_COREDUMP
 
-// prepare_trace resets the per-CPU record and fills in the trace header. It
-// returns NULL if the trace should be dropped. Callers may push context values
-// before handing the record to unwind_trace.
+// prepare_trace resets the per-CPU record, takes ownership of it for the unwind
+// running with stack pointer owner_sp (ctx->sp of the calling program) and fills
+// in the trace header. It returns NULL if the trace should be dropped. Callers
+// may push context values before handing the record to unwind_trace.
 static inline EBPF_INLINE PerCPURecord *
-prepare_trace(u16 origin, u32 pid, u32 tid, u64 group_leader, u64 trace_timestamp)
+prepare_trace(u64 owner_sp, u16 origin, u32 pid, u32 tid, u64 group_leader, u64 trace_timestamp)
 {
   // Only continue processing the trace with a valid origin.
   if (origin == 0) {
@@ -1183,13 +1228,28 @@ prepare_trace(u16 origin, u32 pid, u32 tid, u64 group_leader, u64 trace_timestam
     return NULL;
   }
 
-  // The trace is reused on each call to this function so we have to reset the
-  // variables used to maintain state.
-  DEBUG_PRINT("Resetting CPU record");
-  PerCPURecord *record = get_pristine_per_cpu_record();
+  u64 pid_tgid         = bpf_get_current_pid_tgid();
+  PerCPURecord *record = lookup_per_cpu_record();
   if (!record) {
     return NULL;
   }
+  // Another unwind was preempted or interrupted while send_trace copied the
+  // record to the ring buffer; resetting it now would tear the copy.
+  if (record->sending && (record->owner_pid_tgid != pid_tgid || record->owner_sp != owner_sp)) {
+    increment_metric(metricID_UnwindErrRecordBusy);
+    return NULL;
+  }
+
+  // The trace is reused on each call to this function so we have to reset the
+  // variables used to maintain state.
+  DEBUG_PRINT("Resetting CPU record");
+  record = get_pristine_per_cpu_record();
+  if (!record) {
+    return NULL;
+  }
+  record->sending        = false;
+  record->owner_pid_tgid = pid_tgid;
+  record->owner_sp       = owner_sp;
 
   Trace *trace  = &record->trace;
   trace->origin = origin;
@@ -1207,6 +1267,12 @@ prepare_trace(u16 origin, u32 pid, u32 tid, u64 group_leader, u64 trace_timestam
 static inline EBPF_INLINE int
 unwind_trace(struct pt_regs *ctx, PerCPURecord *record, bool kernel_frames)
 {
+  // The caller may have been preempted since prepare_trace.
+  if (!record_owned(record, ctx)) {
+    abandon_lost_record(record);
+    return 0;
+  }
+
   Trace *trace = &record->trace;
   u32 pid      = trace->pid;
 
@@ -1261,7 +1327,7 @@ exit:
 static inline EBPF_INLINE int collect_trace(
   struct pt_regs *ctx, u16 origin, u32 pid, u32 tid, u64 group_leader, u64 trace_timestamp)
 {
-  PerCPURecord *record = prepare_trace(origin, pid, tid, group_leader, trace_timestamp);
+  PerCPURecord *record = prepare_trace(ctx->sp, origin, pid, tid, group_leader, trace_timestamp);
   if (!record) {
     return 0;
   }

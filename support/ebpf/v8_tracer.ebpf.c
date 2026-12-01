@@ -384,7 +384,7 @@ frame_done:;
 SEC("multi/unwind_v8")
 static EBPF_INLINE int unwind_v8(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record) {
     return -1;
   }

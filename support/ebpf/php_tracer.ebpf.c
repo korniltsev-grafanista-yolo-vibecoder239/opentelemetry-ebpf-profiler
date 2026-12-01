@@ -203,7 +203,7 @@ static EBPF_INLINE int walk_php_stack(PerCPURecord *record, PHPProcInfo *phpinfo
 SEC("multi/unwind_php")
 static EBPF_INLINE int unwind_php(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record)
     return -1;
 

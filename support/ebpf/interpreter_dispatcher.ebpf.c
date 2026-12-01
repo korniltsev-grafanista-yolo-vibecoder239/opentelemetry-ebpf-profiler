@@ -474,7 +474,7 @@ static EBPF_INLINE void maybe_add_golang_labels(PerCPURecord *record)
 SEC("multi/unwind_stop")
 static EBPF_INLINE int unwind_stop(struct pt_regs *ctx)
 {
-  PerCPURecord *record = get_per_cpu_record();
+  PerCPURecord *record = get_per_cpu_record(ctx);
   if (!record)
     return -1;
   Trace *trace       = &record->trace;
@@ -536,7 +536,24 @@ static EBPF_INLINE int unwind_stop(struct pt_regs *ctx)
   // Thread context overrides both IDs from maybe_add_otel_span_trace_id unless
   // both thread context IDs are zero.
   maybe_add_thread_context_info(trace);
+
+  // This program may have been preempted since its entry check. Mark the
+  // record as being sent, so that prepare_trace() in another unwind does not
+  // reset it during the copy, then check that it is still ours.
+  if (record->sending) {
+    abandon_lost_record(record);
+    return 0;
+  }
+  record->sending = true;
+  asm volatile("" ::: "memory");
+  if (!record_owned(record, ctx)) {
+    record->sending = false;
+    abandon_lost_record(record);
+    return 0;
+  }
   send_trace(ctx, trace);
+  asm volatile("" ::: "memory");
+  record->sending = false;
 
   return 0;
 }
