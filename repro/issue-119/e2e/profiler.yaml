@@ -1,0 +1,41 @@
+# Profiler config for the issue 119 end-to-end check: only the heap probe, a
+# 1024-entry usdt_specs map (map_scale_factor 0; the default 2 gives 4096) so
+# that a few leaking processes fill it quickly, and CPU sampling restricted to
+# CPU 15. Samples go to the local sink (sink/), metrics to 127.0.0.1:48918,
+# pprof to 127.0.0.1:48919.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 2s
+    monitor_interval: 2s
+    pin_cpu_ids: "15"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-119/
+    probes: [heap]
+extensions:
+  heap:
+    map_scale_factor: 0
+  pprof:
+    endpoint: 127.0.0.1:48919
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48917
+    compression: none
+    tls:
+      insecure: true
+service:
+  extensions: [heap, pprof]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48918
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]
