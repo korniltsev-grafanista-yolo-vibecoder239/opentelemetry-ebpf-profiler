@@ -1603,11 +1603,14 @@ func (d *v8Data) readBytecodeLength(r *bytes.Reader) int {
 	// Get the length from kBytecodeSizes
 	//nolint:lll
 	// https://chromium.googlesource.com/v8/v8.git/+/refs/tags/9.2.230.1/src/interpreter/bytecodes.h#893
-	if opcode <= 0x03 && opcode > d.bytecodeCount {
+	// The opcode byte comes from the target process, so it must be checked
+	// against the table before it is used as an index.
+	idx := scaleOffset + uint(opcode)
+	if opcode >= d.bytecodeCount || idx >= uint(len(d.bytecodeSizes)) {
 		// Invalid opcode
 		return -1
 	}
-	opcodeLength := int(d.bytecodeSizes[scaleOffset+uint(opcode)])
+	opcodeLength := int(d.bytecodeSizes[idx])
 	if _, err := r.Seek(int64(opcodeLength)-1, io.SeekCurrent); err != nil {
 		return -1
 	}
@@ -1715,10 +1718,10 @@ func (i *v8Instance) symbolizeCode(code *v8Code, delta uint64, returnAddress boo
 		i.generateNativeFrame(sourcePos, inlinedSFI, frames)
 
 		sourcePos = sourcePosition(npsr.Uint64(code.inliningPositions, itemOff))
-		if sourcePos.inliningID() > inliningID {
+		if sourcePos.inliningID() >= inliningID {
 			// This should not happen. The inliningIDs seen should be
-			// monotonically decreasing.
-			return fmt.Errorf("inlining ID is not monotonically decreasing (%v <= %v)",
+			// strictly decreasing, otherwise this loop would never end.
+			return fmt.Errorf("inlining ID is not strictly decreasing (%v >= %v)",
 				sourcePos.inliningID(), inliningID)
 		}
 	}
@@ -2362,7 +2365,7 @@ func loader(ebpf interpreter.EbpfHandler, info *interpreter.LoaderInfo) (interpr
 	}
 
 	sym := syms.BytecodeSizes
-	if sym != nil && sym.Size%3 == 0 && sym.Size < 3*256 {
+	if sym != nil && sym.Size > 0 && sym.Size%3 == 0 && sym.Size < 3*256 {
 		// Symbol v8::internal::interpreter::Bytecodes::kBytecodeSizes:
 		// static const uint8_t Bytecodes::kBytecodeSizes[3][kBytecodeCount];
 		log.Debugf("V8: bytecode sizes at %x, length %d, %d opcodes",

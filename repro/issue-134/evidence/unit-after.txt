@@ -1,0 +1,24 @@
+=== RUN   TestReadBytecodeLength
+--- PASS: TestReadBytecodeLength (0.00s)
+=== RUN   TestMapBaselineCodeOffsetToBytecode
+--- PASS: TestMapBaselineCodeOffsetToBytecode (0.00s)
+=== RUN   TestInliningPositionsLoop
+--- PASS: TestInliningPositionsLoop (0.00s)
+=== RUN   TestDecodeJsDispatchTableOffset
+=== RUN   TestDecodeJsDispatchTableOffset/arm64_debug
+=== RUN   TestDecodeJsDispatchTableOffset/arm64_without_GOT
+=== RUN   TestDecodeJsDispatchTableOffset/x64_release
+=== RUN   TestDecodeJsDispatchTableOffset/arm64_release
+--- PASS: TestDecodeJsDispatchTableOffset (0.00s)
+=== RUN   TestRegexs
+--- PASS: TestRegexs (0.00s)
+=== RUN   TestExtractStringLengthLimit
+--- PASS: TestExtractStringLengthLimit (0.00s)
+=== RUN   TestExtractStringValid
+--- PASS: TestExtractStringValid (0.00s)
+=== RUN   TestExtractStringConsCycle
+--- PASS: TestExtractStringConsCycle (0.00s)
+=== RUN   TestReadFixedTableSizeLimit
+--- PASS: TestReadFixedTableSizeLimit (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/interpreter/nodev8	0.006s

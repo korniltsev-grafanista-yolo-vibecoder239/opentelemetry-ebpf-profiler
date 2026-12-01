@@ -1,0 +1,20 @@
+receivers:
+  profiling:
+    samples_per_second: 99
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "13"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-134/
+    probes: []
+exporters:
+  debug:
+    verbosity: basic
+service:
+  telemetry:
+    logs:
+      level: debug
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]
