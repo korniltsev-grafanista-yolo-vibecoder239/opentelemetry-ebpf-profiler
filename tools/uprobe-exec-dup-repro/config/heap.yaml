@@ -1,0 +1,29 @@
+# Collector config for the issue 116 heap probe check: only the heap probe (per-PID USDT links).
+# Own bpf_fs_root and localhost ports so it can run next to other profilers.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    bpf_fs_root: /sys/fs/bpf/kk-issue-116/
+    probes: [heap]
+extensions:
+  pprof/kk116:
+    endpoint: 127.0.0.1:48116
+    block_profile_fraction: 1
+    mutex_profile_fraction: 1
+  heap: {}
+exporters:
+  debug/kk116:
+    verbosity: basic
+service:
+  extensions: [pprof/kk116, heap]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: none
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug/kk116]

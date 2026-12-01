@@ -1,0 +1,15 @@
+11:09:10.762 collector sudo=2025227 pid=2025258
+11:09:14.283 ready
+11:09:14.288 spawner pid=2038453 args: -live 200 -rate 50 -exec-after 10s
+11:09:19.321 t=5s load=16.56
+11:09:24.351 t=10s load=16.59
+11:09:29.385 t=15s load=17.10
+11:09:34.418 t=20s load=16.94
+11:09:39.449 t=25s load=16.86
+11:09:44.479 t=30s load=16.55
+11:09:49.511 t=35s load=16.27
+11:09:54.542 t=40s load=15.92
+11:09:54.561 sending SIGINT
+11:10:21.627 collector exited 27.034919099s after SIGINT
+log: shutdown_start=2026-12-01T11:09:54.597Z stop_processing=2026-12-01T11:10:21.321Z complete=2026-12-01T11:10:21.389Z
+RESULT label=fix-exec200 exited=no unload_links=309 unload_time=26.723104886s sigint_to_exit_s=27.034919099

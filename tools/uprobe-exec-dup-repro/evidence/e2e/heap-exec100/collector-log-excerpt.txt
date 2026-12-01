@@ -1,0 +1,17 @@
+# REPRO instrumentation lines: 0 duplicate-attach lines
+
+# warn/error counts
+    155 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+    145 Lost N perf mmap events
+      4 Failed to unload interpreter for PID N: failed to remove info: delete: key does not exist
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/c/libpythonN.N.so.N.N (fileID NeNcNbNbbNeN
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/files/trunc/libpythonN.N.so.N.N.tN (fileID ae
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so.N.N (NxNabNceNc): unsupported Python N.N (need >= N.N a
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so (NxNfaNaNbfNcNd): unsupported Python N.N (need >= N.N a
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/fx/sbin/ruby (NxNfcNffN): unable to read 'ruby_version': symbol not found
+
+# shutdown sequence
+2026-12-01T11:11:38.490Z	Enabled probe from extension "heap"	{"resource": {"service.instance.id": "02f3b1d9-4c8d-4465-979b-335b08bd48ff", "service.name": "otelcol-ebpf-profiler", "service.version": "d
+2026-12-01T11:12:27.094Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T11:12:36.840Z	Stop processing ...	{"resource": {"service.instance.id": "02f3b1d9-4c8d-4465-979b-335b08bd48ff", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.c
+2026-12-01T11:12:36.903Z	service@v0.166.0/service.go:310	Shutdown complete.

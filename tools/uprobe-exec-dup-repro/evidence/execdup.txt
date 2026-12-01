@@ -1,0 +1,8 @@
+mode=dup pid=1590604 libc_before_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@79570a428000 libc_after_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@754f50028000 forks_after_exec=2 hits_link0=2 hits_link1=2
+RESULT: 4 hits for 2 forks after exec
+mode=dedupe pid=1591062 libc_before_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@796e24c28000 libc_after_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@7966edc28000 forks_after_exec=2 hits_link0=2 hits_link1=0
+RESULT: each fork after exec counted once
+mode=difffile pid=1591508 libc_before_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@71830f028000 libc_after_exec=/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-116-uprobe-exec-dup/tools/uprobe-exec-dup-repro/out/execdup2216777/lib/libc.so.6@7b9651428000 forks_after_exec=2 hits_link0=0 hits_link1=2
+RESULT: each fork after exec counted once
+mode=global pid=1592106 libc_before_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@755537628000 libc_after_exec=/usr/lib/x86_64-linux-gnu/libc.so.6@7828eec28000 forks_after_exec=2 hits_link0=2 hits_link1=0
+RESULT: each fork after exec counted once

@@ -1,0 +1,16 @@
+11:07:46 attach=106 close=44 close_ms=2628 | totals attach=106 close=44 close_ms=2628
+11:07:51 attach=247 close=55 close_ms=3974 | totals attach=353 close=99 close_ms=6602
+11:07:56 attach=12 close=62 close_ms=4791 | totals attach=365 close=161 close_ms=11393
+11:08:01 attach=163 close=42 close_ms=3277 | totals attach=528 close=203 close_ms=14670
+11:08:06 attach=73 close=50 close_ms=3177 | totals attach=601 close=253 close_ms=17847
+11:08:11 attach=101 close=60 close_ms=4179 | totals attach=702 close=313 close_ms=22026
+11:08:16 attach=25 close=67 close_ms=4617 | totals attach=727 close=380 close_ms=26643
+11:08:21 attach=78 close=54 close_ms=4220 | totals attach=805 close=434 close_ms=30863
+11:08:26 attach=47 close=57 close_ms=4376 | totals attach=852 close=491 close_ms=35239
+11:08:31 attach=0 close=57 close_ms=4903 | totals attach=852 close=548 close_ms=40142
+11:08:36 attach=0 close=59 close_ms=4930 | totals attach=852 close=607 close_ms=45072
+11:08:41 attach=0 close=63 close_ms=4938 | totals attach=852 close=670 close_ms=50010
+11:08:46 attach=0 close=58 close_ms=4935 | totals attach=852 close=728 close_ms=54945
+11:08:51 attach=0 close=58 close_ms=4955 | totals attach=852 close=786 close_ms=59900
+11:08:56 attach=0 close=61 close_ms=4929 | totals attach=852 close=847 close_ms=64829
+11:09:01 attach=0 close=5 close_ms=461 | totals attach=852 close=852 close_ms=65290

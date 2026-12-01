@@ -1,0 +1,3 @@
+// Counts uprobe breakpoint hits in processes named $1 (usdtexec execs /proc/self/exe, so its comm becomes "exe"), i.e. whether
+// an installed uprobe still fires there. Usage: sudo bpftrace scripts/swbp-hits.bt exe
+kprobe:handle_swbp /comm == str($1)/ { @swbp_hits = count(); }

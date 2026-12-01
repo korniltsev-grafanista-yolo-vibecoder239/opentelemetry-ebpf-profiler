@@ -1,0 +1,39 @@
+# REPRO instrumentation lines: 134 duplicate-attach lines
+REPRO uprobe Unload start: 309 PIDs, 309 links	
+REPRO uprobe Unload done: 309 links closed in 26.723104886s	
+REPRO uprobe duplicate Attach skipped: pid=2027019 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x73935fa28000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7a7c52828000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x722d6b828000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x73b77ee28000	
+REPRO uprobe duplicate Attach skipped: pid=2027019 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x77af7b828000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7d7b2b628000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x75211cc28000	
+REPRO uprobe duplicate Attach skipped: pid=2027019 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f5559028000	
+REPRO uprobe duplicate Attach skipped: pid=2027019 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7e281ac28000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x785b3a628000	
+REPRO uprobe duplicate Attach skipped: pid=2029013 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x725c7fa28000	
+REPRO uprobe duplicate Attach skipped: pid=2042390 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x78c784028000	
+REPRO uprobe duplicate Attach skipped: pid=2042876 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7d3603228000	
+REPRO uprobe duplicate Attach skipped: pid=2042876 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x70e968628000	
+REPRO uprobe duplicate Attach skipped: pid=2042390 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7deaf2028000	
+REPRO uprobe duplicate Attach skipped: pid=2042390 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7e95fc828000	
+REPRO uprobe duplicate Attach skipped: pid=2052686 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7ac38e228000	
+REPRO uprobe duplicate Attach skipped: pid=2054071 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x72e732828000	
+REPRO uprobe duplicate Attach skipped: pid=2054071 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x717d45828000	
+REPRO uprobe duplicate Attach skipped: pid=2052686 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x791671228000	
+
+# warn/error counts
+   1975 Lost N perf mmap events
+    124 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+     30 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: attach to PID N: creating perf_uprobe PMU: token /proc/self/fd/N:NxfN: open
+      4 Failed to unload interpreter for PID N: failed to remove info: delete: key does not exist
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/c/libpythonN.N.so.N.N (fileID NeNcNbNbbNeN
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/files/strip/libpythonN.N.so.N.N (fileID fNaeN
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so.N.N (NxNdNfNfNeNfaN): failed to locate _Py_tss_gilstate
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so.N.N (NxNbNaNe): unsupported Python N.N (need >= N.N and
+
+# shutdown sequence
+2026-12-01T11:09:11.014Z	Enabled probe from extension "uprobe/fork"	{"resource": {"service.instance.id": "2c6cccf7-f66e-413b-ac5e-cd8c07feecdb", "service.name": "otelcol-ebpf-profiler", "service.versi
+2026-12-01T11:09:54.597Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T11:10:21.321Z	Stop processing ...	{"resource": {"service.instance.id": "2c6cccf7-f66e-413b-ac5e-cd8c07feecdb", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.c
+2026-12-01T11:10:21.389Z	service@v0.166.0/service.go:310	Shutdown complete.

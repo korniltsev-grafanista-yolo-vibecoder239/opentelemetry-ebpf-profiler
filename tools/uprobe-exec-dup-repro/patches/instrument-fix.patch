@@ -1,0 +1,39 @@
+diff --git a/probes/uprobe/uprobe.go b/probes/uprobe/uprobe.go
+index fd1f6ae1..80137820 100644
+--- a/probes/uprobe/uprobe.go
++++ b/probes/uprobe/uprobe.go
+@@ -23,10 +23,12 @@ import (
+ 	"fmt"
+ 	"path/filepath"
+ 	"sync"
++	"time"
+ 
+ 	cebpf "github.com/cilium/ebpf"
+ 	"github.com/cilium/ebpf/link"
+ 
++	"go.opentelemetry.io/ebpf-profiler/internal/log"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
+ 	"go.opentelemetry.io/ebpf-profiler/process"
+@@ -162,6 +164,7 @@ func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
+ 	pid := pr.PID()
+ 	file := mapping.GetOnDiskFileIdentifier()
+ 	if p.hasLink(pid, file) {
++		log.Infof("REPRO uprobe duplicate Attach skipped: pid=%d path=%s vaddr=%#x", pid, mapping.Path, mapping.Vaddr)
+ 		return nil
+ 	}
+ 
+@@ -237,6 +240,13 @@ func (p *probe) Unload() error {
+ 	p.mu.Lock()
+ 	defer p.mu.Unlock()
+ 	p.unloaded = true
++	nLinks := 0
++	for _, l := range p.links {
++		nLinks += len(l)
++	}
++	start := time.Now()
++	log.Infof("REPRO uprobe Unload start: %d PIDs, %d links", len(p.links), nLinks)
++	defer func() { log.Infof("REPRO uprobe Unload done: %d links closed in %v", nLinks, time.Since(start)) }()
+ 	var unloadErrs error
+ 	for pid, pidLinks := range p.links {
+ 		for _, lnk := range pidLinks {

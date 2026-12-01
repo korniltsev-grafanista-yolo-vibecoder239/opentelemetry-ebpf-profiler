@@ -1,0 +1,15 @@
+11:15:34.950 collector sudo=3209331 pid=3209362
+11:15:38.473 ready
+11:15:38.478 spawner pid=3221238 args: -live 200 -rate 50 -exec-after 10s
+11:15:43.508 t=5s load=15.40
+11:15:48.536 t=10s load=15.13
+11:15:53.570 t=15s load=14.48
+11:15:58.600 t=20s load=15.32
+11:16:03.632 t=25s load=14.90
+11:16:08.664 t=30s load=14.90
+11:16:13.691 t=35s load=14.75
+11:16:18.725 t=40s load=13.97
+11:16:18.734 sending SIGINT
+11:16:19.445 collector exited .237312296s after SIGINT
+log: shutdown_start=2026-12-01T11:16:18.773Z stop_processing=2026-12-01T11:16:18.909Z complete=2026-12-01T11:16:18.968Z
+RESULT label=kprobe-exec200 exited=no unload_links=? unload_time=? sigint_to_exit_s=.237312296

@@ -1,0 +1,17 @@
+# REPRO instrumentation lines: 0 duplicate-attach lines
+
+# warn/error counts
+     28 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/c/libpythonN.N.so.N.N (fileID NeNcNbNbbNeN
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so.N.N (NxbNddNccNfd): failed to locate _Py_tss_gilstate: 
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/py/a/libpythonN.N.so.N.N (NxNeNaNbNaN): unsupported Python N.N (need >= N.N 
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/fx/sbin/php (NxNfcNffN): no segment contained X-Powered-By
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/fx/bin/nodeN (NxNfNdNaNcdb): unable to read '_ZNNvNinternalNVersionNmajor_E'
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/dn/h/N.N.N/libcoreclr.so (NxNdNaNfNea): dotnet version N.N.N not supported
+      1 Failed to load /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-fakeinterp/bin/names/nodeN (NxNfNccNbfN): unable to read '_ZNNvNinternalNVersionNmajor_
+
+# shutdown sequence
+2026-12-01T11:15:35.290Z	Enabled probe from extension "kprobe/fork"	{"resource": {"service.instance.id": "9f5cc5c4-5d6c-46fe-917a-a3cb99c19352", "service.name": "otelcol-ebpf-profiler", "service.versi
+2026-12-01T11:16:18.773Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T11:16:18.909Z	Stop processing ...	{"resource": {"service.instance.id": "9f5cc5c4-5d6c-46fe-917a-a3cb99c19352", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.c
+2026-12-01T11:16:18.968Z	service@v0.166.0/service.go:310	Shutdown complete.

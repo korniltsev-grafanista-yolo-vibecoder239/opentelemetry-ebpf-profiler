@@ -1,0 +1,13 @@
+11:14:21 attach=32 close=0 close_ms=0 | totals attach=32 close=0 close_ms=0
+11:14:26 attach=68 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:31 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:36 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:41 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:46 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:51 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:14:56 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:15:01 attach=0 close=0 close_ms=0 | totals attach=100 close=0 close_ms=0
+11:15:06 attach=0 close=4 close_ms=347 | totals attach=100 close=4 close_ms=347
+11:15:11 attach=0 close=50 close_ms=4943 | totals attach=100 close=54 close_ms=5290
+11:15:16 attach=0 close=46 close_ms=4457 | totals attach=100 close=100 close_ms=9747
+11:15:21 attach=0 close=0 close_ms=0 | totals attach=100 close=100 close_ms=9747

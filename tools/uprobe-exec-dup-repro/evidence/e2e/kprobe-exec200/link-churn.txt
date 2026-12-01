@@ -1,0 +1,10 @@
+11:15:39 attach=1 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:15:44 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:15:49 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:15:54 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:15:59 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:16:04 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:16:09 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:16:14 attach=0 close=0 close_ms=0 | totals attach=1 close=0 close_ms=0
+11:16:19 attach=0 close=1 close_ms=189 | totals attach=1 close=1 close_ms=189
+11:16:24 attach=0 close=0 close_ms=0 | totals attach=1 close=1 close_ms=189

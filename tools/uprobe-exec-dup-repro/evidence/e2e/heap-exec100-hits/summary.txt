@@ -1,0 +1,16 @@
+11:14:17.655 collector sudo=2999932 pid=2999946
+11:14:21.181 ready
+11:14:21.186 spawner pid=3011554 args: -live 100 -rate 50 -child /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-116-uprobe-exec-dup/tools/uprobe-exec-dup-repro/bin/usdtexec -live-arg 15
+11:14:26.220 t=5s load=18.01
+11:14:31.255 t=10s load=17.93
+11:14:36.297 t=15s load=17.45
+11:14:41.340 t=20s load=17.10
+11:14:46.375 t=25s load=16.61
+11:14:51.407 t=30s load=16.32
+11:14:56.440 t=35s load=16.13
+11:15:01.471 t=40s load=16.12
+11:15:06.507 t=45s load=16.35
+11:15:06.520 sending SIGINT
+11:15:16.605 collector exited 10.043613689s after SIGINT
+log: shutdown_start=2026-12-01T11:15:06.569Z stop_processing=2026-12-01T11:15:16.380Z complete=2026-12-01T11:15:16.436Z
+RESULT label=heap-exec100-hits exited=no unload_links=? unload_time=? sigint_to_exit_s=10.043613689
