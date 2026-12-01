@@ -1,0 +1,45 @@
+package process
+
+import (
+	"io"
+	"os"
+	"testing"
+)
+
+type countingReader struct {
+	r     io.Reader
+	reads int
+	sizes []int
+}
+
+func (c *countingReader) Read(p []byte) (int, error) {
+	c.reads++
+	n, err := c.r.Read(p)
+	c.sizes = append(c.sizes, len(p))
+	return n, err
+}
+
+// TestIssue123ReadCount reports how many read() calls iterateMappings makes
+// for /proc/PID/maps and how many mappings it delivers before the last one.
+func TestIssue123ReadCount(t *testing.T) {
+	for _, pid := range []string{"self", os.Getenv("I123_PID")} {
+		if pid == "" {
+			continue
+		}
+		raw, err := os.ReadFile("/proc/" + pid + "/maps")
+		if err != nil {
+			t.Fatal(err)
+		}
+		f, err := os.Open("/proc/" + pid + "/maps")
+		if err != nil {
+			t.Fatal(err)
+		}
+		cr := &countingReader{r: f}
+		lines := 0
+		if _, err := iterateMappings(cr, func(RawMapping) bool { lines++; return true }); err != nil {
+			t.Fatal(err)
+		}
+		f.Close()
+		t.Logf("pid=%s maps_bytes=%d delivered=%d reads=%d first_read_sizes=%v", pid, len(raw), lines, cr.reads, cr.sizes[:min(4, len(cr.sizes))])
+	}
+}

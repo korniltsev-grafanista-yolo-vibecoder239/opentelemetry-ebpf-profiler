@@ -1,0 +1,17 @@
+--- a/processmanager/processinfo.go
++++ b/processmanager/processinfo.go
+@@ -493,6 +493,14 @@
+ // processPIDExit, so without this the references would never reach zero
+ // and the executables would stay loaded in eBPF for the profiler lifetime.
+ func (pm *ProcessManager) releaseUnpublishedMappings(mpAdd []*Mapping) {
++	if len(mpAdd) > 0 {
++		ids := make([]string, 0, len(mpAdd))
++		for _, m := range mpAdd {
++			f := m.FrameMapping.Value().File.Value()
++			ids = append(ids, host.FileIDFromLibpf(f.FileID).StringNoQuotes()+"="+f.FileName.String())
++		}
++		log.Infof("issue123-release n=%d ids=%s", len(mpAdd), strings.Join(ids, ","))
++	}
+ 	for _, m := range mpAdd {
+ 		fileID := host.FileIDFromLibpf(m.FrameMapping.Value().File.Value().FileID)
+ 		if err := pm.eim.DecRef(fileID); err != nil {

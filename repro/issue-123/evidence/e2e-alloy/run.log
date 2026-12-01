@@ -1,0 +1,19 @@
+16:25:21 started alloy-base pid=2515277 cpu=12 port=48234
+16:25:21 started alloy-fix pid=2515339 cpu=13 port=48235
+16:25:33 profilers up after 12s
+16:25:53 alloy-base before victims: agent_errors_proc_esrch 1 agent_errors_proc_not_exists 34 agent_num_exe_id_loaded_to_ebpf 503 agent_num_proc_attempts 161 
+16:25:53 alloy-fix before victims: agent_errors_proc_esrch 1 agent_errors_proc_not_exists 25 agent_num_exe_id_loaded_to_ebpf 501 agent_num_proc_attempts 124 
+16:29:07 victims done at T0+226s
+16:29:12 alloy-base right after victims: agent_errors_proc_esrch 29 agent_errors_proc_not_exists 209 agent_num_exe_id_loaded_to_ebpf 587 agent_num_proc_attempts 1033 
+16:29:14 alloy-base right after victims: padded PRESENT 14/16, controls PRESENT 7/8
+16:29:14 alloy-fix right after victims: agent_errors_proc_esrch 24 agent_errors_proc_not_exists 187 agent_num_exe_id_loaded_to_ebpf 589 agent_num_proc_attempts 1024 
+16:29:17 alloy-fix right after victims: padded PRESENT 13/16, controls PRESENT 7/8
+16:35:53 alloy-base after tick T0+600: agent_errors_proc_esrch 32 agent_errors_proc_not_exists 683 agent_num_exe_id_loaded_to_ebpf 640 agent_num_proc_attempts 3604 
+16:35:54 alloy-base after tick T0+600: padded PRESENT 14/16, controls PRESENT 7/8
+16:35:54 alloy-fix after tick T0+600: agent_errors_proc_esrch 24 agent_errors_proc_not_exists 622 agent_num_exe_id_loaded_to_ebpf 593 agent_num_proc_attempts 3715 
+16:35:56 alloy-fix after tick T0+600: padded PRESENT 0/16, controls PRESENT 0/8
+16:40:52 alloy-base after tick T0+900: agent_errors_proc_esrch 32 agent_errors_proc_not_exists 1189 agent_num_exe_id_loaded_to_ebpf 691 agent_num_proc_attempts 6509 
+16:40:54 alloy-base after tick T0+900: padded PRESENT 14/16, controls PRESENT 7/8
+16:40:54 alloy-fix after tick T0+900: agent_errors_proc_esrch 28 agent_errors_proc_not_exists 1219 agent_num_exe_id_loaded_to_ebpf 638 agent_num_proc_attempts 7345 
+16:40:55 alloy-fix after tick T0+900: padded PRESENT 0/16, controls PRESENT 0/8
+16:41:01 done

@@ -1,0 +1,9 @@
+16:37:39 started base pid=185370
+16:37:39 started fixcount pid=185441
+16:37:39 started alloy-base pid=185499
+16:37:39 started alloy-fixcount pid=185550
+17:07:41 base end: agent_errors_proc_esrch=29 agent_errors_proc_not_exists=15444 agent_num_exe_id_loaded_to_ebpf=749 agent_num_proc_attempts=88133 
+17:07:42 fixcount end: agent_errors_proc_esrch=23 agent_errors_proc_not_exists=15738 agent_num_exe_id_loaded_to_ebpf=752 agent_num_proc_attempts=88808 
+17:07:43 alloy-base end: agent_errors_proc_esrch=29 agent_errors_proc_not_exists=15762 agent_num_exe_id_loaded_to_ebpf=702 agent_num_proc_attempts=88145 
+17:07:44 alloy-fixcount end: agent_errors_proc_esrch=37 agent_errors_proc_not_exists=14836 agent_num_exe_id_loaded_to_ebpf=717 agent_num_proc_attempts=82229 
+17:07:51 done

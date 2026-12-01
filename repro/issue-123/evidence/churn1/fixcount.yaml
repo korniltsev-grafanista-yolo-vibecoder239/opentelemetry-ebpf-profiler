@@ -1,0 +1,34 @@
+# Collector config for the issue 123 e2e. run.sh fills in 0-5, /sys/fs/bpf/kk-issue-123-eim-refcount-leak/fixcount/ and 48237.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    pin_cpu_ids: "0-5"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-123-eim-refcount-leak/fixcount/
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  telemetry:
+    logs:
+      # debug for the per-PID "= PID", "- PID" and "removing pid due to
+      # mappings read error" lines; run.sh filters the output. Sampling off,
+      # or zap drops lines once other processes flood the log.
+      level: info
+      sampling:
+        enabled: false
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48237
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

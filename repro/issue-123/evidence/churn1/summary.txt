@@ -1,0 +1,14 @@
+base: 29.0 min, esrch +28, not_exists +15429, proc_attempts +88106, exe_loaded None -> 749, exe_id keys at end 650
+fixcount: 29.0 min, esrch +23, not_exists +15727, proc_attempts +88789, exe_loaded None -> 752, exe_id keys at end 645
+  abandoned passes with references: 22 (0.8/min), references an unfixed build leaks: 226 (7.8/min), distinct executables pinned forever: 57 (1.96/min)
+  most leaked file names: u14 x12, u24 x11, u23 x7, u19 x7, u40 x7, u03 x7, mmexit x6, u27 x6, u02 x6, u21 x6, u18 x6, u16 x5
+  base exe_id keys not in fixcount: 23; of those released by fixcount (leaked in base): 3
+  alloy-base exe_id keys not in fixcount: 27; of those released by fixcount (leaked in alloy-base): 1
+  alloy-fixcount exe_id keys not in fixcount: 17; of those released by fixcount (leaked in alloy-fixcount): 0
+alloy-base: 29.0 min, esrch +29, not_exists +15745, proc_attempts +88107, exe_loaded None -> 702, exe_id keys at end 621
+alloy-fixcount: 29.0 min, esrch +37, not_exists +14814, proc_attempts +82186, exe_loaded None -> 716, exe_id keys at end 640
+  abandoned passes with references: 32 (1.1/min), references an unfixed build leaks: 311 (10.7/min), distinct executables pinned forever: 76 (2.62/min)
+  most leaked file names: u28 x21, u33 x16, u17 x15, u36 x14, u24 x13, u38 x12, u14 x12, u32 x12, u16 x10, u29 x9, mmexit x8, u26 x8
+  base exe_id keys not in alloy-fixcount: 29; of those released by alloy-fixcount (leaked in base): 4
+  fixcount exe_id keys not in alloy-fixcount: 22; of those released by alloy-fixcount (leaked in fixcount): 2
+  alloy-base exe_id keys not in alloy-fixcount: 33; of those released by alloy-fixcount (leaked in alloy-base): 3

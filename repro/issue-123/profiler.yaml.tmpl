@@ -1,0 +1,34 @@
+# Collector config for the issue 123 e2e. run.sh fills in @CPU@, @BPFFS@ and @PORT@.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    pin_cpu_ids: "@CPU@"
+    bpf_fs_root: @BPFFS@
+
+exporters:
+  debug:
+    verbosity: basic
+
+service:
+  telemetry:
+    logs:
+      # debug for the per-PID "= PID", "- PID" and "removing pid due to
+      # mappings read error" lines; run.sh filters the output. Sampling off,
+      # or zap drops lines once other processes flood the log.
+      level: debug
+      sampling:
+        enabled: false
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: @PORT@
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

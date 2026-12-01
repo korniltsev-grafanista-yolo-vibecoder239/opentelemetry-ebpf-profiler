@@ -1,0 +1,9 @@
+readcount_test.go.txt (TestIssue123ReadCount) copied into process/ of each tree,
+2026-12-01, kernel 7.0.0-42. "self" is the go test binary, the other PID a bash.
+Each read() after the first that still has records to produce calls m_start
+and fails with ESRCH once the task is reaped; the last, EOF read does not.
+
+base  pid=self    maps_bytes=5379 delivered=57 reads=3  first_read_sizes=[4096 4096 2734]
+base  pid=bash    maps_bytes=3121 delivered=28 reads=2  first_read_sizes=[4096 4096]
+alloy pid=self    maps_bytes=5276 delivered=56 reads=25 first_read_sizes=[256 230 236 192]
+alloy pid=bash    maps_bytes=3121 delivered=28 reads=16 first_read_sizes=[256 174 174 216]

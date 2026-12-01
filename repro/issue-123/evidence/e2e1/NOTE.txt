@@ -1,0 +1,7 @@
+In this first run checkids.sh aborted twice (an inner map named exe_id_to_*
+was freed between "bpftool map show" and "map dump", and set -e stopped the
+script). base.presence.t2.txt and fix.presence.t1.txt were empty, so the
+"base after tick T0+900: 0/16" and "fix after tick T0+600: 0/16" lines in
+run.log are artefacts and must be ignored. checkids.sh now dumps only the
+outer hash_of_maps and tolerates vanished maps. e2e2 repeats this run with
+complete checks at both ticks.

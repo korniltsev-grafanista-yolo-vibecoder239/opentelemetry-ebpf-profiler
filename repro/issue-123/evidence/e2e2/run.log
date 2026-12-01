@@ -1,0 +1,19 @@
+16:37:02 started base pid=81490 cpu=14 port=48240
+16:37:02 started fix pid=81545 cpu=15 port=48241
+16:37:12 profilers up after 10s
+16:37:32 base before victims: agent_errors_proc_esrch 2 agent_errors_proc_not_exists 51 agent_num_exe_id_loaded_to_ebpf 526 agent_num_proc_attempts 300 
+16:37:32 fix before victims: agent_errors_proc_esrch 1 agent_errors_proc_not_exists 52 agent_num_exe_id_loaded_to_ebpf 546 agent_num_proc_attempts 456 
+16:41:34 victims done at T0+272s
+16:41:39 base right after victims: agent_errors_proc_esrch 19 agent_errors_proc_not_exists 505 agent_num_exe_id_loaded_to_ebpf 652 agent_num_proc_attempts 3741 
+16:41:41 base right after victims: padded PRESENT 14/16, controls PRESENT 4/8
+16:41:41 fix right after victims: agent_errors_proc_esrch 16 agent_errors_proc_not_exists 590 agent_num_exe_id_loaded_to_ebpf 677 agent_num_proc_attempts 4406 
+16:41:42 fix right after victims: padded PRESENT 13/16, controls PRESENT 7/8
+16:47:33 base after tick T0+600: agent_errors_proc_esrch 20 agent_errors_proc_not_exists 1296 agent_num_exe_id_loaded_to_ebpf 631 agent_num_proc_attempts 7586 
+16:47:35 base after tick T0+600: padded PRESENT 14/16, controls PRESENT 0/8
+16:47:35 fix after tick T0+600: agent_errors_proc_esrch 17 agent_errors_proc_not_exists 1286 agent_num_exe_id_loaded_to_ebpf 598 agent_num_proc_attempts 8151 
+16:47:37 fix after tick T0+600: padded PRESENT 0/16, controls PRESENT 0/8
+16:52:32 base after tick T0+900: agent_errors_proc_esrch 23 agent_errors_proc_not_exists 1900 agent_num_exe_id_loaded_to_ebpf 623 agent_num_proc_attempts 10248 
+16:52:34 base after tick T0+900: padded PRESENT 14/16, controls PRESENT 0/8
+16:52:34 fix after tick T0+900: agent_errors_proc_esrch 17 agent_errors_proc_not_exists 1883 agent_num_exe_id_loaded_to_ebpf 613 agent_num_proc_attempts 10683 
+16:52:35 fix after tick T0+900: padded PRESENT 0/16, controls PRESENT 0/8
+16:52:40 done

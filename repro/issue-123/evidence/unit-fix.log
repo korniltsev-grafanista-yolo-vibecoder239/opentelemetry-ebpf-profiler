@@ -1,0 +1,29 @@
+=== RUN   TestSynchronizeProcessMidReadErrorReleasesReferences
+=== RUN   TestSynchronizeProcessMidReadErrorReleasesReferences/ErrNoMappings
+=== RUN   TestSynchronizeProcessMidReadErrorReleasesReferences/ESRCH
+=== RUN   TestSynchronizeProcessMidReadErrorReleasesReferences/ENOENT
+=== RUN   TestSynchronizeProcessMidReadErrorReleasesReferences/EACCES
+--- PASS: TestSynchronizeProcessMidReadErrorReleasesReferences (0.01s)
+    --- PASS: TestSynchronizeProcessMidReadErrorReleasesReferences/ErrNoMappings (0.00s)
+    --- PASS: TestSynchronizeProcessMidReadErrorReleasesReferences/ESRCH (0.00s)
+    --- PASS: TestSynchronizeProcessMidReadErrorReleasesReferences/ENOENT (0.00s)
+    --- PASS: TestSynchronizeProcessMidReadErrorReleasesReferences/EACCES (0.00s)
+=== RUN   TestSynchronizeProcessMidReadErrorAfterGoodSync
+=== RUN   TestSynchronizeProcessMidReadErrorAfterGoodSync/EACCES
+=== RUN   TestSynchronizeProcessMidReadErrorAfterGoodSync/ErrNoMappings
+=== RUN   TestSynchronizeProcessMidReadErrorAfterGoodSync/ESRCH
+=== RUN   TestSynchronizeProcessMidReadErrorAfterGoodSync/ENOENT
+--- PASS: TestSynchronizeProcessMidReadErrorAfterGoodSync (0.02s)
+    --- PASS: TestSynchronizeProcessMidReadErrorAfterGoodSync/EACCES (0.00s)
+    --- PASS: TestSynchronizeProcessMidReadErrorAfterGoodSync/ErrNoMappings (0.00s)
+    --- PASS: TestSynchronizeProcessMidReadErrorAfterGoodSync/ESRCH (0.01s)
+    --- PASS: TestSynchronizeProcessMidReadErrorAfterGoodSync/ENOENT (0.00s)
+=== RUN   TestSynchronizeProcessAliveErrorThenGoodSync
+=== RUN   TestSynchronizeProcessAliveErrorThenGoodSync/EACCES
+=== RUN   TestSynchronizeProcessAliveErrorThenGoodSync/ErrNoMappings
+--- PASS: TestSynchronizeProcessAliveErrorThenGoodSync (0.00s)
+    --- PASS: TestSynchronizeProcessAliveErrorThenGoodSync/EACCES (0.00s)
+    --- PASS: TestSynchronizeProcessAliveErrorThenGoodSync/ErrNoMappings (0.00s)
+=== RUN   TestSynchronizeProcessNoErrorControl
+--- PASS: TestSynchronizeProcessNoErrorControl (0.00s)
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager	0.041s
