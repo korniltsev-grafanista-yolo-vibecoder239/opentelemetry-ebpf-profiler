@@ -37,11 +37,20 @@ Cases, each for exec and for PID reuse:
 - node-copy: `node` plus a copy of `libnode.so` loaded through `LD_LIBRARY_PATH`
   (or a copy of `node` itself if it is statically linked).
 - perl-copy: a copy of `perl` (or of `libperl.so` if perl links it).
+- threadcontext-exe-to-lib: two small C programs compiled at test time (needs
+  `cc`, `gcc` or `clang`). The first defines `otel_thread_ctx_v1` in the
+  executable; the second gets it from a linked `libtctx.so` (TLSDESC). This is
+  the thread-context variant found by the race hunt's w2-threadchurn
+  workload. It skips where the thread-context loader is a stub (the grafana fork
+  at 01c49966).
 - `TestIssue115PIDReuseAfterHandledExit` is the control: the exit is handled
   before the PID is resynchronised, which passes with or without the fix.
 - `TestIssue115SameBinaryRefreshesProcData`: a PIE python3.11 execs, or a
   reused PID runs, the same binary. `PyProcInfo.AutoTLSKeyAddr` must point into
   the new image. Override the version with `ISSUE115_PIE_PYTHON`.
+- `TestIssue115CoexistingSameTypeInstances` (only with `ISSUE115_KNOWN_GAPS=1`):
+  python3.12 dlopens and later dlcloses libpython3.11. This documents a gap
+  that neither fix closes, so it fails on every build.
 
 The test logs every proc data operation. Before the fix:
 `UpdateProcData(old), UpdateProcData(new), DeleteProcData(old's Detach),
@@ -99,6 +108,11 @@ Scenarios (`SCENARIOS=...` selects a subset):
 | go-reuse-diff | burngo-a, reaped | burngo-b on the same PID |
 | py-reuse-native | python3.11 b.py, reaped | native burn on the same PID |
 | py-reuse-native-nopie | python3.12 b.py, reaped | non-PIE native burn on the same PID |
+| py-exec-perl | python3.12 a.py | exec /usr/bin/perl b.pl; `e2e/poll_procdata.py` polls the profiler's `py_procs[pid]` every 100 ms |
+
+`poll_procdata.py` finds the profiler's map through `/proc/<profiler>/fdinfo`,
+because this bpftool build reports no map owners. It only runs read-only
+`bpftool map show` and `bpftool map lookup`.
 
 `e2e/workload/reuse` starts the second program on the first one's PID with
 `clone3(set_tid)` right after reaping it, so it needs root.

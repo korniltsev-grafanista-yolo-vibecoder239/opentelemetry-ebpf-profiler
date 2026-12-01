@@ -439,6 +439,87 @@ func copiedInterpreterCase(t *testing.T, typ libpf.InterpreterType, binName, lib
 	}
 }
 
+// tctxHelper is the C helper for the thread-context case. With -DTCTX_IN_EXE the
+// executable defines and exports otel_thread_ctx_v1, otherwise it uses the one
+// from libtctx.so.
+const tctxHelper = `#include <stdio.h>
+#include <stdlib.h>
+#include <string.h>
+#include <unistd.h>
+#ifdef TCTX_IN_EXE
+__attribute__((visibility("default"))) __thread void *otel_thread_ctx_v1;
+#define tctx_set(p) (otel_thread_ctx_v1 = (p))
+#else
+void tctx_set(void *p);
+#endif
+extern char **environ;
+int main(void) {
+  tctx_set(0);
+  printf("ready\n");
+  fflush(stdout);
+  char line[4096];
+  if (!fgets(line, sizeof(line), stdin))
+    return 0;
+  char *tok[64];
+  int n = 0;
+  for (char *t = strtok(line, " \t\n"); t && n < 63; t = strtok(NULL, " \t\n"))
+    tok[n++] = t;
+  int i = 0;
+  while (i < n && strchr(tok[i], '=') && tok[i][0] != '/')
+    putenv(tok[i++]);
+  if (i == n)
+    return 0;
+  tok[n] = NULL;
+  execve(tok[i], &tok[i], environ);
+  perror("execve");
+  return 1;
+}
+`
+
+// tctxLib defines the variable and accesses it, so the library carries the TLS
+// relocation the profiler resolves the access model from.
+const tctxLib = `__attribute__((visibility("default"))) __thread void *otel_thread_ctx_v1;
+void tctx_set(void *p) { otel_thread_ctx_v1 = p; }
+`
+
+// threadContextSwapCase builds two programs whose otel_thread_ctx_v1 lives in
+// different modules: tctx-exe defines it in the executable, tctx-lib gets it
+// from libtctx.so. The race hunt hit this with an exec from a worker thread.
+func threadContextSwapCase(t *testing.T) swapCase {
+	t.Helper()
+	requireRoot(t)
+	var cc string
+	for _, c := range []string{"cc", "gcc", "clang", "clang-22"} {
+		if p, err := exec.LookPath(c); err == nil {
+			cc = p
+			break
+		}
+	}
+	if cc == "" {
+		t.Skip("no C compiler found")
+	}
+	dir := t.TempDir()
+	src := filepath.Join(dir, "tctx.c")
+	require.NoError(t, os.WriteFile(src, []byte(tctxHelper), 0o644))
+	require.NoError(t, os.WriteFile(filepath.Join(dir, "libtctx.c"), []byte(tctxLib), 0o644))
+	run := func(args ...string) {
+		out, err := exec.Command(cc, args...).CombinedOutput()
+		require.NoError(t, err, "%s %v: %s", cc, args, out)
+	}
+	exe, lib, libExe := filepath.Join(dir, "tctx-exe"), filepath.Join(dir, "libtctx.so"),
+		filepath.Join(dir, "tctx-lib")
+	run("-O1", "-DTCTX_IN_EXE", "-rdynamic", "-o", exe, src)
+	// TLSDESC, so the profiler can locate the variable in the library.
+	run("-O1", "-shared", "-fPIC", "-mtls-dialect=gnu2", "-o", lib,
+		filepath.Join(dir, "libtctx.c"))
+	run("-O1", "-mtls-dialect=gnu2", "-o", libExe, src, "-L"+dir, "-ltctx",
+		"-Wl,-rpath,"+dir)
+	return swapCase{typ: libpf.ThreadContext,
+		old: variant{file: exe, argv: []string{exe}},
+		new: variant{file: lib, argv: []string{libExe}},
+	}
+}
+
 func swapCases() map[string]func(*testing.T) swapCase {
 	return map[string]func(*testing.T) swapCase{
 		"go": goSwapCase,
@@ -449,11 +530,25 @@ func swapCases() map[string]func(*testing.T) swapCase {
 			return copiedInterpreterCase(t, libpf.V8, "node", "libnode.so", "helper.js",
 				nodeHelper)
 		},
+		"threadcontext-exe-to-lib": threadContextSwapCase,
 		"perl-copy": func(t *testing.T) swapCase {
 			return copiedInterpreterCase(t, libpf.Perl, "perl", "libperl.so", "helper.pl",
 				perlHelper)
 		},
 	}
+}
+
+// requireOldAttached checks that the first sync attached the old variant. Builds
+// where the thread-context loader is a stub never attach it, so that case skips.
+func requireOldAttached(t *testing.T, rec *procDataRecorder, c swapCase, pid libpf.PID) {
+	t.Helper()
+	if _, ok := rec.get(c.typ, pid); ok {
+		return
+	}
+	if c.typ == libpf.ThreadContext {
+		t.Skip("the thread-context loader did not attach (stub loader on this build?)")
+	}
+	t.Fatalf("precondition: %v proc data for %s", c.typ, c.old.file)
 }
 
 // checkExit kills the process behind pid and lets the process manager handle the
@@ -484,13 +579,12 @@ func TestIssue115ExecSameTypeKeepsProcData(t *testing.T) {
 			pid := child.pid
 
 			pm.SynchronizeProcess(process.New(pid, pid))
-			_, ok := rec.get(c.typ, pid)
-			require.True(t, ok, "precondition: %v proc data for %s", c.typ, c.old.file)
+			requireOldAttached(t, rec, c, pid)
 
 			child.execInto(c.new)
 			pm.SynchronizeProcess(process.New(pid, pid))
 
-			_, ok = rec.get(c.typ, pid)
+			_, ok := rec.get(c.typ, pid)
 			assert.True(t, ok, "%v proc data of PID %d missing after exec %s -> %s",
 				c.typ, pid, c.old.file, c.new.file)
 			assert.Equal(t, 1, pm.numInterpreters(pid))
@@ -512,15 +606,14 @@ func TestIssue115PIDReuseSameTypeKeepsProcData(t *testing.T) {
 			pid := oldChild.pid
 
 			pm.SynchronizeProcess(process.New(pid, pid))
-			_, ok := rec.get(c.typ, pid)
-			require.True(t, ok, "precondition: %v proc data for %s", c.typ, c.old.file)
+			requireOldAttached(t, rec, c, pid)
 
 			// The old process is gone and its PID now belongs to newChild.
 			oldChild.kill()
 			reused := &aliasProcess{Process: process.New(newChild.pid, newChild.pid), pid: pid}
 			pm.SynchronizeProcess(reused)
 
-			_, ok = rec.get(c.typ, pid)
+			_, ok := rec.get(c.typ, pid)
 			assert.True(t, ok, "%v proc data of reused PID %d missing (%s -> %s)",
 				c.typ, pid, c.old.file, c.new.file)
 			assert.Equal(t, 1, pm.numInterpreters(pid))
@@ -543,6 +636,7 @@ func TestIssue115PIDReuseAfterHandledExit(t *testing.T) {
 			pid := oldChild.pid
 
 			pm.SynchronizeProcess(process.New(pid, pid))
+			requireOldAttached(t, rec, c, pid)
 			oldChild.kill()
 			pm.SynchronizeProcess(process.New(pid, pid)) // exit seen
 			pm.ProcessedUntil(times.GetKTime())

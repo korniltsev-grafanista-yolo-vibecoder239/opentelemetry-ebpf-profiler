@@ -16,7 +16,7 @@ BIN=${BIN:-$REPO/.scratch/bin}
 CPU=${CPU:-15}
 P311=${P311:-$(readlink -f ~/.local/share/uv/python/cpython-3.11-linux-x86_64-gnu/bin/python3.11)}
 P312=${P312:-$(readlink -f ~/.local/share/uv/python/cpython-3.12-linux-x86_64-gnu/bin/python3.12)}
-SCENARIOS=${SCENARIOS:-py-exec-diff py-exec-same py-exec-same-pie go-exec-diff go-exec-same py-reuse-diff py-reuse-same go-reuse-diff py-reuse-native py-reuse-native-nopie}
+SCENARIOS=${SCENARIOS:-py-exec-diff py-exec-same py-exec-same-pie go-exec-diff go-exec-same py-reuse-diff py-reuse-same go-reuse-diff py-reuse-native py-reuse-native-nopie py-exec-perl}
 PIN=/sys/fs/bpf/kk-issue-115
 W=$HERE/workload
 EV=$OUT/events.txt
@@ -35,7 +35,7 @@ cleanup() {
 }
 trap cleanup EXIT
 
-"$BIN/sink" -listen 127.0.0.1:48916 -exe-substr "python3.1,burngo,/burn,b.py" > "$OUT/samples.jsonl" 2> "$OUT/sink.log" &
+"$BIN/sink" -listen 127.0.0.1:48916 -exe-substr "python3.1,burngo,/burn,b.py,/usr/bin/perl" > "$OUT/samples.jsonl" 2> "$OUT/sink.log" &
 SINK_PID=$!
 sudo -n mkdir -p "$PIN"
 sudo -n "$COLLECTOR" --config "$HERE/profiler.yaml" --feature-gates=+service.profilesSupport \
@@ -54,6 +54,10 @@ run() { # name cmd...
   "$@" 2>> "$EV" &
   local pid=$!
   echo "PID $name $pid" >> "$EV"
+  if [ -n "${POLL_MAP:-}" ]; then # watch the PID's proc data entry in our profiler
+    sudo -n python3 -I "$HERE/poll_procdata.py" "$COLL_PID" "$POLL_MAP" "$pid" 25 \
+      "$OUT/poll-$name.txt" 2>> "$OUT/poll-$name.txt" &
+  fi
   wait "$pid" || true
   sleep 5
   metrics "$name.after"
@@ -73,6 +77,8 @@ for s in $SCENARIOS; do
     py-reuse-native)  run $s sudo -n $T "$BIN/reuse" "$P311" -I "$W/b.py" 4 -- "$BIN/burn" 15 ;;
     # Non-PIE python3.12 and a non-PIE native burner both load at 0x400000.
     py-reuse-native-nopie) run $s sudo -n $T "$BIN/reuse" "$P312" -I "$W/b.py" 4 -- "$BIN/burn-nopie" 15 ;;
+    # python3.12 execs perl: how long py_procs[pid] survives, and what the samples show.
+    py-exec-perl)     POLL_MAP=py_procs run $s env NEXT_ARGV="/usr/bin/perl $W/b.pl 15" $T "$P312" -I "$W/a.py" x ;;
   esac
 done
 metrics final

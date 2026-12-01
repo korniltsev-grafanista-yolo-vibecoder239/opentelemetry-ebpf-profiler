@@ -76,7 +76,7 @@ def main(out):
                     types[t] += 1
                 for fr in s["frames"]:
                     t, fn = fr.split(":", 1)
-                    if fn in ("a_leaf", "b_leaf", "main.burnLeaf", "native_leaf"):
+                    if fn in ("a_leaf", "b_leaf", "main.burnLeaf", "native_leaf") or fn.endswith("p_leaf"):
                         leaf[f"{t}:{fn}"] += 1
                     if fn.startswith("err="):
                         code = fn[4:]
@@ -95,9 +95,25 @@ def main(out):
             print(f"     error frames: {dict(errc)}")
             if name.startswith("go"):
                 print(f"     label issue115: {dict(labels)}")
+    # Proc data entry lifetime after the exec, from poll_procdata.py.
+    for name, c in scn.items():
+        path = os.path.join(out, f"poll-{name}.txt")
+        if not os.path.exists(path) or "boundary" not in c:
+            continue
+        rows = [tuple(map(int, l.split())) for l in open(path) if l[0].isdigit()]
+        before = [v for t, v in rows if t < c["boundary"]]
+        after = [(t, v) for t, v in rows if t >= c["boundary"]]
+        last = max((t for t, v in after if v), default=None)
+        first_gone = min((t for t, v in after if not v), default=None)
+        stale = (f"last present at +{(last - c['boundary']) / 1e9:.2f} s" if last
+                 else "never present")
+        gone = (f"first absent at +{(first_gone - c['boundary']) / 1e9:.2f} s" if first_gone
+                else "never absent")
+        print(f"{name}: proc data entry present in {sum(before)} of {len(before)} polls before "
+              f"the exec; after it: {stale}, {gone} ({len(after)} polls)")
     # Metric deltas per scenario. The counters are profiler-wide, but only CPU 15
     # is sampled, so they are dominated by the scenario's process.
-    keys = ("bpf_python_frames", "bpf_python_errors_no_proc_info",
+    keys = ("bpf_python_frames", "bpf_python_errors_no_proc_info", "bpf_perl_frames",
             "bpf_python_errors_bad_auto_tls_key_addr", "bpf_unwind_go_labels_attempts",
             "bpf_unwind_go_labels_failures")
     print("metric deltas per scenario:")

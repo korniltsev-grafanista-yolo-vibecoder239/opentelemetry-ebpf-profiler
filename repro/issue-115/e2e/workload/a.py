@@ -1,4 +1,5 @@
-# Phase A: burn about 50% CPU in a_leaf for A_SECONDS, then exec argv[1] on b.py.
+# Phase A: burn about 50% CPU in a_leaf for A_SECONDS, then exec argv[1] on b.py
+# (or $NEXT_ARGV).
 import os, sys, time
 
 def a_leaf(d):
@@ -12,4 +13,7 @@ while time.monotonic() < end:
     time.sleep(0.01)
 nxt = sys.argv[1]
 print(f"EXEC {os.getpid()} {time.time_ns()}", file=sys.stderr, flush=True)
-os.execv(nxt, [nxt, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "b.py")])
+# NEXT_ARGV overrides the exec'd command line, e.g. to exec perl on b.pl.
+argv = os.environ.get("NEXT_ARGV", "").split() or [
+    nxt, "-I", os.path.join(os.path.dirname(os.path.abspath(__file__)), "b.py")]
+os.execv(argv[0], argv)
