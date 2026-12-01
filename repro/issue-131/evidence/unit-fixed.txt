@@ -1,0 +1,29 @@
+# with the beam.go fix: go test -count=1 -v ./interpreter/beam/
+=== RUN   TestBuildTestELF
+--- PASS: TestBuildTestELF (0.00s)
+=== RUN   TestLoaderValid
+--- PASS: TestLoaderValid (0.00s)
+=== RUN   TestLoaderMalformedVersionSymbols
+=== RUN   TestLoaderMalformedVersionSymbols/zero-size_etp_erts_version
+=== RUN   TestLoaderMalformedVersionSymbols/etp_otp_release_without_NUL_terminator
+=== RUN   TestLoaderMalformedVersionSymbols/etp_erts_version_without_NUL_terminator
+=== RUN   TestLoaderMalformedVersionSymbols/etp_otp_release_not_terminated_within_the_4_byte_read
+=== RUN   TestLoaderMalformedVersionSymbols/etp_erts_version_not_terminated_within_the_64_byte_read
+=== RUN   TestLoaderMalformedVersionSymbols/empty_etp_otp_release_string
+=== RUN   TestLoaderMalformedVersionSymbols/zero-size_etp_otp_release
+--- PASS: TestLoaderMalformedVersionSymbols (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/zero-size_etp_erts_version (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/etp_otp_release_without_NUL_terminator (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/etp_erts_version_without_NUL_terminator (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/etp_otp_release_not_terminated_within_the_4_byte_read (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/etp_erts_version_not_terminated_within_the_64_byte_read (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/empty_etp_otp_release_string (0.00s)
+    --- PASS: TestLoaderMalformedVersionSymbols/zero-size_etp_otp_release (0.00s)
+=== RUN   TestLoaderHugeSymbolSize
+=== RUN   TestLoaderHugeSymbolSize/etp_otp_release
+=== RUN   TestLoaderHugeSymbolSize/etp_erts_version
+--- PASS: TestLoaderHugeSymbolSize (0.00s)
+    --- PASS: TestLoaderHugeSymbolSize/etp_otp_release (0.00s)
+    --- PASS: TestLoaderHugeSymbolSize/etp_erts_version (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/interpreter/beam	0.004s

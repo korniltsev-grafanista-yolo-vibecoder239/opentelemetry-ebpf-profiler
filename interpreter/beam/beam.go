@@ -9,6 +9,7 @@ package beam // import "go.opentelemetry.io/ebpf-profiler/interpreter/beam"
 // that share the same bytecode, such as Elixir and Gleam.
 
 import (
+	"bytes"
 	"fmt"
 	"regexp"
 	"strconv"
@@ -19,6 +20,7 @@ import (
 
 	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libpf/hash"
+	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfunsafe"
 	npsr "go.opentelemetry.io/ebpf-profiler/nopanicslicereader"
 
@@ -147,17 +149,16 @@ func loader(ebpf interpreter.EbpfHandler, info *interpreter.LoaderInfo) (interpr
 		return nil, err
 	}
 
-	_, otpReleaseString, err := ef.SymbolData("etp_otp_release", 4)
+	otpReleaseString, err := readCString(ef, "etp_otp_release", 4)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read OTP release: %v", err)
 	}
-	// Slice off the null-terminator before parsing
-	otpRelease, err := strconv.ParseUint(string(otpReleaseString[:len(otpReleaseString)-1]), 10, 32)
+	otpRelease, err := strconv.ParseUint(otpReleaseString, 10, 32)
 	if err != nil || otpRelease > 255 {
-		return nil, fmt.Errorf("invalid OTP Release: %v", otpReleaseString)
+		return nil, fmt.Errorf("invalid OTP release in etp_otp_release: %q", otpReleaseString)
 	}
 
-	_, ertsVersion, err := ef.SymbolData("etp_erts_version", 64)
+	ertsVersion, err := readCString(ef, "etp_erts_version", 64)
 	if err != nil {
 		return nil, fmt.Errorf("failed to read ERTS version: %v", err)
 	}
@@ -224,7 +225,7 @@ func loader(ebpf interpreter.EbpfHandler, info *interpreter.LoaderInfo) (interpr
 
 	d := &beamData{
 		otpRelease:          uint8(otpRelease),
-		ertsVersion:         string(ertsVersion[:len(ertsVersion)-1]),
+		ertsVersion:         ertsVersion,
 		theActiveCodeIndex:  libpf.Address(codeIndex.Address),
 		r:                   libpf.Address(r.Address),
 		beamNormalExit:      libpf.Address(beamNormalExit.Address),
@@ -278,6 +279,22 @@ func loader(ebpf interpreter.EbpfHandler, info *interpreter.LoaderInfo) (interpr
 	}
 
 	return d, nil
+}
+
+// readCString reads the NUL-terminated string stored in the named symbol,
+// reading at most maxSize bytes including the terminator. A symbol whose size
+// is zero, or whose data has no NUL within the bytes read, is an error.
+func readCString(ef *pfelf.File, name libpf.SymbolName, maxSize uint) (string, error) {
+	_, data, err := ef.SymbolData(name, maxSize)
+	if err != nil {
+		return "", err
+	}
+	n := bytes.IndexByte(data, 0)
+	if n < 0 {
+		return "", fmt.Errorf("symbol '%s' (%d bytes read) is not NUL-terminated",
+			name, len(data))
+	}
+	return string(data[:n]), nil
 }
 
 func (d *beamData) String() string {

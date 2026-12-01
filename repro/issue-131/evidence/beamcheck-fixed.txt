@@ -1,0 +1,10 @@
+# with the beam.go fix: beamcheck on the same fake binaries
+$ beamcheck beam-valid/beam.smp
+beam-valid/beam.smp: data=BEAM OTP 27, ERTS 15.0 err=<nil>
+exit status 0
+$ beamcheck beam-otp0/beam.smp
+beam-otp0/beam.smp: data=<nil> err=failed to read OTP release: symbol 'etp_otp_release' (0 bytes read) is not NUL-terminated
+exit status 0
+$ beamcheck beam-erts0/beam.smp
+beam-erts0/beam.smp: data=<nil> err=failed to read ERTS version: symbol 'etp_erts_version' (0 bytes read) is not NUL-terminated
+exit status 0
