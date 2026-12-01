@@ -1,0 +1,33 @@
+# Profiler config for the V8/native LPM key conflict e2e check. Only CPU 13 is
+# sampled; run.sh pins node to it with taskset. Samples go to the local sink
+# (sink/), metrics to 127.0.0.1:48932. Debug logs show the V8 prefix decisions.
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "13"
+    bpf_fs_root: /sys/fs/bpf/kk-v8-lpm-key-conflict/
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48931
+    compression: none
+    tls:
+      insecure: true
+service:
+  telemetry:
+    logs:
+      level: debug
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48932
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]

@@ -1,0 +1,15 @@
+2026-12-01T17:25:54.111Z	debug	=> PID: 657579 TID: 657579
+2026-12-01T17:25:54.112Z	debug	= PID: 657579
+2026-12-01T17:25:54.113Z	debug	Loading symbol addresses into eBPF map for PID 657579 type 8
+2026-12-01T17:25:54.113Z	debug	Attached to V8 12.4.254 interpreter in PID 657579
+2026-12-01T17:25:54.115Z	debug	Added 27 mappings, removed 0 mappings for PID 657579 with 1 interpreters
+2026-12-01T17:25:54.115Z	debug	+ PID: 657579
+2026-12-01T17:25:54.161Z	debug	=> PID: 657579 TID: 657644
+2026-12-01T17:25:54.161Z	debug	= PID: 657579
+2026-12-01T17:25:54.162Z	debug	Enabling V8 for 0x71b3b1070000/0x6000
+2026-12-01T17:27:23.488Z	debug	=> PID: 657579 TID: 657579
+2026-12-01T17:27:23.488Z	debug	= PID: 657579
+2026-12-01T17:27:23.488Z	debug	- PID: 657579
+2026-12-01T17:27:23.489Z	debug	Removing symbol addresses from eBPF map for PID 657579 type 8
+2026-12-01T17:27:24.043Z	debug	PID 657579 deleted
+2026-12-01T17:27:24.043Z	debug	PID 657579 exit latency 554 ms

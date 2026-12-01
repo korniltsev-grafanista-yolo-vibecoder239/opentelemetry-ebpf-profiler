@@ -1,0 +1,114 @@
+=== RUN   TestLPMOwnerConflictAnonToFile
+time=2026-12-01T17:27:56.349Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    lpm_owner_conflict_test.go:347: sync 1 (anon r-x):
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:354: sync 2 (same range now file r-x):
+    lpm_owner_conflict_test.go:354:   native overwrite      0x7f2000000000/48
+    lpm_owner_conflict_test.go:354:   native overwrite      0x7f2000010000/51
+    lpm_owner_conflict_test.go:354:   native overwrite      0x7f2000012000/52
+    lpm_owner_conflict_test.go:354:   interp delete(owner=native) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:354:   interp delete(owner=native) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:354:   interp delete(owner=native) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:356: after sync 2: lookup(0x7f2000000123) = {owner: prog:0 fileID:0 bias:0} found=false
+    lpm_owner_conflict_test.go:357: 
+        	Error Trace:	processmanager/lpm_owner_conflict_test.go:357
+        	Error:      	Should be true
+        	Test:       	TestLPMOwnerConflictAnonToFile
+        	Messages:   	native LPM entry for the file mapping was deleted by V8
+--- FAIL: TestLPMOwnerConflictAnonToFile (0.08s)
+=== RUN   TestLPMOwnerConflictFileToAnon
+time=2026-12-01T17:27:56.425Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    lpm_owner_conflict_test.go:392: sync 1 (file r-x):
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:398: sync 2 (same range now anon r-x):
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000012000/52
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000012000/52
+--- PASS: TestLPMOwnerConflictFileToAnon (0.06s)
+=== RUN   TestLPMOwnerConflictAnonFileAnon
+time=2026-12-01T17:27:56.487Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    lpm_owner_conflict_test.go:421: cycle 0 anon:
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 0 file:
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000000000/48
+time=2026-12-01T17:27:56.546Z level=ERROR msg="Failed to delete mappings for PID 4242: batch delete: key does not exist\nbatch delete: key does not exist\nbatch delete: key does not exist"
+    lpm_owner_conflict_test.go:421: cycle 1 anon:
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000012000/52
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 1 file:
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000012000/52
+time=2026-12-01T17:27:56.546Z level=ERROR msg="Failed to delete mappings for PID 4242: batch delete: key does not exist\nbatch delete: key does not exist\nbatch delete: key does not exist"
+    lpm_owner_conflict_test.go:421: cycle 2 anon:
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   native delete-missing 0x7f2000012000/52
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 2 file:
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native overwrite      0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=native) 0x7f2000000000/48
+time=2026-12-01T17:27:56.546Z level=ERROR msg="Failed to delete mappings for PID 4242: batch delete: key does not exist\nbatch delete: key does not exist\nbatch delete: key does not exist"
+    lpm_owner_conflict_test.go:424: final anon:
+    lpm_owner_conflict_test.go:424:   native delete-missing 0x7f2000000000/48
+    lpm_owner_conflict_test.go:424:   native delete-missing 0x7f2000010000/51
+    lpm_owner_conflict_test.go:424:   native delete-missing 0x7f2000012000/52
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:428: native delete error: batch delete: key does not exist
+        batch delete: key does not exist
+        batch delete: key does not exist
+    lpm_owner_conflict_test.go:428: native delete error: batch delete: key does not exist
+        batch delete: key does not exist
+        batch delete: key does not exist
+    lpm_owner_conflict_test.go:428: native delete error: batch delete: key does not exist
+        batch delete: key does not exist
+        batch delete: key does not exist
+    lpm_owner_conflict_test.go:430: 
+        	Error Trace:	processmanager/lpm_owner_conflict_test.go:430
+        	Error:      	Should be empty, but was [batch delete: key does not exist
+        	            	batch delete: key does not exist
+        	            	batch delete: key does not exist batch delete: key does not exist
+        	            	batch delete: key does not exist
+        	            	batch delete: key does not exist batch delete: key does not exist
+        	            	batch delete: key does not exist
+        	            	batch delete: key does not exist]
+        	Test:       	TestLPMOwnerConflictAnonFileAnon
+        	Messages:   	Failed to delete mappings: key does not exist
+--- FAIL: TestLPMOwnerConflictAnonFileAnon (0.06s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/processmanager	0.209s
+FAIL
+=== with the fix patch applied
+--- PASS: TestLPMOwnerConflictAnonToFile (0.07s)
+--- PASS: TestLPMOwnerConflictFileToAnon (0.07s)
+--- PASS: TestLPMOwnerConflictAnonFileAnon (0.06s)
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager	0.205s

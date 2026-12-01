@@ -1,0 +1,28 @@
+flip thread tid 657644 of pid 657579
+A1: 16 samples
+    11 abort-marker:err=5001 (depth 1)
+     3 kernel:irqentry_exit (depth 4)
+     1 kernel:finish_task_switch.isra.0 (depth 18)
+     1 kernel:_raw_spin_unlock_irqrestore (depth 13)
+B-stale: 12 samples
+     8 abort-marker:err=5001 (depth 1)
+     3 kernel:irqentry_exit (depth 4)
+     1 abort-marker:err=5000 (depth 1)
+B: 23 samples
+    19 abort-marker:err=5000 (depth 1)
+     2 libc.so.6 (depth 8)
+     1 kernel:irqentry_exit (depth 4)
+     1 kernel:inode_permission (depth 15)
+A2: 9 samples
+     7 abort-marker:err=5000 (depth 1)
+     1 kernel:finish_task_switch.isra.0 (depth 7)
+     1 kernel:finish_task_switch.isra.0 (depth 18)
+map snapshots (page, prefix bits, file_id, prog, bias):
+  A1       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  B0       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  B0-late  pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  B1       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  B2       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  B3       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  A2       pid entries  177 region [['0x71b3b1070000', 50, '0x0', 7, '0x0'], ['0x71b3b1074000', 51, '0x0', 7, '0x0']]
+  exit     pid entries    0 region []

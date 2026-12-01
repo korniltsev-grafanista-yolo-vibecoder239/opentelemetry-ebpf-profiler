@@ -1,0 +1,19 @@
+2026-12-01T17:24:02.700Z	debug	=> PID: 568454 TID: 568454
+2026-12-01T17:24:02.701Z	debug	= PID: 568454
+2026-12-01T17:24:02.702Z	debug	Loading symbol addresses into eBPF map for PID 568454 type 8
+2026-12-01T17:24:02.702Z	debug	Attached to V8 12.4.254 interpreter in PID 568454
+2026-12-01T17:24:02.703Z	debug	Added 27 mappings, removed 0 mappings for PID 568454 with 1 interpreters
+2026-12-01T17:24:02.703Z	debug	+ PID: 568454
+2026-12-01T17:24:02.720Z	debug	=> PID: 568454 TID: 568464
+2026-12-01T17:24:02.721Z	debug	= PID: 568454
+2026-12-01T17:24:02.721Z	debug	Enabling V8 for 0x771dd3c30000/0x6000
+2026-12-01T17:24:02.721Z	debug	Added 0 mappings, removed 0 mappings for PID 568454 with 1 interpreters
+2026-12-01T17:24:02.856Z	debug	=> PID: 568454 TID: 568454
+2026-12-01T17:24:02.857Z	debug	= PID: 568454
+2026-12-01T17:24:02.857Z	debug	Added 1 mappings, removed 0 mappings for PID 568454 with 1 interpreters
+2026-12-01T17:25:31.711Z	debug	=> PID: 568454 TID: 568454
+2026-12-01T17:25:31.711Z	debug	= PID: 568454
+2026-12-01T17:25:31.711Z	debug	- PID: 568454
+2026-12-01T17:25:31.711Z	debug	Removing symbol addresses from eBPF map for PID 568454 type 8
+2026-12-01T17:25:32.414Z	debug	PID 568454 deleted
+2026-12-01T17:25:32.414Z	debug	PID 568454 exit latency 702 ms

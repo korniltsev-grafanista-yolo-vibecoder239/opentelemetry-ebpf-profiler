@@ -1,0 +1,51 @@
+2026-12-01T17:27:50.057Z	debug	=> PID: 713701 TID: 713701
+2026-12-01T17:27:50.057Z	debug	= PID: 713701
+2026-12-01T17:27:50.206Z	debug	Loading symbol addresses into eBPF map for PID 713701 type 8
+2026-12-01T17:27:50.206Z	debug	Attached to V8 12.4.254 interpreter in PID 713701
+2026-12-01T17:27:50.210Z	debug	=> PID: 713701 TID: 713738
+2026-12-01T17:27:50.213Z	debug	Enabling V8 for 0x7e1167430000/0x6000
+2026-12-01T17:27:50.213Z	debug	Added 27 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:27:50.213Z	debug	+ PID: 713701
+2026-12-01T17:27:50.213Z	debug	= PID: 713701
+2026-12-01T17:27:50.213Z	debug	Added 1 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:25.871Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:25.871Z	debug	= PID: 713701
+2026-12-01T17:28:25.872Z	debug	Delete V8 prefix lpm.Prefix{Key:0x7e1167434000, Length:0x33}
+2026-12-01T17:28:25.872Z	debug	Delete V8 prefix lpm.Prefix{Key:0x7e1167430000, Length:0x32}
+2026-12-01T17:28:25.872Z	debug	Disabling V8 for 0x7e1167430000/0x6000
+2026-12-01T17:28:25.872Z	debug	Added 2 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:26.282Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:26.283Z	debug	= PID: 713701
+2026-12-01T17:28:26.283Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:26.542Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:26.542Z	debug	= PID: 713701
+2026-12-01T17:28:26.543Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:26.983Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:26.984Z	debug	= PID: 713701
+2026-12-01T17:28:26.985Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:27.798Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:27.799Z	debug	= PID: 713701
+2026-12-01T17:28:27.799Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:29.406Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:29.406Z	debug	= PID: 713701
+2026-12-01T17:28:29.406Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:32.622Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:32.622Z	debug	= PID: 713701
+2026-12-01T17:28:32.623Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:39.035Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:39.036Z	debug	= PID: 713701
+2026-12-01T17:28:39.036Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:28:51.869Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:28:51.870Z	debug	= PID: 713701
+2026-12-01T17:28:51.870Z	debug	Added 0 mappings, removed 0 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:29:17.478Z	debug	=> PID: 713701 TID: 713731
+2026-12-01T17:29:17.479Z	debug	= PID: 713701
+2026-12-01T17:29:17.479Z	error	Failed to delete mappings for PID 713701: batch delete: key does not exist
+2026-12-01T17:29:17.479Z	debug	Enabling V8 for 0x7e1167430000/0x6000
+2026-12-01T17:29:17.479Z	debug	Added 4 mappings, removed 1 mappings for PID 713701 with 1 interpreters
+2026-12-01T17:29:29.250Z	debug	=> PID: 713701 TID: 713701
+2026-12-01T17:29:29.251Z	debug	= PID: 713701
+2026-12-01T17:29:29.251Z	debug	- PID: 713701
+2026-12-01T17:29:29.251Z	debug	Removing symbol addresses from eBPF map for PID 713701 type 8
+2026-12-01T17:29:29.986Z	debug	PID 713701 deleted
+2026-12-01T17:29:29.986Z	debug	PID 713701 exit latency 734 ms
