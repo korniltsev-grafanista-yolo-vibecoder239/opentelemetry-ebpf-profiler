@@ -1,0 +1,9 @@
+usdt_specs peak: 1024 entries, full 29 s after the collector started
+heap registration warnings: 161 for 3 PIDs
+first warning: 2026-12-01T14:23:47.165Z warn heap probe: register arguments for otel_memory:alloc PID 2431052 at address 0x7b1f29766036: update: key too big for map: argument list too long
+process         pid  start_s peak_specs warnings heap_samples
+canaryA     2428393       10         16        0          864
+leaker1     2431052       18        511       65           15
+leaker2     2431064       18        496       80           48
+canaryB     2436520       36          0       16            0
+canaryC     2452874       91         16        0          160

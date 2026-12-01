@@ -1,0 +1,2 @@
+2026-12-01T14:26:47.825Z	warn	heap probe: attach otel_memory:alloc for PID 2479580 at offset 0x1e88: creating perf_uprobe PMU: token /proc/self/fd/354:0x1e88(0x310c): opening perf event: no such process
+2026-12-01T14:26:47.892Z	warn	heap probe: attach otel_memory:alloc for PID 2479569 at offset 0x1e88: creating perf_uprobe PMU: token /proc/self/fd/354:0x1e88(0x310c): opening perf event: no such process

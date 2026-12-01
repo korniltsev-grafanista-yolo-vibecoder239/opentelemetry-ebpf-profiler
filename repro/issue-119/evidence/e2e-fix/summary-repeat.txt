@@ -1,0 +1,8 @@
+usdt_specs peak: 48 entries
+heap registration warnings: 0 for 0 PIDs
+process         pid  start_s peak_specs warnings heap_samples
+canaryA     2578843       10         16        0          864
+leaker1     2580878       18         16        0            0
+leaker2     2580880       18         16        0           16
+canaryB     2585199       36         16        0          336
+canaryC     2598057       91         16        0          176

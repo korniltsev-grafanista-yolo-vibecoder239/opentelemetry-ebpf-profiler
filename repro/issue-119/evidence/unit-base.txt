@@ -1,0 +1,42 @@
+    specleak_test.go:417: cycle 0 after dlopen: PID 2548090 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 1 after dlopen: PID 2548090 has 16 mapped USDT sites, 24 usdt_specs entries (8 stale, 0 missing); map holds 24 entries
+        	Error:      	Should be zero, but was 8
+        	Messages:   	cycle 1 after dlopen: usdt_specs entries for PID 2548090 do not match its mappings
+    specleak_test.go:437: leaker PID 2548448: 56 usdt_specs entries, 0 sites mapped; map holds 56 of 64
+    specleak_test.go:444: canary after dlopen: PID 2548453 has 16 mapped USDT sites, 8 usdt_specs entries (0 stale, 8 missing); map holds 64 entries
+        	Error:      	Should be zero, but was 8
+        	Messages:   	canary after dlopen: usdt_specs entries for PID 2548453 do not match its mappings
+    specleak_test.go:456: after map: PID 2549123 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:460: after munmap of the first three pages: PID 2549123 has 12 mapped USDT sites, 16 usdt_specs entries (4 stale, 0 missing); map holds 16 entries
+        	Error:      	Should be zero, but was 4
+        	Messages:   	after munmap of the first three pages: usdt_specs entries for PID 2549123 do not match its mappings
+    specleak_test.go:473: after map: PID 2549570 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:477: after unmap and remap between two syncs: PID 2549570 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:480: after unmap: PID 2549570 has 0 mapped USDT sites, 16 usdt_specs entries (16 stale, 0 missing); map holds 16 entries
+        	Error:      	Should be zero, but was 16
+        	Messages:   	after unmap: usdt_specs entries for PID 2549570 do not match its mappings
+    specleak_test.go:495: after two maps: PID 2550176 has 32 mapped USDT sites, 32 usdt_specs entries (0 stale, 0 missing); map holds 32 entries
+    specleak_test.go:499: after unmapping the first: PID 2550176 has 16 mapped USDT sites, 32 usdt_specs entries (16 stale, 0 missing); map holds 32 entries
+        	Error:      	Should be zero, but was 16
+        	Messages:   	after unmapping the first: usdt_specs entries for PID 2550176 do not match its mappings
+    specleak_test.go:509: after dlopen and dlmopen: PID 2550742 has 32 mapped USDT sites, 32 usdt_specs entries (0 stale, 0 missing); map holds 32 entries
+    specleak_test.go:512: after dlclose of the dlmopen copy: PID 2550742 has 16 mapped USDT sites, 32 usdt_specs entries (16 stale, 0 missing); map holds 32 entries
+        	Error:      	Should be zero, but was 16
+        	Messages:   	after dlclose of the dlmopen copy: usdt_specs entries for PID 2550742 do not match its mappings
+    specleak_test.go:522: after map: PID 2551267 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:526: after replacing the file at the same address: PID 2551267 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:529: after unmap: PID 2551267 has 0 mapped USDT sites, 16 usdt_specs entries (16 stale, 0 missing); map holds 16 entries
+        	Error:      	Should be zero, but was 16
+        	Messages:   	after unmap: usdt_specs entries for PID 2551267 do not match its mappings
+    specleak_test.go:543: after dlclose and sync: 16 links, 16 usdt_specs entries
+    specleak_test.go:560: new unsynced mapping: 16 of 16 sites hold int3, 16 uprobe hits, first site registered in usdt_specs: false
+--- FAIL: TestIssue119USDTSpecs (21.01s)
+    --- FAIL: TestIssue119USDTSpecs/dlclose (2.02s)
+    --- FAIL: TestIssue119USDTSpecs/map-full (3.58s)
+    --- FAIL: TestIssue119USDTSpecs/partial-munmap (2.24s)
+    --- FAIL: TestIssue119USDTSpecs/remap-same-address (2.52s)
+    --- FAIL: TestIssue119USDTSpecs/two-mappings (1.93s)
+    --- FAIL: TestIssue119USDTSpecs/dlmopen (2.46s)
+    --- FAIL: TestIssue119USDTSpecs/copy-same-address (3.81s)
+    --- PASS: TestIssue119USDTSpecs/link-outlives-mapping (2.32s)
+FAIL

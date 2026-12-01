@@ -73,6 +73,12 @@ start() { # name args...
   ev "start $name $!"
 }
 
+stop_leakers() {
+  for p in "${PIDS[@]}"; do
+    if grep -qa -- "--loop" "/proc/$p/cmdline" 2>/dev/null; then kill "$p" 2>/dev/null || true; fi
+  done
+}
+
 metrics start
 start canaryA --canary "$LIB" 150 5
 sleep 8
@@ -84,7 +90,11 @@ for _ in $(seq 120); do
   over=$(tail -1 "$OUT/specs.jsonl" | python3 -I -c "import json,sys
 try: print(max(json.loads(sys.stdin.read()).get('extra',{}).values() or [0]))
 except Exception: print(0)")
-  if [ "$over" -gt "$EXTRA_LIMIT" ]; then ev "abort: extra map has $over entries"; break; fi
+  if [ "$over" -gt "$EXTRA_LIMIT" ]; then
+    ev "abort: another usdt_specs map has $over entries, stopping the leakers"
+    stop_leakers
+    break
+  fi
   sleep 1
 done
 ev "leakers done"
@@ -96,9 +106,7 @@ curl -s -m 10 "127.0.0.1:48919/debug/pprof/goroutine?debug=2" > "$OUT/goroutines
 sleep 25
 metrics canaryB-done
 ev "stopping leakers"
-for p in "${PIDS[@]}"; do
-  if grep -qa -- "--loop" "/proc/$p/cmdline" 2>/dev/null; then kill "$p" 2>/dev/null || true; fi
-done
+stop_leakers
 sleep 10
 start canaryC --canary "$LIB" 20 5
 sleep 28

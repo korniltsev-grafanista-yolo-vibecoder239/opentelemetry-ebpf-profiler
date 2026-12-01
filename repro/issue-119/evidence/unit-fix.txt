@@ -1,0 +1,40 @@
+    specleak_test.go:417: cycle 0 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 1 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 2 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 3 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 4 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 5 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 6 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:417: cycle 7 after dlopen: PID 2533432 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:422: after the last dlclose: PID 2533432 has 0 mapped USDT sites, 0 usdt_specs entries (0 stale, 0 missing); map holds 0 entries
+    specleak_test.go:437: leaker PID 2533792: 0 usdt_specs entries, 0 sites mapped; map holds 0 of 64
+    specleak_test.go:444: canary after dlopen: PID 2533809 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:447: canary uprobe hits: 16
+    specleak_test.go:456: after map: PID 2535220 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:460: after munmap of the first three pages: PID 2535220 has 12 mapped USDT sites, 12 usdt_specs entries (0 stale, 0 missing); map holds 12 entries
+    specleak_test.go:463: after munmap of the last page: PID 2535220 has 8 mapped USDT sites, 8 usdt_specs entries (0 stale, 0 missing); map holds 8 entries
+    specleak_test.go:473: after map: PID 2535686 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:477: after unmap and remap between two syncs: PID 2535686 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:480: after unmap: PID 2535686 has 0 mapped USDT sites, 0 usdt_specs entries (0 stale, 0 missing); map holds 0 entries
+    specleak_test.go:483: after remap at the same address: PID 2535686 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:495: after two maps: PID 2536044 has 32 mapped USDT sites, 32 usdt_specs entries (0 stale, 0 missing); map holds 32 entries
+    specleak_test.go:499: after unmapping the first: PID 2536044 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:509: after dlopen and dlmopen: PID 2536427 has 32 mapped USDT sites, 32 usdt_specs entries (0 stale, 0 missing); map holds 32 entries
+    specleak_test.go:512: after dlclose of the dlmopen copy: PID 2536427 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:522: after map: PID 2536741 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:526: after replacing the file at the same address: PID 2536741 has 16 mapped USDT sites, 16 usdt_specs entries (0 stale, 0 missing); map holds 16 entries
+    specleak_test.go:529: after unmap: PID 2536741 has 0 mapped USDT sites, 0 usdt_specs entries (0 stale, 0 missing); map holds 0 entries
+    specleak_test.go:540: Put into a full map: usdt_specs map is full (1 entries): update: key too big for map: argument list too long
+    specleak_test.go:555: after dlclose and sync: 16 links, 0 usdt_specs entries
+    specleak_test.go:572: new unsynced mapping: 16 of 16 sites hold int3, 16 uprobe hits, first site registered in usdt_specs: false
+--- PASS: TestIssue119USDTSpecs (20.43s)
+    --- PASS: TestIssue119USDTSpecs/dlclose (2.25s)
+    --- PASS: TestIssue119USDTSpecs/map-full (3.51s)
+    --- PASS: TestIssue119USDTSpecs/partial-munmap (2.30s)
+    --- PASS: TestIssue119USDTSpecs/remap-same-address (1.92s)
+    --- PASS: TestIssue119USDTSpecs/two-mappings (2.09s)
+    --- PASS: TestIssue119USDTSpecs/dlmopen (1.91s)
+    --- PASS: TestIssue119USDTSpecs/copy-same-address (4.61s)
+    --- PASS: TestIssue119USDTSpecs/full-map-error (0.00s)
+    --- PASS: TestIssue119USDTSpecs/link-outlives-mapping (1.72s)
+PASS
