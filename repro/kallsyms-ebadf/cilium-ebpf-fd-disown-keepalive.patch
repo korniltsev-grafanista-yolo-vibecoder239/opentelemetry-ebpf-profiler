@@ -1,0 +1,13 @@
+--- a/internal/sys/fd.go
++++ b/internal/sys/fd.go
+@@ -55,5 +55,10 @@
+ 	fd.raw = invalidFd
+ 
+ 	fd.cleanup.Stop()
++	// Stop only removes a cleanup that has not been queued yet. Keep fd
++	// reachable across the call, otherwise a GC cycle that finishes while
++	// Stop runs can still queue the cleanup, which then closes the raw fd
++	// number a second time after the caller has closed it.
++	runtime.KeepAlive(fd)
+ 	return value
+ }
