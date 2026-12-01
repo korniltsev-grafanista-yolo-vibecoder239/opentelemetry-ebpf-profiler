@@ -32,6 +32,7 @@ import (
 	"go.opentelemetry.io/ebpf-profiler/process"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
 	"go.opentelemetry.io/ebpf-profiler/tracer"
+	"go.opentelemetry.io/ebpf-profiler/util"
 )
 
 const progName = "kprobe__generic"
@@ -61,7 +62,13 @@ type probe struct {
 
 	mu       sync.Mutex
 	unloaded bool
-	links    map[libpf.PID][]link.Link
+	// links holds at most one link per PID and target file (device and inode).
+	// A PID-filtered uprobe is registered on the file and filtered by PID, so it
+	// survives execve and keeps firing for the new image if that image maps the
+	// same file again. A second link for the same file would report every event
+	// twice. A link for a file the new image no longer maps stops firing and is
+	// closed with the others in Detach.
+	links map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link
 }
 
 func (p *probe) String() string {
@@ -75,7 +82,7 @@ func New(cfg Config) (tracer.Probe, error) {
 	return &probe{
 		target: cfg.Target,
 		symbol: cfg.Symbol,
-		links:  make(map[libpf.PID][]link.Link),
+		links:  make(map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link),
 	}, nil
 }
 
@@ -147,11 +154,17 @@ func (p *probe) Match(_ process.Process, mapping *process.RawMapping) bool {
 }
 
 // Attach implements processmanager.ProbeAttacher. Opens a PID-restricted uprobe
-// for the given process and stores the link for later cleanup.
+// for the given process and file, unless the PID already has one for that file
+// (typically after a fork+exec), and stores the link for later cleanup.
 func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 	_ libpf.FileID, _ *pfelf.Reference,
 ) error {
 	pid := pr.PID()
+	file := mapping.GetOnDiskFileIdentifier()
+	if p.hasLink(pid, file) {
+		return nil
+	}
+
 	mappingFile, err := pr.OpenMappingFile(mapping)
 	if err != nil {
 		return fmt.Errorf("%s: open mapping %s: %w", p, mapping.Path, err)
@@ -174,15 +187,37 @@ func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 		return fmt.Errorf("%s: attach to PID %d: %w", p, pid, err)
 	}
 
-	p.mu.Lock()
-	if p.unloaded {
-		p.mu.Unlock()
-		// closing link due to unloaded probe
+	if !p.addLink(pid, file, lnk) {
+		// Unloaded, or another Attach for the same PID and file won the race.
 		return lnk.Close()
 	}
-	p.links[pid] = append(p.links[pid], lnk)
-	p.mu.Unlock()
 	return nil
+}
+
+// hasLink reports whether pid already has a link for file.
+func (p *probe) hasLink(pid libpf.PID, file util.OnDiskFileIdentifier) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	_, ok := p.links[pid][file]
+	return ok
+}
+
+// addLink stores lnk as the link of pid for file. It returns false, and stores
+// nothing, if the probe is unloaded or pid already has a link for file.
+func (p *probe) addLink(pid libpf.PID, file util.OnDiskFileIdentifier, lnk link.Link) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.unloaded {
+		return false
+	}
+	if _, ok := p.links[pid][file]; ok {
+		return false
+	}
+	if p.links[pid] == nil {
+		p.links[pid] = make(map[util.OnDiskFileIdentifier]link.Link, 1)
+	}
+	p.links[pid][file] = lnk
+	return true
 }
 
 // Detach implements processmanager.ProbeAttacher. Closes all uprobe links
