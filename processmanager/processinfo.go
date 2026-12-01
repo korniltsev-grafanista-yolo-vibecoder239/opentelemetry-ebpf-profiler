@@ -407,6 +407,39 @@ type pendingInterpreter struct {
 	path string
 }
 
+// detachRemappedInterpreters marks an attached interpreter file as no longer valid
+// when all its old mappings are gone and it is now mapped at a different load bias.
+// That happens when a PIE interpreter execs the same binary, or a reused PID runs
+// the same PIE binary: the file key matches, but the instance and the proc data
+// it wrote hold addresses of the old image. processRemovedInterpreters then
+// detaches the old instance and a new one is attached for the new image.
+func (pm *ProcessManager) detachRemappedInterpreters(pending []pendingInterpreter,
+	attachedFiles, keptFiles libpf.Set[util.OnDiskFileIdentifier],
+	mpRemove map[uint64]*Mapping, interpretersValid libpf.Set[util.OnDiskFileIdentifier],
+) {
+	if len(pending) == 0 || len(attachedFiles) == 0 || len(mpRemove) == 0 {
+		return
+	}
+	oldBias := make(map[util.OnDiskFileIdentifier]libpf.Address)
+	for _, m := range mpRemove {
+		oid := util.OnDiskFileIdentifier{DeviceID: m.Device, InodeNum: m.Inode}
+		if _, ok := attachedFiles[oid]; ok {
+			oldBias[oid] = m.Vaddr - m.FrameMapping.Value().Start
+		}
+	}
+	for i := range pending {
+		p := &pending[i]
+		if _, kept := keptFiles[p.oid]; kept {
+			continue
+		}
+		if bias, removed := oldBias[p.oid]; removed && bias != p.bias {
+			log.Debugf("Interpreter file %v re-mapped at bias %#x (was %#x)",
+				p.path, p.bias, bias)
+			delete(interpretersValid, p.oid)
+		}
+	}
+}
+
 func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapping,
 ) (libpf.FrameMapping, *pendingInterpreter, error) {
 	// Open the mapping's own file via OpenMappingFile, which can open deleted
@@ -648,12 +681,15 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	}
 	var numInterpreters int
 	collectAnonymousMappings := false
+	// Files of the interpreters attached so far, to detect them being re-mapped.
+	var attachedFiles libpf.Set[util.OnDiskFileIdentifier]
 	if intrp, ok := pm.interpreters[pid]; ok {
 		numInterpreters = len(intrp)
-		for _, instance := range intrp {
+		attachedFiles = make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
+		for key, instance := range intrp {
+			attachedFiles[key] = libpf.Void{}
 			if instance.UsesAnonymousMappings() {
 				collectAnonymousMappings = true
-				break
 			}
 		}
 	}
@@ -675,6 +711,8 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	interpreterMappings := newInterpreterMappingCollector(8)
 	interpretersValid := make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
 	var pendingInterpreters []pendingInterpreter
+	// Attached interpreter files that still have a mapping left unchanged.
+	var keptFiles libpf.Set[util.OnDiskFileIdentifier]
 	capHint := max(32, min(len(oldMappings), 256))
 	mappings := make([]Mapping, 0, capHint)
 	mpAdd := make([]*Mapping, 0, capHint)
@@ -718,6 +756,13 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 				if oldm.Length == m.Length && oldm.Device == m.Device && oldm.Inode == m.Inode {
 					delete(mpRemove, m.Vaddr)
 					fm = oldm.FrameMapping
+					oid := m.GetOnDiskFileIdentifier()
+					if _, ok := attachedFiles[oid]; ok {
+						if keptFiles == nil {
+							keptFiles = make(libpf.Set[util.OnDiskFileIdentifier])
+						}
+						keptFiles[oid] = libpf.Void{}
+					}
 				}
 			}
 			newMapping := false
@@ -796,6 +841,9 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 
 	util.AtomicUpdateMaxUint32(&pm.mappingStats.maxProcParseUsec, uint32(elapsed.Microseconds()))
 	pm.mappingStats.totalProcParseUsec.Add(uint32(elapsed.Microseconds()))
+
+	pm.detachRemappedInterpreters(pendingInterpreters, attachedFiles, keptFiles,
+		mpRemove, interpretersValid)
 
 	// Detach removed interpreters and remove old mappings
 	numChanges := uint64(0)
