@@ -1,0 +1,8 @@
+RESULT label=base-n100 exited=no unload_links=114 unload_time=13.133396852s sigint_to_exit_s=13.330386299
+RESULT label=base-n100 exited=no unload_links=60 unload_time=6.68912473s sigint_to_exit_s=6.960738388
+RESULT label=base-n1000 exited=no unload_links=469 unload_time=57.463147514s sigint_to_exit_s=57.583575961
+RESULT label=fix2-n1000 exited=no unload_links=2 unload_time=265.052441ms sigint_to_exit_s=.460739813
+RESULT label=fix1-n1000 exited=no unload_links=911 unload_time=1m27.829263047s sigint_to_exit_s=88.117823216
+RESULT label=base-churn exited=no unload_links=158 unload_time=16.903147872s sigint_to_exit_s=17.141516456
+RESULT label=fix2-churn exited=no unload_links=2 unload_time=272.042255ms sigint_to_exit_s=.448999570
+RESULT label=base-kill10 exited=no unload_links=1032 unload_time=? sigint_to_exit_s=95.927261185

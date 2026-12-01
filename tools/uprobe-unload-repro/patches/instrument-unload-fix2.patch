@@ -1,0 +1,31 @@
+diff --git a/probes/uprobe/uprobe.go b/probes/uprobe/uprobe.go
+index 9b90e93b..5130d6bc 100644
+--- a/probes/uprobe/uprobe.go
++++ b/probes/uprobe/uprobe.go
+@@ -25,10 +25,12 @@ import (
+ 	"fmt"
+ 	"path/filepath"
+ 	"sync"
++	"time"
+ 
+ 	cebpf "github.com/cilium/ebpf"
+ 	"github.com/cilium/ebpf/link"
+ 
++	"go.opentelemetry.io/ebpf-profiler/internal/log"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
+ 	"go.opentelemetry.io/ebpf-profiler/process"
+@@ -268,9 +270,13 @@ func (p *probe) Unload() error {
+ 	}
+ 	p.unloaded = true
+ 	files := p.files
++	nPIDs := len(p.pidFiles)
+ 	p.files = make(map[util.OnDiskFileIdentifier]*fileLink)
+ 	p.pidFiles = make(map[libpf.PID][]util.OnDiskFileIdentifier)
+ 	p.mu.Unlock()
++	start := time.Now()
++	log.Infof("REPRO uprobe Unload start: %d PIDs, %d links", nPIDs, len(files))
++	defer func() { log.Infof("REPRO uprobe Unload done: %d links closed in %v", len(files), time.Since(start)) }()
+ 
+ 	var errs error
+ 	for _, fl := range files {

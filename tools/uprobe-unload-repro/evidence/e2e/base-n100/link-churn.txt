@@ -1,0 +1,9 @@
+10:05:04 attach=79 close=31 close_ms=2978 | totals attach=79 close=31 close_ms=2978
+10:05:09 attach=61 close=40 close_ms=3877 | totals attach=140 close=71 close_ms=6855
+10:05:14 attach=37 close=44 close_ms=4608 | totals attach=177 close=115 close_ms=11463
+10:05:19 attach=41 close=46 close_ms=4628 | totals attach=218 close=161 close_ms=16091
+10:05:24 attach=44 close=45 close_ms=4577 | totals attach=262 close=206 close_ms=20668
+10:05:29 attach=45 close=46 close_ms=4667 | totals attach=307 close=252 close_ms=25335
+10:05:34 attach=45 close=45 close_ms=4651 | totals attach=352 close=297 close_ms=29986
+10:05:39 attach=0 close=46 close_ms=4975 | totals attach=352 close=343 close_ms=34961
+10:05:44 attach=0 close=9 close_ms=1170 | totals attach=352 close=352 close_ms=36131

@@ -1,0 +1,33 @@
+File: otelcol-base
+Build ID: d7262075ec3400e2989c6f9a4b0c58d3c8236e44
+Type: delay
+Time: 2026-12-01 10:54:34 UTC
+Showing nodes accounting for 2237.35s, 99.84% of 2240.94s total
+Dropped 55 nodes (cum <= 11.20s)
+Showing top 25 nodes out of 26
+      flat  flat%   sum%        cum   cum%
+  1939.82s 86.56% 86.56%   1939.82s 86.56%  runtime.selectgo
+   266.45s 11.89% 98.45%    266.45s 11.89%  runtime.chanrecv2
+    16.67s  0.74% 99.20%     16.67s  0.74%  runtime.chansend1
+    14.41s  0.64% 99.84%     14.41s  0.64%  sync.(*RWMutex).RLock (inline)
+         0     0% 99.84%    266.45s 11.89%  github.com/elastic/go-perf.(*Event).MapRingNumPages.gowrap1
+         0     0% 99.84%    949.61s 42.38%  github.com/elastic/go-perf.(*Event).ReadRawRecord
+         0     0% 99.84%    949.61s 42.38%  github.com/elastic/go-perf.(*Event).ReadRecord
+         0     0% 99.84%    266.45s 11.89%  github.com/elastic/go-perf.(*Event).poll
+         0     0% 99.84%     63.55s  2.84%  go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+         0     0% 99.84%   1213.73s 54.16%  go.opentelemetry.io/ebpf-profiler/internal/perfutil.(*PerfSidebandReader).read
+         0     0% 99.84%   1213.73s 54.16%  go.opentelemetry.io/ebpf-profiler/internal/perfutil.Start.func1
+         0     0% 99.84%     30.15s  1.35%  go.opentelemetry.io/ebpf-profiler/kallsyms.(*bpfSymbolizer).reloadWorker
+         0     0% 99.84%     30.15s  1.35%  go.opentelemetry.io/ebpf-profiler/kallsyms.(*bpfSymbolizer).startMonitor.func1
+         0     0% 99.84%     63.53s  2.83%  go.opentelemetry.io/ebpf-profiler/periodiccaller.StartWithManualTrigger.func1
+         0     0% 99.84%        16s  0.71%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace
+         0     0% 99.84%    463.91s 20.70%  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.(*asyncUpdateWorker).serve
+         0     0% 99.84%    463.91s 20.70%  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.newAsyncMapUpdaterPool.gowrap1
+         0     0% 99.84%     63.11s  2.82%  go.opentelemetry.io/ebpf-profiler/reporter.(*runLoop).Start.func1
+         0     0% 99.84%        16s  0.71%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace
+         0     0% 99.84%     33.50s  1.50%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartMapMonitors.func1
+         0     0% 99.84%     12.30s  0.55%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor.gowrap1
+         0     0% 99.84%    264.12s 11.79%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).handleMmapRecord
+         0     0% 99.84%    264.12s 11.79%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).handleMmapRecord-fm
+         0     0% 99.84%     12.30s  0.55%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+         0     0% 99.84%     63.68s  2.84%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1

@@ -1,0 +1,14 @@
+// Cost of the per-mm walk that every uprobe register/unregister does.
+// $1 = comm. Usage: sudo bpftrace scripts/vma-walk.bt bench
+// register_for_each_vma: one call per attach and per close (walks every mm mapping the file);
+// filter_chain: called once per mm on unregister, iterates all consumers of the uprobe;
+// build_map_info: collects the mms, takes the i_mmap lock.
+kprobe:register_for_each_vma /comm == str($1)/ { @r[tid] = nsecs; }
+kretprobe:register_for_each_vma /@r[tid]/ { @us["register_for_each_vma"] = stats((nsecs - @r[tid]) / 1000); delete(@r, tid); }
+kprobe:filter_chain /comm == str($1)/ { @f[tid] = nsecs; }
+kretprobe:filter_chain /@f[tid]/ { @ns["filter_chain"] = stats(nsecs - @f[tid]); delete(@f, tid); }
+kprobe:build_map_info /comm == str($1)/ { @b[tid] = nsecs; }
+kretprobe:build_map_info /@b[tid]/ { @us["build_map_info"] = stats((nsecs - @b[tid]) / 1000); delete(@b, tid); }
+kprobe:uprobe_unregister_sync /comm == str($1)/ { @s[tid] = nsecs; }
+kretprobe:uprobe_unregister_sync /@s[tid]/ { @us["uprobe_unregister_sync"] = stats((nsecs - @s[tid]) / 1000); delete(@s, tid); }
+END { clear(@r); clear(@f); clear(@b); clear(@s); }

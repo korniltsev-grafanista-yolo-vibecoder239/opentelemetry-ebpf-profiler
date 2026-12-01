@@ -1,0 +1,28 @@
+File: otelcol-fix2
+Build ID: 1e9dd6be7e92aa67a6e8fb9bf995344799ba14cf
+Type: delay
+Time: 2026-12-01 10:53:17 UTC
+Showing nodes accounting for 2597.26s, 100% of 2597.93s total
+Dropped 60 nodes (cum <= 12.99s)
+      flat  flat%   sum%        cum   cum%
+  2573.25s 99.05% 99.05%   2573.25s 99.05%  runtime.selectgo
+    24.01s  0.92%   100%     24.01s  0.92%  runtime.chanrecv2
+         0     0%   100%     24.01s  0.92%  github.com/elastic/go-perf.(*Event).MapRingNumPages.gowrap1
+         0     0%   100%   1231.94s 47.42%  github.com/elastic/go-perf.(*Event).ReadRawRecord
+         0     0%   100%   1231.94s 47.42%  github.com/elastic/go-perf.(*Event).ReadRecord
+         0     0%   100%     24.01s  0.92%  github.com/elastic/go-perf.(*Event).poll
+         0     0%   100%     73.36s  2.82%  go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+         0     0%   100%   1253.92s 48.27%  go.opentelemetry.io/ebpf-profiler/internal/perfutil.(*PerfSidebandReader).read
+         0     0%   100%   1253.92s 48.27%  go.opentelemetry.io/ebpf-profiler/internal/perfutil.Start.func1
+         0     0%   100%     23.82s  0.92%  go.opentelemetry.io/ebpf-profiler/kallsyms.(*bpfSymbolizer).reloadWorker
+         0     0%   100%     23.82s  0.92%  go.opentelemetry.io/ebpf-profiler/kallsyms.(*bpfSymbolizer).startMonitor.func1
+         0     0%   100%     72.53s  2.79%  go.opentelemetry.io/ebpf-profiler/periodiccaller.StartWithManualTrigger.func1
+         0     0%   100%    940.67s 36.21%  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.(*asyncUpdateWorker).serve
+         0     0%   100%    940.67s 36.21%  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.newAsyncMapUpdaterPool.gowrap1
+         0     0%   100%     71.50s  2.75%  go.opentelemetry.io/ebpf-profiler/reporter.(*runLoop).Start.func1
+         0     0%   100%     64.14s  2.47%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor.gowrap1
+         0     0%   100%     21.98s  0.85%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).handleMmapRecord
+         0     0%   100%     21.98s  0.85%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).handleMmapRecord-fm
+         0     0%   100%     64.14s  2.47%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+         0     0%   100%     73.42s  2.83%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+         0     0%   100%   1277.74s 49.18%  sync.(*WaitGroup).Go.func1

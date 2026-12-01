@@ -1,0 +1,23 @@
+10:52:03.385 collector sudo=3947791 pid=3947797
+10:52:06.561 ready
+10:52:06.569 spawner pid=3950104 args: -churn 20 -life 1s -for 60s
+10:52:11.603 t=5s load=11.59
+10:52:16.635 t=10s load=11.23
+10:52:21.669 t=15s load=10.73
+10:52:26.697 t=20s load=10.03
+10:52:31.728 t=25s load=9.47
+10:52:36.760 t=30s load=9.51
+10:52:41.795 t=35s load=9.07
+10:52:46.827 t=40s load=8.90
+10:52:51.859 t=45s load=8.51
+10:52:56.889 t=50s load=8.23
+10:53:01.921 t=55s load=7.89
+10:53:06.952 t=60s load=7.50
+10:53:11.986 t=65s load=7.14
+10:53:17.187 t=70s load=6.72
+10:53:17.274 sending SIGINT
+10:53:17.509 collector exited .448999570s after SIGINT
+log: shutdown_start=2026-12-01T10:53:17.068Z stop_processing=2026-12-01T10:53:17.340Z complete=2026-12-01T10:53:17.453Z
+REPRO uprobe Unload start: 74 PIDs, 2 links	
+REPRO uprobe Unload done: 2 links closed in 272.042255ms	
+RESULT label=fix2-churn exited=no unload_links=2 unload_time=272.042255ms sigint_to_exit_s=.448999570

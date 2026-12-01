@@ -1,0 +1,4 @@
+@ns[filter_chain]: { .count = 31402, .average = 1757, .total = 55178480 }
+@us[build_map_info]: { .count = 400, .average = 32, .total = 12958 }
+@us[uprobe_unregister_sync]: { .count = 100, .average = 2574, .total = 257494 }
+@us[register_for_each_vma]: { .count = 400, .average = 3007, .total = 1202852 }

@@ -1,0 +1,2 @@
+pid=4031503 libc before exec=76f24ee28000 after exec=7e4bb0628000 forks_after_exec=2 hits_link_before_exec=2 hits_link_after_exec=2
+RESULT: the pre-exec link still fires after exec; a second Attach double-counts every event

@@ -1,0 +1,55 @@
+# warn/error counts
+   2330 Lost N perf mmap events
+      9 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+      9 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: attach to PID N: creating perf_uprobe PMU: token /proc/self/fd/N:NxfN: opening perf event: no such process
+      7 Failed to unload interpreter for PID N: failed to remove info: delete: key does not exist
+      1 Failed to load /usr/bin/node (NxNcdNcffNbbdN): unable to read '_ZNNvNinternalNVersionNmajor_E': symbol not found
+
+# REPRO lines (instrumentation)
+REPRO uprobe duplicate Attach: pid=3864382 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7519dac28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864382 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x74067c028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864382 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7ff1df828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864387 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7e3467228000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864384 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x751ba3a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864385 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7fce67228000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864386 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7fec80a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864384 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7cffef028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864386 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x783ccb228000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864385 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x749331428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3899559 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x760538828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864387 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x72369f628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864383 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x79af70628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864382 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x76effa628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7992a7e28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7a60c2028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864382 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x75ce29a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864387 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x73eab3828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x751d39628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864383 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7a3a5f828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=4 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x709af4828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7bb6c9a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864387 existing=4 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7e4938c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=5 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7284e5828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=6 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f50dda28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864383 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x74fbe6c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=7 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7807f5428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=8 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7ba3ab828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864385 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7d88ad428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864385 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7ab636228000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=9 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7e14c9028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x77d12b828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=10 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x743622c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7c42b9428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864385 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f9f4e428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=4 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x779acac28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=5 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x70f731828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=11 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7dafac428000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864389 existing=12 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x781958e28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=3864388 existing=6 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7930c9228000 off=0x28000	
+
+# shutdown sequence
+2026-12-01T10:51:26.137Z	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-01T10:51:26.137Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T10:51:43.040Z	Stop processing ...	{"resource": {"service.instance.id": "6213e59d-3014-4490-8d9f-b7db3cbdafea", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.component.id": "profiling", "otelcol.component.kind": "receiver", "otelcol.signal": "profiles"}
+2026-12-01T10:51:43.118Z	extensions/extensions.go:72	Stopping extensions...
+2026-12-01T10:51:43.118Z	service@v0.166.0/service.go:310	Shutdown complete.

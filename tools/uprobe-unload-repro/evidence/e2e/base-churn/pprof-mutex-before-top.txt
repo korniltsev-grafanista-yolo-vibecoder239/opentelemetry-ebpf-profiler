@@ -1,0 +1,19 @@
+File: otelcol-base
+Build ID: d7262075ec3400e2989c6f9a4b0c58d3c8236e44
+Type: delay
+Time: 2026-12-01 10:51:26 UTC
+Showing nodes accounting for 42.58s, 99.81% of 42.66s total
+Dropped 229 nodes (cum <= 0.21s)
+      flat  flat%   sum%        cum   cum%
+    29.60s 69.40% 69.40%     42.58s 99.81%  sync.(*RWMutex).Unlock
+    12.97s 30.41% 99.81%     12.97s 30.41%  sync.(*Mutex).Unlock (inline)
+         0     0% 99.81%      1.02s  2.39%  go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+         0     0% 99.81%      1.02s  2.39%  go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+         0     0% 99.81%      1.02s  2.39%  go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+         0     0% 99.81%     42.56s 99.77%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+         0     0% 99.81%      1.02s  2.39%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+         0     0% 99.81%      1.02s  2.39%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+         0     0% 99.81%     41.52s 97.32%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).processPIDExit
+         0     0% 99.81%     41.52s 97.32%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).processPIDExit.deferwrap2
+         0     0% 99.81%     42.56s 99.77%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor.gowrap1
+         0     0% 99.81%     42.56s 99.77%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents

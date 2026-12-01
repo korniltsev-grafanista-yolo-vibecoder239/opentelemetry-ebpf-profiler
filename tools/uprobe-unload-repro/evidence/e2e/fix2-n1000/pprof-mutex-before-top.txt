@@ -1,0 +1,33 @@
+File: otelcol-fix2
+Build ID: 1e9dd6be7e92aa67a6e8fb9bf995344799ba14cf
+Type: delay
+Time: 2026-12-01 10:46:37 UTC
+Showing nodes accounting for 146.58ms, 99.52% of 147.29ms total
+Dropped 132 nodes (cum <= 0.74ms)
+Showing top 25 nodes out of 68
+      flat  flat%   sum%        cum   cum%
+  133.55ms 90.67% 90.67%   133.55ms 90.67%  runtime.unlock (partial-inline)
+    5.71ms  3.88% 94.55%     5.71ms  3.88%  sync.(*RWMutex).RUnlock
+    3.96ms  2.69% 97.24%     7.32ms  4.97%  sync.(*RWMutex).Unlock
+    3.35ms  2.28% 99.52%     3.35ms  2.28%  sync.(*Mutex).Unlock (inline)
+         0     0% 99.52%     2.46ms  1.67%  _.goready.func1
+         0     0% 99.52%     6.48ms  4.40%  github.com/cilium/ebpf/internal/epoll.(*Poller).Wait
+         0     0% 99.52%     6.48ms  4.40%  github.com/cilium/ebpf/internal/unix.EpollWait (inline)
+         0     0% 99.52%     6.48ms  4.40%  github.com/cilium/ebpf/perf.(*Reader).ReadInto
+         0     0% 99.52%     8.94ms  6.07%  github.com/elastic/go-perf.(*Event).doPoll
+         0     0% 99.52%    11.41ms  7.74%  github.com/elastic/go-perf.(*Event).poll
+         0     0% 99.52%     9.11ms  6.18%  go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+         0     0% 99.52%     0.94ms  0.64%  go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+         0     0% 99.52%     0.94ms  0.64%  go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+         0     0% 99.52%     9.11ms  6.18%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).HandleTrace
+         0     0% 99.52%     4.25ms  2.88%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+         0     0% 99.52%     3.54ms  2.40%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).convertFrame
+         0     0% 99.52%     1.82ms  1.23%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).processPIDExit
+         0     0% 99.52%     1.82ms  1.23%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).processPIDExit.deferwrap2
+         0     0% 99.52%     3.42ms  2.32%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).symbolizeFrame
+         0     0% 99.52%     3.42ms  2.32%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).symbolizeFrame.deferwrap1
+         0     0% 99.52%     9.11ms  6.18%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).HandleTrace
+         0     0% 99.52%     3.73ms  2.53%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor.gowrap1
+         0     0% 99.52%     4.28ms  2.91%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+         0     0% 99.52%     6.48ms  4.40%  go.opentelemetry.io/ebpf-profiler/tracer.startPerfEventMonitor.func1
+         0     0% 99.52%     6.48ms  4.40%  golang.org/x/sys/unix.EpollWait

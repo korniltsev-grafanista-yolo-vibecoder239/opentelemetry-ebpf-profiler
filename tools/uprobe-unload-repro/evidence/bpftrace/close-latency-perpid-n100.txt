@@ -1,0 +1,125 @@
+
+
+@total_ms[uprobe_unregister_nosync]: 0
+@total_ms[uprobe_unregister_sync]: 156
+@total_ms[register_for_each_vma]: 772
+@total_ms[synchronize_rcu]: 784
+@total_ms[__free_event]: 1066
+@total_ms[perf_event_release_kernel]: 1067
+@total_ms[_free_event]: 1067
+@total_ms[perf_release]: 1069
+@total_ms[perf_event_free_bpf_prog]: 4171
+@total_ms[bpf_link_release]: 4171
+@total_ms[synchronize_srcu]: 4357
+@us[uprobe_unregister_nosync]: { .count = 100, .average = 297, .total = 29788 }
+@us[uprobe_unregister_sync]: { .count = 100, .average = 1860, .total = 186059 }
+@us[register_for_each_vma]: { .count = 400, .average = 2152, .total = 860988 }
+@us[synchronize_rcu]: { .count = 105, .average = 7819, .total = 821088 }
+@us[synchronize_srcu]: { .count = 500, .average = 8985, .total = 4492759 }
+@us[__free_event]: { .count = 100, .average = 11151, .total = 1115182 }
+@us[_free_event]: { .count = 100, .average = 11157, .total = 1115733 }
+@us[perf_event_release_kernel]: { .count = 100, .average = 11163, .total = 1116322 }
+@us[perf_release]: { .count = 100, .average = 11167, .total = 1116773 }
+@us[perf_event_free_bpf_prog]: { .count = 100, .average = 42262, .total = 4226247 }
+@us[bpf_link_release]: { .count = 100, .average = 42269, .total = 4226923 }
+@wait_stacks[
+        synchronize_rcu+1
+        alloc_fd+283
+        get_unused_fd_flags+40
+        pidfd_prepare+111
+        copy_process+3539
+        kernel_clone+182
+        __do_sys_clone+104
+        __x64_sys_clone+37
+        x64_sys_call+5019
+        do_syscall_64+261
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@wait_stacks[
+        synchronize_rcu+1
+        percpu_down_write+36
+        register_for_each_vma+52
+        uprobe_register+268
+        probe_event_enable+268
+        trace_uprobe_register+131
+        perf_trace_event_reg+272
+        perf_trace_event_init+56
+        perf_uprobe_init+177
+        perf_uprobe_event_init+74
+        perf_try_init_event+90
+        perf_init_event+254
+]: 1
+@wait_stacks[
+        synchronize_rcu+1
+        perf_event_alloc+1401
+        __do_sys_perf_event_open+792
+        __x64_sys_perf_event_open+34
+        x64_sys_call+4905
+        do_syscall_64+261
+        entry_SYSCALL_64_after_hwframe+118
+]: 1
+@wait_stacks[
+        synchronize_rcu+1
+        alloc_fd+283
+        get_unused_fd_flags+40
+        __do_sys_perf_event_open+368
+        __x64_sys_perf_event_open+34
+        x64_sys_call+4905
+        do_syscall_64+261
+        entry_SYSCALL_64_after_hwframe+118
+]: 2
+@wait_stacks[
+        synchronize_rcu+1
+        percpu_down_write+36
+        register_for_each_vma+52
+        uprobe_apply+166
+        uprobe_perf_close+314
+        trace_uprobe_register+64
+        perf_uprobe_destroy+48
+        __free_event+145
+        _free_event+207
+        perf_event_release_kernel+594
+        perf_release+18
+        __fput+237
+]: 100
+@wait_stacks[
+        synchronize_srcu+1
+        perf_event_free_bpf_prog+100
+        bpf_perf_link_release+26
+        bpf_link_free+92
+        bpf_link_release+35
+        __fput+237
+        fput_close_sync+64
+        __x64_sys_close+62
+        x64_sys_call+5912
+        do_syscall_64+261
+        entry_SYSCALL_64_after_hwframe+118
+]: 100
+@wait_stacks[
+        synchronize_srcu+1
+        __probe_event_disable+136
+        probe_event_disable+106
+        trace_uprobe_register+83
+        perf_trace_event_unreg.isra.0+47
+        perf_uprobe_destroy+60
+        __free_event+145
+        _free_event+207
+        perf_event_release_kernel+594
+        perf_release+18
+        __fput+237
+        fput_close_sync+64
+]: 200
+@wait_stacks[
+        synchronize_srcu+1
+        perf_uprobe_destroy+60
+        __free_event+145
+        _free_event+207
+        perf_event_release_kernel+594
+        perf_release+18
+        __fput+237
+        fput_close_sync+64
+        __x64_sys_close+62
+        x64_sys_call+5912
+        do_syscall_64+261
+        entry_SYSCALL_64_after_hwframe+118
+]: 200

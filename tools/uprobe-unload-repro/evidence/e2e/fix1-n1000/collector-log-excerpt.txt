@@ -1,0 +1,18 @@
+# warn/error counts
+    853 Lost N perf mmap events
+    109 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: attach to PID N: creating perf_uprobe PMU: token /proc/self/fd/N:NxfN: opening perf event: no such process
+     24 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+     18 Failed to unload interpreter for PID N: failed to remove info: delete: key does not exist
+      1 Failed to load executable info for PID N file /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-shortlived/bin/trunc_spin_dyn_N (fileID NeNadcNcNcfNeNeNadcNcNcfNe): failed to extract interval data: failed to extract stack deltas from /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/vibe/otel-main-N/.racehunt/hN/rounds/rN/wN-shortlived/bin/trunc_spin_dyn_N: failure to parse eh_frame stack deltas: EOF
+      1 Failed to load /usr/bin/node (NxNcdNcffNbbdN): unable to read '_ZNNvNinternalNVersionNmajor_E': symbol not found
+
+# REPRO lines (instrumentation)
+REPRO uprobe Unload start: 911 PIDs, 911 links	
+REPRO uprobe Unload done: 911 links closed in 1m27.829263047s	
+
+# shutdown sequence
+2026-12-01T10:47:56.129Z	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-01T10:47:56.129Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T10:49:23.959Z	Stop processing ...	{"resource": {"service.instance.id": "e4e4ae67-aaa7-42f4-bf8c-0dfa32a5df3e", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.component.id": "profiling", "otelcol.component.kind": "receiver", "otelcol.signal": "profiles"}
+2026-12-01T10:49:24.021Z	extensions/extensions.go:72	Stopping extensions...
+2026-12-01T10:49:24.021Z	service@v0.166.0/service.go:310	Shutdown complete.

@@ -1,0 +1,26 @@
+
+
+@mutex_wait_ms[
+        __mutex_lock_slowpath+1
+        sched_mm_cid_exit+84
+        do_exit+220
+        do_group_exit+45
+        get_signal+2037
+        arch_do_signal_or_restart+54
+        exit_to_user_mode_loop+143
+]: 0
+@mutex_wait_ms[
+        __mutex_lock_slowpath+1
+        perf_uprobe_destroy+20
+        __free_event+145
+        _free_event+207
+        perf_event_release_kernel+594
+        perf_release+18
+        __fput+237
+]: 50
+@mutex_waits: 5
+@srcu_us[0]: { .count = 272, .average = 204, .total = 55648 }
+@srcu_us[1]: { .count = 228, .average = 40927, .total = 9331427 }
+@us[synchronize_rcu]: { .count = 104, .average = 10848, .total = 1128257 }
+@us[bpf_perf_link_release]: { .count = 100, .average = 42726, .total = 4272634 }
+@us[perf_release]: { .count = 100, .average = 63454, .total = 6345462 }

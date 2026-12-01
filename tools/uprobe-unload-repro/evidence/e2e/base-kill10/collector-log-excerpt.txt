@@ -1,0 +1,9 @@
+# warn/error counts
+    165 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: attach to PID N: creating perf_uprobe PMU: token /proc/self/fd/N:NxfN: opening perf event: no such process
+
+# REPRO lines (instrumentation)
+REPRO uprobe Unload start: 1032 PIDs, 1032 links	
+
+# shutdown sequence
+2026-12-01T10:54:34.742Z	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-01T10:54:34.742Z	service@v0.166.0/service.go:296	Starting shutdown...

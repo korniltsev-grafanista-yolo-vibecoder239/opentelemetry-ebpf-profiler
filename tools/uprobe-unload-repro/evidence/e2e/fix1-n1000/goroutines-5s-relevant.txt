@@ -1,0 +1,103 @@
+# 1 goroutine(s) with this stack
+goroutine 1 [sync.WaitGroup.Wait]:
+sync.runtime_SemacquireWaitGroup(0x1c7114f0ecd8?, 0xf3?)
+	/home/user/.local/go/src/runtime/sema.go:114 +0x2e
+sync.(*WaitGroup).Wait(0x1c7113264cc8)
+	/home/user/.local/go/src/sync/waitgroup.go:206 +0x85
+go.opentelemetry.io/ebpf-profiler/probes/uprobe.(*probe).Unload(0x1c7113264c80)
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/probes/uprobe/uprobe.go:301 +0x71e
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).Shutdown(0x1c71132723c0, {0x0?, 0x1c7113b0ac40?})
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/collector/receiver_linux.go:126 +0x83
+go.opentelemetry.io/collector/service/internal/graph.(*Graph).ShutdownAll(0x1c7112fd20e0, {0x2cfffe8, 0x2ecad00}, {0x2cef980, 0x1c7113256040})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/service@v0.166.0/internal/graph/graph.go:526 +0x276
+go.opentelemetry.io/collector/service.(*Service).Shutdown(0x1c7113203080, {0x2cfffe8, 0x2ecad00})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/service@v0.166.0/service.go:302 +0x145
+go.opentelemetry.io/collector/otelcol.(*Collector).shutdown(0x1c7112ee9380, {0x2cfffe8, 0x2ecad00})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/otelcol@v0.166.0/collector.go:506 +0xf2
+go.opentelemetry.io/collector/otelcol.(*Collector).Run(0x1c7112ee9380, {0x2cfffe8, 0x2ecad00})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/otelcol@v0.166.0/collector.go:492 +0xae9
+go.opentelemetry.io/collector/otelcol.NewCommand.func1(0x1c7112fc4008, {0x17388c9?, 0x7?, 0x1733fa9?})
+	/home/user/go/pkg/mod/go.opentelemetry.io/collector/otelcol@v0.166.0/command.go:41 +0xc7
+github.com/spf13/cobra.(*Command).execute(0x1c7112fc4008, {0x1c7112ec2050, 0x3, 0x3})
+	/home/user/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1015 +0xb3c
+github.com/spf13/cobra.(*Command).ExecuteC(0x1c7112fc4008)
+	/home/user/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1148 +0x450
+github.com/spf13/cobra.(*Command).Execute(0x2d0afb8?)
+	/home/user/go/pkg/mod/github.com/spf13/cobra@v1.10.2/command.go:1071 +0x13
+main.runInteractive({0x2d0afb8, {{0x1751f71, 0x15}, {0x1792295, 0x33}, {0x17334f8, 0x3}, {}}, 0x0, {{{0x0, ...}, ...}, ...}, ...})
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/cmd/otelcol-ebpf-profiler/main.go:54 +0x6d
+main.run(...)
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/cmd/otelcol-ebpf-profiler/main_others.go:10
+main.main()
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/cmd/otelcol-ebpf-profiler/main.go:45 +0x311
+
+# 1 goroutine(s) with this stack
+goroutine 111 [runnable]:
+syscall.Syscall(0x0, 0xd2, 0x1c711356d000, 0x1000)
+	/home/user/.local/go/src/syscall/syscall_linux.go:74 +0x25
+syscall.read(0x1c71138582a0?, {0x1c711356d000?, 0x164b6d1?, 0x1c7113584b00?})
+	/home/user/.local/go/src/syscall/zsyscall_linux_amd64.go:736 +0x38
+syscall.Read(...)
+	/home/user/.local/go/src/syscall/syscall_unix.go:183
+internal/poll.ignoringEINTRIO(...)
+	/home/user/.local/go/src/internal/poll/fd_unix.go:743
+internal/poll.(*FD).Read(0x1c71138582a0, {0x1c711356d000, 0x1000, 0x1000})
+	/home/user/.local/go/src/internal/poll/fd_unix.go:166 +0x214
+os.(*File).read(...)
+	/home/user/.local/go/src/os/file_posix.go:30
+os.(*File).Read(0x1c711410dc48, {0x1c711356d000?, 0x41a0ff?, 0x1c711356d001?})
+	/home/user/.local/go/src/os/file.go:144 +0x4f
+bufio.(*Scanner).Scan(0x1c7112da59d0)
+	/home/user/.local/go/src/bufio/scan.go:219 +0x47b
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings({0x2ce5830?, 0x1c711410dc48?}, 0x1c7112da5b20)
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/process/process.go:298 +0x13d
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings(0x1c7113584c00, 0x1c7113858240)
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/process/process.go:440 +0xd6
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess(0x1c7112fda000, {0x2d07680, 0x1c7113584c00})
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/processmanager/processinfo.go:683 +0x726
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents(0x1c7114018200, {0x2d00138, 0x1c7113276410})
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/tracer/events.go:53 +0x179
+created by go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor in goroutine 1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/tracer/events.go:43 +0x7e
+
+# 1 goroutine(s) with this stack
+goroutine 33 [select]:
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1()
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/tracer/events.go:177 +0x1b0
+created by go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor in goroutine 1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/tracer/events.go:157 +0x245
+
+# 8 goroutine(s) with this stack
+goroutine 149 [syscall]:
+syscall.Syscall(0x3, 0x46d, 0x0, 0x0)
+	/home/user/.local/go/src/syscall/syscall_linux.go:74 +0x25
+golang.org/x/sys/unix.Close(0x3?)
+	/home/user/go/pkg/mod/golang.org/x/sys@v0.50.0/unix/zsyscall_linux.go:616 +0x2a
+github.com/cilium/ebpf/internal/unix.Close(...)
+	/home/user/go/pkg/mod/github.com/cilium/ebpf@v0.22.0/internal/unix/types_linux.go:127
+github.com/cilium/ebpf/internal/sys.(*FD).Close(0x0?)
+	/home/user/go/pkg/mod/github.com/cilium/ebpf@v0.22.0/internal/sys/fd_other.go:43 +0x2a
+github.com/cilium/ebpf/link.(*perfEvent).Close(0x1c7112da0e30)
+	/home/user/go/pkg/mod/github.com/cilium/ebpf@v0.22.0/link/perf_event.go:68 +0x25
+github.com/cilium/ebpf/link.(*perfEventLink).Close(0x1c7112fccb40)
+	/home/user/go/pkg/mod/github.com/cilium/ebpf@v0.22.0/link/perf_event.go:109 +0xae
+go.opentelemetry.io/ebpf-profiler/probes/uprobe.(*probe).Load.func1()
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/probes/uprobe/uprobe.go:162 +0x76
+sync.(*WaitGroup).Go.func1()
+	/home/user/.local/go/src/sync/waitgroup.go:258 +0x4a
+created by sync.(*WaitGroup).Go in goroutine 1
+	/home/user/.local/go/src/sync/waitgroup.go:238 +0x7d
+
+# 2 goroutine(s) with this stack
+goroutine 188 [select]:
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).handleMmapRecord(0x1c7112fab2b0?, {0x2d00138?, 0x1c7113b86000?}, {0x2cf0790?, 0x1c7115950360?})
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/tracer/process_events.go:71 +0xf3
+go.opentelemetry.io/ebpf-profiler/internal/perfutil.(*PerfSidebandReader).read(0x1c7113700140, {0x2d00138, 0x1c7113b86000}, 0x1c7112fab2b0, 0x1c7112eb2460)
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/internal/perfutil/perfsidebandreader.go:145 +0x9e
+go.opentelemetry.io/ebpf-profiler/internal/perfutil.Start.func1()
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-114-uprobe-unload-repro/internal/perfutil/perfsidebandreader.go:110 +0x33
+sync.(*WaitGroup).Go.func1()
+	/home/user/.local/go/src/sync/waitgroup.go:258 +0x4a
+created by sync.(*WaitGroup).Go in goroutine 1
+	/home/user/.local/go/src/sync/waitgroup.go:238 +0x7d
+

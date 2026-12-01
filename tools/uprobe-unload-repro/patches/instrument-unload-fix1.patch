@@ -1,0 +1,31 @@
+diff --git a/probes/uprobe/uprobe.go b/probes/uprobe/uprobe.go
+index d26c3bd3..ccf7a3d5 100644
+--- a/probes/uprobe/uprobe.go
++++ b/probes/uprobe/uprobe.go
+@@ -23,10 +23,12 @@ import (
+ 	"fmt"
+ 	"path/filepath"
+ 	"sync"
++	"time"
+ 
+ 	cebpf "github.com/cilium/ebpf"
+ 	"github.com/cilium/ebpf/link"
+ 
++	"go.opentelemetry.io/ebpf-profiler/internal/log"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf"
+ 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
+ 	"go.opentelemetry.io/ebpf-profiler/process"
+@@ -269,6 +271,13 @@ func (p *probe) Unload() error {
+ 	links := p.links
+ 	p.links = make(map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link)
+ 	p.mu.Unlock()
++	nLinks := 0
++	for _, l := range links {
++		nLinks += len(l)
++	}
++	start := time.Now()
++	log.Infof("REPRO uprobe Unload start: %d PIDs, %d links", len(links), nLinks)
++	defer func() { log.Infof("REPRO uprobe Unload done: %d links closed in %v", nLinks, time.Since(start)) }()
+ 
+ 	if p.closeQueue == nil {
+ 		// Load did not get far enough to start the closers.

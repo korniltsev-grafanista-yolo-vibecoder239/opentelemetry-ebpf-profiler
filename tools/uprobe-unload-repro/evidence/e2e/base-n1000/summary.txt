@@ -1,0 +1,51 @@
+10:06:28.566 collector sudo=2796288 pid=2796294
+10:06:32.930 ready
+10:06:32.970 spawner pid=2798446 args: -live 1000 -rate 100
+10:06:37.128 t=5s load=13.42
+10:06:42.172 t=10s load=13.47
+10:06:47.206 t=15s load=13.27
+10:06:52.234 t=20s load=12.77
+10:06:57.264 t=25s load=12.87
+10:07:02.294 t=30s load=12.48
+10:07:07.331 t=35s load=12.20
+10:07:12.365 t=40s load=12.02
+10:07:17.399 t=45s load=11.70
+10:07:22.432 t=50s load=11.56
+10:07:27.464 t=55s load=11.28
+10:07:32.495 t=60s load=11.09
+10:07:32.509 sending SIGINT
+10:08:30.122 collector exited 57.583575961s after SIGINT
+log: shutdown_start=2026-12-01T10:07:32.544Z stop_processing=2026-12-01T10:08:30.008Z complete=2026-12-01T10:08:30.088Z
+REPRO uprobe duplicate Attach: pid=2761652 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x731483628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761654 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7a6676c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761637 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x79958aa28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761636 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x70feb4c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761637 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x784ec0c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761636 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x792940828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761636 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x788628a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761648 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7c4fa7c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761649 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x71cc74628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761650 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7913df628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761638 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f8795c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2807243 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x761459c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761640 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7322c8e28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761651 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f6f41e28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761649 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x762b9aa28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761646 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x783984a28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761652 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7d5e53828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761640 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x78cbf7028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761646 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x76f5ede28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761646 existing=3 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x71d92d628000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761638 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7f95e6228000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761650 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x76d8a4828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761650 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x73980d028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761648 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x76c670c28000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2820227 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x72e636828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2819965 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7d24ce028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761646 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7296df028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761639 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x7c7443828000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761654 existing=1 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x77af0d028000 off=0x28000	
+REPRO uprobe duplicate Attach: pid=2761639 existing=2 path=/usr/lib/x86_64-linux-gnu/libc.so.6 vaddr=0x75f527028000 off=0x28000	
+REPRO uprobe Unload start: 466 PIDs, 469 links	
+REPRO uprobe Unload done: 469 links closed in 57.463147514s	
+RESULT label=base-n1000 exited=no unload_links=469 unload_time=57.463147514s sigint_to_exit_s=57.583575961

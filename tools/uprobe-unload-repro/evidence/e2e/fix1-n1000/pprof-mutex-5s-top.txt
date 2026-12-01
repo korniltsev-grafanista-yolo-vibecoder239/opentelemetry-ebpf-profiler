@@ -1,0 +1,17 @@
+File: otelcol-fix1
+Build ID: 3f20ab668af56810ede84370dd027287a834e5fc
+Type: delay
+Time: 2026-12-01 10:48:01 UTC
+Showing nodes accounting for 35.47s, 99.67% of 35.59s total
+Dropped 277 nodes (cum <= 0.18s)
+      flat  flat%   sum%        cum   cum%
+    29.50s 82.89% 82.89%     35.47s 99.67%  sync.(*RWMutex).Unlock
+     5.97s 16.78% 99.67%      5.97s 16.78%  sync.(*Mutex).Unlock (inline)
+         0     0% 99.67%     35.43s 99.55%  go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+         0     0% 99.67%     35.43s 99.55%  go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+         0     0% 99.67%     35.43s 99.55%  go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+         0     0% 99.67%     35.45s 99.62%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+         0     0% 99.67%     35.43s 99.55%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+         0     0% 99.67%     35.43s 99.55%  go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+         0     0% 99.67%     35.45s 99.61%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor.gowrap1
+         0     0% 99.67%     35.45s 99.62%  go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents

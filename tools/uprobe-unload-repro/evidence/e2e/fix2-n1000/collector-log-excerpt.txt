@@ -1,0 +1,17 @@
+# warn/error counts
+      8 Failed to unload interpreter for PID N: failed to remove info: delete: key does not exist
+      2 Failed to unload interpreter for PID N: failed to detach pythonInstance from PID N: failed to remove info: delete: key does not exist
+      1 Failed to load /usr/bin/node (NxNcdNcffNbbdN): unable to read '_ZNNvNinternalNVersionNmajor_E': symbol not found
+      1 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: open mapping /usr/lib/xN_N-linux-gnu/libc.so.N: open /proc/N/map_files/NbfdcN-NbfddcN: no such file or directory
+      1 Failed to attach probe for PID N, mapping /usr/lib/xN_N-linux-gnu/libc.so.N: uprobe /usr/lib/xN_N-linux-gnu/libc.so.N:_Fork: attach to /usr/lib/xN_N-linux-gnu/libc.so.N (PID N): invalid program: bad file descriptor
+
+# REPRO lines (instrumentation)
+REPRO uprobe Unload start: 1160 PIDs, 2 links	
+REPRO uprobe Unload done: 2 links closed in 265.052441ms	
+
+# shutdown sequence
+2026-12-01T10:46:37.629Z	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-01T10:46:37.629Z	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-01T10:46:37.895Z	Stop processing ...	{"resource": {"service.instance.id": "2be8bac6-37f9-44ad-9d7e-08c154ea7f98", "service.name": "otelcol-ebpf-profiler", "service.version": "dev"}, "otelcol.component.id": "profiling", "otelcol.component.kind": "receiver", "otelcol.signal": "profiles"}
+2026-12-01T10:46:38.029Z	extensions/extensions.go:72	Stopping extensions...
+2026-12-01T10:46:38.029Z	service@v0.166.0/service.go:310	Shutdown complete.
