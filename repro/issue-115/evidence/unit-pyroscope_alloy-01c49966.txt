@@ -1,0 +1,179 @@
+=== RUN   TestIssue115Helper
+--- PASS: TestIssue115Helper (0.00s)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/go
+time=2026-12-01T11:37:48.682Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/go
+        	Messages:   	go proc data of PID 2517377 missing after exec ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatago1402481355/001/go-a -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatago1402481355/001/go-b
+time=2026-12-01T11:37:48.701Z level=ERROR msg="Failed to unload interpreter for PID 2517377: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: go proc data operations: UpdateProcData(go, 2517377), UpdateProcData(go, 2517377), DeleteProcData(go, 2517377), DeleteProcData(go, 2517377) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/go
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+time=2026-12-01T11:37:48.702Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	cpython proc data of PID 2517451 missing after exec ~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11 -> ~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12
+time=2026-12-01T11:37:48.804Z level=ERROR msg="Failed to unload interpreter for PID 2517451: failed to detach pythonInstance from PID 2517451: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: cpython proc data operations: UpdateProcData(cpython, 2517451), UpdateProcData(cpython, 2517451), DeleteProcData(cpython, 2517451), DeleteProcData(cpython, 2517451) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:48.879Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:48.978Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/node-copy
+        	Messages:   	v8js proc data of PID 2517681 missing after exec /usr/lib/x86_64-linux-gnu/libnode.so.127 -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatanode-copy470689694/002/libnode.so.127
+time=2026-12-01T11:37:49.203Z level=ERROR msg="Failed to unload interpreter for PID 2517681: failed to detach v8Instance from PID 2517681: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: v8js proc data operations: UpdateProcData(v8js, 2517681), UpdateProcData(v8js, 2517681), DeleteProcData(v8js, 2517681), DeleteProcData(v8js, 2517681) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/node-copy
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/perl-copy
+time=2026-12-01T11:37:49.212Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/perl-copy
+        	Messages:   	perl proc data of PID 2518155 missing after exec /usr/bin/perl -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDataperl-copy1989454897/002/perl
+time=2026-12-01T11:37:49.232Z level=ERROR msg="Failed to unload interpreter for PID 2518155: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: perl proc data operations: UpdateProcData(perl, 2518155), UpdateProcData(perl, 2518155), DeleteProcData(perl, 2518155), DeleteProcData(perl, 2518155) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/perl-copy
+        	Messages:   	a Detach found no proc data to delete
+--- FAIL: TestIssue115ExecSameTypeKeepsProcData (0.60s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/go (0.07s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12 (0.10s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/node-copy (0.40s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/perl-copy (0.02s)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:49.305Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:49.516Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+        	Messages:   	v8js proc data of reused PID 2518333 missing (/usr/lib/x86_64-linux-gnu/libnode.so.127 -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatanode-copy3515640085/002/libnode.so.127)
+time=2026-12-01T11:37:49.635Z level=ERROR msg="Failed to unload interpreter for PID 2518333: failed to detach v8Instance from PID 2518333: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: v8js proc data operations: UpdateProcData(v8js, 2518333), UpdateProcData(v8js, 2518333), DeleteProcData(v8js, 2518333), DeleteProcData(v8js, 2518333) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+time=2026-12-01T11:37:49.645Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+        	Messages:   	perl proc data of reused PID 2518748 missing (/usr/bin/perl -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDataperl-copy1441766309/002/perl)
+time=2026-12-01T11:37:49.658Z level=ERROR msg="Failed to unload interpreter for PID 2518748: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: perl proc data operations: UpdateProcData(perl, 2518748), UpdateProcData(perl, 2518748), DeleteProcData(perl, 2518748), DeleteProcData(perl, 2518748) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/go
+time=2026-12-01T11:37:49.698Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/go
+        	Messages:   	go proc data of reused PID 2518855 missing (~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatago2390517215/001/go-a -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatago2390517215/001/go-b)
+time=2026-12-01T11:37:49.721Z level=ERROR msg="Failed to unload interpreter for PID 2518855: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: go proc data operations: UpdateProcData(go, 2518855), UpdateProcData(go, 2518855), DeleteProcData(go, 2518855), DeleteProcData(go, 2518855) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/go
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+time=2026-12-01T11:37:49.722Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	cpython proc data of reused PID 2518888 missing (~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11 -> ~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+time=2026-12-01T11:37:49.830Z level=ERROR msg="Failed to unload interpreter for PID 2518888: failed to detach pythonInstance from PID 2518888: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: cpython proc data operations: UpdateProcData(cpython, 2518888), UpdateProcData(cpython, 2518888), DeleteProcData(cpython, 2518888), DeleteProcData(cpython, 2518888) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	a Detach found no proc data to delete
+--- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData (0.60s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/node-copy (0.41s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy (0.02s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/go (0.06s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+=== RUN   TestIssue115PIDReuseAfterHandledExit
+=== RUN   TestIssue115PIDReuseAfterHandledExit/go
+time=2026-12-01T11:37:49.881Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: go proc data operations: UpdateProcData(go, 2519092), DeleteProcData(go, 2519092), UpdateProcData(go, 2519092), DeleteProcData(go, 2519092)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12
+time=2026-12-01T11:37:49.908Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: cpython proc data operations: UpdateProcData(cpython, 2519153), DeleteProcData(cpython, 2519153), UpdateProcData(cpython, 2519153), DeleteProcData(cpython, 2519153)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/node-copy
+time=2026-12-01T11:37:50.086Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:50.288Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:555: v8js proc data operations: UpdateProcData(v8js, 2519388), DeleteProcData(v8js, 2519388), UpdateProcData(v8js, 2519388), DeleteProcData(v8js, 2519388)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/perl-copy
+time=2026-12-01T11:37:50.432Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: perl proc data operations: UpdateProcData(perl, 2519893), DeleteProcData(perl, 2519893), UpdateProcData(perl, 2519893), DeleteProcData(perl, 2519893)
+--- PASS: TestIssue115PIDReuseAfterHandledExit (0.62s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/go (0.08s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12 (0.11s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/node-copy (0.41s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/perl-copy (0.02s)
+=== RUN   TestIssue115SameBinaryRefreshesProcData
+=== RUN   TestIssue115SameBinaryRefreshesProcData/exec
+time=2026-12-01T11:37:50.449Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:625: AutoTLSKeyAddr before exec 0x5f59ba63c3ec, after 0x5f59ba63c3ec, new image [0x60a087ce0000, 0x60a08b18a000)
+    interpswap_test.go:627: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:627
+        	Error:      	Should be true
+        	Test:       	TestIssue115SameBinaryRefreshesProcData/exec
+        	Messages:   	AutoTLSKeyAddr 0x5f59ba63c3ec is outside the new image [0x60a087ce0000, 0x60a08b18a000): stale proc data
+=== RUN   TestIssue115SameBinaryRefreshesProcData/pid-reuse
+time=2026-12-01T11:37:50.526Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:625: AutoTLSKeyAddr before pid-reuse 0x5f3c929e93ec, after 0x5f3c929e93ec, new image [0x55cd8d2b4000, 0x55cd9075e000)
+    interpswap_test.go:627: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/alloy/processmanager/interpswap_test.go:627
+        	Error:      	Should be true
+        	Test:       	TestIssue115SameBinaryRefreshesProcData/pid-reuse
+        	Messages:   	AutoTLSKeyAddr 0x5f3c929e93ec is outside the new image [0x55cd8d2b4000, 0x55cd9075e000): stale proc data
+--- FAIL: TestIssue115SameBinaryRefreshesProcData (0.17s)
+    --- FAIL: TestIssue115SameBinaryRefreshesProcData/exec (0.08s)
+    --- FAIL: TestIssue115SameBinaryRefreshesProcData/pid-reuse (0.09s)
+=== RUN   TestIssue115CoexistingSameTypeInstances
+    interpswap_test.go:656: documents a known remaining gap; set ISSUE115_KNOWN_GAPS=1
+--- SKIP: TestIssue115CoexistingSameTypeInstances (0.00s)
+FAIL

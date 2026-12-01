@@ -1,0 +1,165 @@
+=== RUN   TestIssue115Helper
+--- PASS: TestIssue115Helper (0.00s)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/go
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/go
+        	Messages:   	go proc data of PID 2508632 missing after exec ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatago39134737/001/go-a -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatago39134737/001/go-b
+time=2026-12-01T11:37:42.615Z level=ERROR msg="Failed to unload interpreter for PID 2508632: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: go proc data operations: UpdateProcData(go, 2508632), UpdateProcData(go, 2508632), DeleteProcData(go, 2508632), DeleteProcData(go, 2508632) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/go
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	cpython proc data of PID 2508670 missing after exec ~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11 -> ~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12
+time=2026-12-01T11:37:42.724Z level=ERROR msg="Failed to unload interpreter for PID 2508670: failed to detach pythonInstance from PID 2508670: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: cpython proc data operations: UpdateProcData(cpython, 2508670), UpdateProcData(cpython, 2508670), DeleteProcData(cpython, 2508670), DeleteProcData(cpython, 2508670) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:42.916Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/node-copy
+        	Messages:   	v8js proc data of PID 2508934 missing after exec /usr/lib/x86_64-linux-gnu/libnode.so.127 -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDatanode-copy1005341899/002/libnode.so.127
+time=2026-12-01T11:37:43.163Z level=ERROR msg="Failed to unload interpreter for PID 2508934: failed to detach v8Instance from PID 2508934: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: v8js proc data operations: UpdateProcData(v8js, 2508934), UpdateProcData(v8js, 2508934), DeleteProcData(v8js, 2508934), DeleteProcData(v8js, 2508934) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/node-copy
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/perl-copy
+    interpswap_test.go:494: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:494
+        	Error:      	Should be true
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/perl-copy
+        	Messages:   	perl proc data of PID 2509450 missing after exec /usr/bin/perl -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115ExecSameTypeKeepsProcDataperl-copy2235117372/002/perl
+time=2026-12-01T11:37:43.192Z level=ERROR msg="Failed to unload interpreter for PID 2509450: failed to remove info: delete: key does not exist"
+    interpswap_test.go:498: perl proc data operations: UpdateProcData(perl, 2509450), UpdateProcData(perl, 2509450), DeleteProcData(perl, 2509450), DeleteProcData(perl, 2509450) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:498: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:498
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115ExecSameTypeKeepsProcData/perl-copy
+        	Messages:   	a Detach found no proc data to delete
+--- FAIL: TestIssue115ExecSameTypeKeepsProcData (0.63s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/go (0.06s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/node-copy (0.44s)
+    --- FAIL: TestIssue115ExecSameTypeKeepsProcData/perl-copy (0.03s)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/go
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/go
+        	Messages:   	go proc data of reused PID 2509523 missing (~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatago2508421063/001/go-a -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatago2508421063/001/go-b)
+time=2026-12-01T11:37:43.237Z level=ERROR msg="Failed to unload interpreter for PID 2509523: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: go proc data operations: UpdateProcData(go, 2509523), UpdateProcData(go, 2509523), DeleteProcData(go, 2509523), DeleteProcData(go, 2509523) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/go
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	cpython proc data of reused PID 2509539 missing (~/.local/share/uv/python/cpython-3.11.18-linux-x86_64-gnu/bin/python3.11 -> ~/.local/share/uv/python/cpython-3.12.16-linux-x86_64-gnu/bin/python3.12)
+time=2026-12-01T11:37:43.353Z level=ERROR msg="Failed to unload interpreter for PID 2509539: failed to detach pythonInstance from PID 2509539: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: cpython proc data operations: UpdateProcData(cpython, 2509539), UpdateProcData(cpython, 2509539), DeleteProcData(cpython, 2509539), DeleteProcData(cpython, 2509539) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:43.619Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+        	Messages:   	v8js proc data of reused PID 2509800 missing (/usr/lib/x86_64-linux-gnu/libnode.so.127 -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDatanode-copy781262230/002/libnode.so.127)
+time=2026-12-01T11:37:43.737Z level=ERROR msg="Failed to unload interpreter for PID 2509800: failed to detach v8Instance from PID 2509800: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: v8js proc data operations: UpdateProcData(v8js, 2509800), UpdateProcData(v8js, 2509800), DeleteProcData(v8js, 2509800), DeleteProcData(v8js, 2509800) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+        	Messages:   	a Detach found no proc data to delete
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+    interpswap_test.go:524: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:524
+        	Error:      	Should be true
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+        	Messages:   	perl proc data of reused PID 2510230 missing (/usr/bin/perl -> ~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/.scratch/tmp/TestIssue115PIDReuseSameTypeKeepsProcDataperl-copy439330818/002/perl)
+time=2026-12-01T11:37:43.764Z level=ERROR msg="Failed to unload interpreter for PID 2510230: failed to remove info: delete: key does not exist"
+    interpswap_test.go:528: perl proc data operations: UpdateProcData(perl, 2510230), UpdateProcData(perl, 2510230), DeleteProcData(perl, 2510230), DeleteProcData(perl, 2510230) -> failed to remove info: delete: key does not exist
+    interpswap_test.go:528: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:471
+        	            				~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:528
+        	Error:      	Should be zero, but was 1
+        	Test:       	TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+        	Messages:   	a Detach found no proc data to delete
+--- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData (0.57s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/go (0.04s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12 (0.12s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/node-copy (0.39s)
+    --- FAIL: TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy (0.02s)
+=== RUN   TestIssue115PIDReuseAfterHandledExit
+=== RUN   TestIssue115PIDReuseAfterHandledExit/go
+    interpswap_test.go:555: go proc data operations: UpdateProcData(go, 2510326), DeleteProcData(go, 2510326), UpdateProcData(go, 2510326), DeleteProcData(go, 2510326)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12
+    interpswap_test.go:555: cpython proc data operations: UpdateProcData(cpython, 2510364), DeleteProcData(cpython, 2510364), UpdateProcData(cpython, 2510364), DeleteProcData(cpython, 2510364)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/node-copy
+time=2026-12-01T11:37:44.189Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:555: v8js proc data operations: UpdateProcData(v8js, 2510605), DeleteProcData(v8js, 2510605), UpdateProcData(v8js, 2510605), DeleteProcData(v8js, 2510605)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/perl-copy
+    interpswap_test.go:555: perl proc data operations: UpdateProcData(perl, 2511076), DeleteProcData(perl, 2511076), UpdateProcData(perl, 2511076), DeleteProcData(perl, 2511076)
+--- PASS: TestIssue115PIDReuseAfterHandledExit (0.57s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/go (0.04s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12 (0.12s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/node-copy (0.39s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/perl-copy (0.02s)
+=== RUN   TestIssue115SameBinaryRefreshesProcData
+=== RUN   TestIssue115SameBinaryRefreshesProcData/exec
+    interpswap_test.go:625: AutoTLSKeyAddr before exec 0x5e5b470e23ec, after 0x5e5b470e23ec, new image [0x62b61c1a8000, 0x62b61f652000)
+    interpswap_test.go:627: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:627
+        	Error:      	Should be true
+        	Test:       	TestIssue115SameBinaryRefreshesProcData/exec
+        	Messages:   	AutoTLSKeyAddr 0x5e5b470e23ec is outside the new image [0x62b61c1a8000, 0x62b61f652000): stale proc data
+=== RUN   TestIssue115SameBinaryRefreshesProcData/pid-reuse
+    interpswap_test.go:625: AutoTLSKeyAddr before pid-reuse 0x6156e5af33ec, after 0x6156e5af33ec, new image [0x59d8c5ad9000, 0x59d8c8f83000)
+    interpswap_test.go:627: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:627
+        	Error:      	Should be true
+        	Test:       	TestIssue115SameBinaryRefreshesProcData/pid-reuse
+        	Messages:   	AutoTLSKeyAddr 0x6156e5af33ec is outside the new image [0x59d8c5ad9000, 0x59d8c8f83000): stale proc data
+--- FAIL: TestIssue115SameBinaryRefreshesProcData (0.13s)
+    --- FAIL: TestIssue115SameBinaryRefreshesProcData/exec (0.07s)
+    --- FAIL: TestIssue115SameBinaryRefreshesProcData/pid-reuse (0.06s)
+=== RUN   TestIssue115CoexistingSameTypeInstances
+    interpswap_test.go:656: documents a known remaining gap; set ISSUE115_KNOWN_GAPS=1
+--- SKIP: TestIssue115CoexistingSameTypeInstances (0.00s)
+FAIL

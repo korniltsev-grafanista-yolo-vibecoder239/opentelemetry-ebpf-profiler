@@ -1,0 +1,13 @@
+== py-reuse-native-nopie: PID 2421512, split at EXIT
+  A: samples=147 comm={'python3.12': 147} exe={'python3.12': 144, 'burn-nopie': 3} exe!=comm=3
+     interpreter samples with the wrong executable: {'python3.12 frames on exe burn-nopie': 3}
+     frame types (samples containing): {'cpython': 146, 'native': 146, 'kernel': 2, 'abort-marker': 1}
+     leaf frames: {'cpython:b_leaf': 146}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+  B: samples=73 comm={'burn-nopie': 73} exe={'burn-nopie': 73} exe!=comm=0
+     frame types (samples containing): {'native': 73, 'kernel': 5}
+     leaf frames: {}
+     error frames: {}
+metric deltas per scenario:
+  py-reuse-native-nopie: {'python_frames': 791}
+'Failed to unload interpreter' lines: {'other PIDs': 4}

@@ -1,0 +1,73 @@
+=== RUN   TestIssue115Helper
+--- PASS: TestIssue115Helper (0.00s)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/go
+time=2026-12-01T11:37:50.722Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:498: go proc data operations: UpdateProcData(go, 2520362), DeleteProcData(go, 2520362), UpdateProcData(go, 2520362), DeleteProcData(go, 2520362)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
+time=2026-12-01T11:37:50.748Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:498: cpython proc data operations: UpdateProcData(cpython, 2520392), DeleteProcData(cpython, 2520392), UpdateProcData(cpython, 2520392), DeleteProcData(cpython, 2520392)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:50.941Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:51.047Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:498: v8js proc data operations: UpdateProcData(v8js, 2520638), DeleteProcData(v8js, 2520638), UpdateProcData(v8js, 2520638), DeleteProcData(v8js, 2520638)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/perl-copy
+time=2026-12-01T11:37:51.287Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:498: perl proc data operations: UpdateProcData(perl, 2521136), DeleteProcData(perl, 2521136), UpdateProcData(perl, 2521136), DeleteProcData(perl, 2521136)
+--- PASS: TestIssue115ExecSameTypeKeepsProcData (0.65s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/go (0.09s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/node-copy (0.42s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/perl-copy (0.03s)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/go
+time=2026-12-01T11:37:51.351Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:528: go proc data operations: UpdateProcData(go, 2521201), DeleteProcData(go, 2521201), UpdateProcData(go, 2521201), DeleteProcData(go, 2521201)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+time=2026-12-01T11:37:51.375Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:528: cpython proc data operations: UpdateProcData(cpython, 2521275), DeleteProcData(cpython, 2521275), UpdateProcData(cpython, 2521275), DeleteProcData(cpython, 2521275)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+time=2026-12-01T11:37:51.555Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:51.759Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:528: v8js proc data operations: UpdateProcData(v8js, 2521529), DeleteProcData(v8js, 2521529), UpdateProcData(v8js, 2521529), DeleteProcData(v8js, 2521529)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
+time=2026-12-01T11:37:51.897Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:528: perl proc data operations: UpdateProcData(perl, 2522088), DeleteProcData(perl, 2522088), UpdateProcData(perl, 2522088), DeleteProcData(perl, 2522088)
+--- PASS: TestIssue115PIDReuseSameTypeKeepsProcData (0.60s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/go (0.07s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/node-copy (0.41s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy (0.02s)
+=== RUN   TestIssue115PIDReuseAfterHandledExit
+=== RUN   TestIssue115PIDReuseAfterHandledExit/go
+time=2026-12-01T11:37:51.948Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: go proc data operations: UpdateProcData(go, 2522144), DeleteProcData(go, 2522144), UpdateProcData(go, 2522144), DeleteProcData(go, 2522144)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12
+time=2026-12-01T11:37:51.970Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: cpython proc data operations: UpdateProcData(cpython, 2522190), DeleteProcData(cpython, 2522190), UpdateProcData(cpython, 2522190), DeleteProcData(cpython, 2522190)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/node-copy
+time=2026-12-01T11:37:52.170Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+time=2026-12-01T11:37:52.374Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:555: v8js proc data operations: UpdateProcData(v8js, 2522397), DeleteProcData(v8js, 2522397), UpdateProcData(v8js, 2522397), DeleteProcData(v8js, 2522397)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/perl-copy
+time=2026-12-01T11:37:52.506Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:555: perl proc data operations: UpdateProcData(perl, 2522974), DeleteProcData(perl, 2522974), UpdateProcData(perl, 2522974), DeleteProcData(perl, 2522974)
+--- PASS: TestIssue115PIDReuseAfterHandledExit (0.61s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/go (0.06s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12 (0.12s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/node-copy (0.41s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/perl-copy (0.02s)
+=== RUN   TestIssue115SameBinaryRefreshesProcData
+=== RUN   TestIssue115SameBinaryRefreshesProcData/exec
+time=2026-12-01T11:37:52.522Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:625: AutoTLSKeyAddr before exec 0x5d5c426b53ec, after 0x564e5ad573ec, new image [0x564e59aad000, 0x564e5cf57000)
+=== RUN   TestIssue115SameBinaryRefreshesProcData/pid-reuse
+time=2026-12-01T11:37:52.597Z level=WARN msg="No policy specified, using AlwaysOnPolicy"
+    interpswap_test.go:625: AutoTLSKeyAddr before pid-reuse 0x564eed9293ec, after 0x569aeb3c13ec, new image [0x569aea117000, 0x569aed5c1000)
+--- PASS: TestIssue115SameBinaryRefreshesProcData (0.14s)
+    --- PASS: TestIssue115SameBinaryRefreshesProcData/exec (0.08s)
+    --- PASS: TestIssue115SameBinaryRefreshesProcData/pid-reuse (0.06s)
+=== RUN   TestIssue115CoexistingSameTypeInstances
+    interpswap_test.go:656: documents a known remaining gap; set ISSUE115_KNOWN_GAPS=1
+--- SKIP: TestIssue115CoexistingSameTypeInstances (0.00s)
+PASS

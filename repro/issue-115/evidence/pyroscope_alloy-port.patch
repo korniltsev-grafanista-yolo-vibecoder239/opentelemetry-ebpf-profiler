@@ -1,0 +1,211 @@
+diff --git a/processmanager/processinfo.go b/processmanager/processinfo.go
+index 52fdc37a..a8000e5b 100644
+--- a/processmanager/processinfo.go
++++ b/processmanager/processinfo.go
+@@ -394,9 +394,53 @@ func (pm *ProcessManager) processRemovedInterpreters(pid libpf.PID,
+ 
+ var errInvalidVirtualAddress = errors.New("invalid ELF virtual address")
+ 
++// pendingInterpreter is an interpreter found in a new mapping. SynchronizeProcess
++// attaches it only after the interpreters that are no longer mapped have been
++// detached: proc data is keyed by PID alone, so detaching an old instance of the
++// same interpreter type after attaching the new one would delete the new
++// instance's proc data (exec into another binary of the same type, PID reuse).
++type pendingInterpreter struct {
++	oid  util.OnDiskFileIdentifier
++	bias libpf.Address
++	data interpreter.Data
++	path string
++}
++
++// detachRemappedInterpreters marks an attached interpreter file as no longer valid
++// when all its old mappings are gone and it is now mapped at a different load bias.
++// That happens when a PIE interpreter execs the same binary, or a reused PID runs
++// the same PIE binary: the file key matches, but the instance and the proc data
++// it wrote hold addresses of the old image. processRemovedInterpreters then
++// detaches the old instance and a new one is attached for the new image.
++func (pm *ProcessManager) detachRemappedInterpreters(pending []pendingInterpreter,
++	attachedFiles, keptFiles libpf.Set[util.OnDiskFileIdentifier],
++	mpRemove map[uint64]*Mapping, interpretersValid libpf.Set[util.OnDiskFileIdentifier],
++) {
++	if len(pending) == 0 || len(attachedFiles) == 0 || len(mpRemove) == 0 {
++		return
++	}
++	oldBias := make(map[util.OnDiskFileIdentifier]libpf.Address)
++	for _, m := range mpRemove {
++		oid := util.OnDiskFileIdentifier{DeviceID: m.Device, InodeNum: m.Inode}
++		if _, ok := attachedFiles[oid]; ok {
++			oldBias[oid] = m.Vaddr - m.FrameMapping.Value().Start
++		}
++	}
++	for i := range pending {
++		p := &pending[i]
++		if _, kept := keptFiles[p.oid]; kept {
++			continue
++		}
++		if bias, removed := oldBias[p.oid]; removed && bias != p.bias {
++			log.Debugf("Interpreter file %v re-mapped at bias %#x (was %#x)",
++				p.path, p.bias, bias)
++			delete(interpretersValid, p.oid)
++		}
++	}
++}
++
+ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapping,
+-	anonymousMappingsWanted bool,
+-) (libpf.FrameMapping, bool, error) {
++) (libpf.FrameMapping, *pendingInterpreter, error) {
+ 	// Open the mapping's own file via OpenELFMapping (VDSO from memory plus
+ 	// /proc/<pid>/map_files for deleted-file safety); auxiliary opens such as
+ 	// .gnu_debuglink targets go through pr.OpenELF.
+@@ -414,14 +458,14 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
+ 			log.Debugf("Failed to get ELF info for PID %d file %v: %v",
+ 				pr.PID(), m.Path, info.err)
+ 		}
+-		return libpf.FrameMapping{}, anonymousMappingsWanted, info.err
++		return libpf.FrameMapping{}, nil, info.err
+ 	}
+ 
+ 	elfSpaceVA, ok := info.addressMapper.FileOffsetToVirtualAddress(m.FileOffset)
+ 	if !ok {
+ 		log.Debugf("Failed to map file offset of PID %d, file %s, offset %d",
+ 			pr.PID(), m.Path, m.FileOffset)
+-		return libpf.FrameMapping{}, anonymousMappingsWanted, errInvalidVirtualAddress
++		return libpf.FrameMapping{}, nil, errInvalidVirtualAddress
+ 	}
+ 
+ 	fileID := host.FileIDFromLibpf(info.mappingFile.Value().FileID)
+@@ -434,22 +478,21 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
+ 		// ErrDeferredFileID is expected while this fileID is in backoff. The
+ 		// original failure was already logged once when the fileID entered
+ 		// deferredFileIDs.
+-		return libpf.FrameMapping{}, anonymousMappingsWanted, err
++		return libpf.FrameMapping{}, nil, err
+ 	}
+ 
+-	pm.mu.Lock()
+-	pm.assignLibcInfo(pr.PID(), ei.LibcInfo)
++	var pending *pendingInterpreter
+ 	if ei.Data != nil {
+-		bias := libpf.Address(m.Vaddr - elfSpaceVA)
+-		if updatedAnonymousMappingsWanted, err := pm.handleNewInterpreter(
+-			pr, bias, m.GetOnDiskFileIdentifier(), ei.Data, anonymousMappingsWanted,
+-		); err != nil {
+-			log.Errorf("Failed to handle new interpreter for PID %d file %v: %v",
+-				pr.PID(), m.Path, err)
+-		} else {
+-			anonymousMappingsWanted = updatedAnonymousMappingsWanted
++		pending = &pendingInterpreter{
++			oid:  m.GetOnDiskFileIdentifier(),
++			bias: libpf.Address(m.Vaddr - elfSpaceVA),
++			data: ei.Data,
++			path: m.Path,
+ 		}
+ 	}
++
++	pm.mu.Lock()
++	pm.assignLibcInfo(pr.PID(), ei.LibcInfo)
+ 	pm.attachProbesForMapping(pr, m)
+ 	pm.mu.Unlock()
+ 
+@@ -458,7 +501,7 @@ func (pm *ProcessManager) newFrameMapping(pr process.Process, m *process.RawMapp
+ 		Start:      libpf.Address(elfSpaceVA),
+ 		End:        libpf.Address(elfSpaceVA + m.Length),
+ 		FileOffset: m.FileOffset,
+-	}), anonymousMappingsWanted, nil
++	}), pending, nil
+ }
+ 
+ func compareMapping(a, b Mapping) int {
+@@ -636,12 +679,15 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	}
+ 	var numInterpreters int
+ 	collectAnonymousMappings := false
++	// Files of the interpreters attached so far, to detect them being re-mapped.
++	var attachedFiles libpf.Set[util.OnDiskFileIdentifier]
+ 	if intrp, ok := pm.interpreters[pid]; ok {
+ 		numInterpreters = len(intrp)
+-		for _, instance := range intrp {
++		attachedFiles = make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
++		for key, instance := range intrp {
++			attachedFiles[key] = libpf.Void{}
+ 			if instance.UsesAnonymousMappings() {
+ 				collectAnonymousMappings = true
+-				break
+ 			}
+ 		}
+ 	}
+@@ -662,6 +708,9 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	// same synchronization.
+ 	interpreterMappings := newInterpreterMappingCollector(8)
+ 	interpretersValid := make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
++	var pendingInterpreters []pendingInterpreter
++	// Attached interpreter files that still have a mapping left unchanged.
++	var keptFiles libpf.Set[util.OnDiskFileIdentifier]
+ 	capHint := max(32, min(len(oldMappings), 256))
+ 	mappings := make([]Mapping, 0, capHint)
+ 	mpAdd := make([]*Mapping, 0, capHint)
+@@ -705,6 +754,13 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 				if oldm.Length == m.Length && oldm.Device == m.Device && oldm.Inode == m.Inode {
+ 					delete(mpRemove, m.Vaddr)
+ 					fm = oldm.FrameMapping
++					oid := m.GetOnDiskFileIdentifier()
++					if _, ok := attachedFiles[oid]; ok {
++						if keptFiles == nil {
++							keptFiles = make(libpf.Set[util.OnDiskFileIdentifier])
++						}
++						keptFiles[oid] = libpf.Void{}
++					}
+ 				}
+ 			}
+ 			newMapping := false
+@@ -712,11 +768,10 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 				newMapping = true
+ 				// Error is expected for non-ELF files (e.g. PE DLL);
+ 				// fm will be invalid and the mapping skipped below but will enter the interpreter mappings block.
+-				previouslyCollectingInterpreterMappings := collectAnonymousMappings
+-				fm, collectAnonymousMappings, _ = pm.newFrameMapping(
+-					pr, &m, collectAnonymousMappings)
+-				if !previouslyCollectingInterpreterMappings && collectAnonymousMappings {
+-					interpreterMappings.enable()
++				var pending *pendingInterpreter
++				fm, pending, _ = pm.newFrameMapping(pr, &m)
++				if pending != nil {
++					pendingInterpreters = append(pendingInterpreters, *pending)
+ 				}
+ 			}
+ 			if fm.Valid() {
+@@ -785,6 +840,9 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	util.AtomicUpdateMaxUint32(&pm.mappingStats.maxProcParseUsec, uint32(elapsed.Microseconds()))
+ 	pm.mappingStats.totalProcParseUsec.Add(uint32(elapsed.Microseconds()))
+ 
++	pm.detachRemappedInterpreters(pendingInterpreters, attachedFiles, keptFiles,
++		mpRemove, interpretersValid)
++
+ 	// Detach removed interpreters and remove old mappings
+ 	numChanges := uint64(0)
+ 	for _, m := range mpRemove {
+@@ -793,6 +851,23 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
+ 	pm.mu.Lock()
+ 	pm.pidPageToMappingInfoSize -= min(pm.pidPageToMappingInfoSize, numChanges)
+ 	collectAnonymousMappings = pm.processRemovedInterpreters(pid, interpretersValid)
++	// Attach new interpreters only now that the ones no longer mapped are detached.
++	for i := range pendingInterpreters {
++		p := &pendingInterpreters[i]
++		wanted, err := pm.handleNewInterpreter(pr, p.bias, p.oid, p.data,
++			collectAnonymousMappings)
++		if err != nil {
++			log.Errorf("Failed to handle new interpreter for PID %d file %v: %v",
++				pid, p.path, err)
++			continue
++		}
++		collectAnonymousMappings = wanted
++	}
++	if collectAnonymousMappings {
++		// Flush the mappings retained from the /proc/PID/maps pass in case an
++		// interpreter interested in them was attached above.
++		interpreterMappings.enable()
++	}
+ 	if collectAnonymousMappings != previousAnonymousMappingsWanted {
+ 		if err := pm.updatePIDAnonymousMappingInterest(pid, collectAnonymousMappings); err != nil {
+ 			log.Debugf("Failed to update anonymous mapping interest for PID %d: %v", pid, err)

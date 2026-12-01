@@ -1,0 +1,102 @@
+== py-exec-diff: PID 1065950, split at EXEC
+  A: samples=117 comm={'python3.11': 117} exe={'python3.11': 112, 'python3.12': 5} exe!=comm=5
+     interpreter samples with the wrong executable: {'python3.11 frames on exe python3.12': 5}
+     frame types (samples containing): {'cpython': 116, 'native': 116, 'kernel': 1, 'abort-marker': 1}
+     leaf frames: {}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+  B: samples=663 comm={'python3.12': 663} exe={'python3.12': 663} exe!=comm=0
+     frame types (samples containing): {'abort-marker': 2, 'kernel': 4, 'cpython': 661, 'native': 661}
+     leaf frames: {'cpython:b_leaf': 660}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 2}
+== py-exec-same: PID 1143349, split at EXEC
+  A: samples=149 comm={'python3.12': 149} exe={'python3.12': 149} exe!=comm=0
+     frame types (samples containing): {'cpython': 149, 'native': 149, 'kernel': 4}
+     leaf frames: {'cpython:a_leaf': 149}
+     error frames: {}
+  B: samples=639 comm={'python3.12': 639} exe={'python3.12': 639} exe!=comm=0
+     frame types (samples containing): {'cpython': 639, 'abort-marker': 1, 'native': 639, 'kernel': 6}
+     leaf frames: {'cpython:b_leaf': 638}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+== py-exec-same-pie: PID 1224169, split at EXEC
+  A: samples=124 comm={'python3.11': 124} exe={'python3.11': 124} exe!=comm=0
+     frame types (samples containing): {'cpython': 124, 'native': 124, 'kernel': 2}
+     leaf frames: {}
+     error frames: {}
+  B: samples=229 comm={'python3.11': 229} exe={'python3.11': 229} exe!=comm=0
+     frame types (samples containing): {'abort-marker': 228, 'native': 214, 'kernel': 6}
+     leaf frames: {}
+     error frames: {'ERR_PYTHON_BAD_AUTO_TLS_KEY_ADDR': 227, 'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+== go-exec-diff: PID 1306133, split at EXEC
+  A: samples=29 comm={'burngo-a': 29} exe={'burngo-a': 29} exe!=comm=0
+     frame types (samples containing): {'go': 29, 'native': 10}
+     leaf frames: {'go:main.burnLeaf': 26}
+     error frames: {}
+     label issue115: {'a': 29}
+  B: samples=63 comm={'burngo-b': 63} exe={'burngo-a': 63} exe!=comm=63
+     interpreter samples with the wrong executable: {'burngo-b frames on exe burngo-a': 55}
+     frame types (samples containing): {'abort-marker': 8, 'go': 55, 'kernel': 1}
+     leaf frames: {'go:main.burnLeaf': 51}
+     error frames: {'ERR_NATIVE_UNSUPPORTED_MAPPING': 8}
+     label issue115: {'b': 63}
+== go-exec-same: PID 1372445, split at EXEC
+  A: samples=26 comm={'burngo-a': 26} exe={'burngo-a': 26} exe!=comm=0
+     frame types (samples containing): {'go': 26, 'native': 11}
+     leaf frames: {'go:main.burnLeaf': 26}
+     error frames: {}
+     label issue115: {'a': 26}
+  B: samples=75 comm={'burngo-a': 75} exe={'burngo-a': 75} exe!=comm=0
+     frame types (samples containing): {'go': 66, 'abort-marker': 11, 'kernel': 7}
+     leaf frames: {'go:main.burnLeaf': 56}
+     error frames: {'ERR_NATIVE_SMALL_PC': 1, 'ERR_NATIVE_UNSUPPORTED_MAPPING': 9, 'ERR_NATIVE_PC_READ': 1}
+     label issue115: {'b': 71, '<none>': 4}
+== py-reuse-diff: PID 1439481, split at EXIT
+  A: samples=120 comm={'python3.11': 120} exe={'python3.11': 112, 'python3.12': 8} exe!=comm=8
+     interpreter samples with the wrong executable: {'python3.11 frames on exe python3.12': 8}
+     frame types (samples containing): {'cpython': 120, 'native': 120, 'kernel': 2}
+     leaf frames: {}
+     error frames: {}
+  B: samples=493 comm={'python3.12': 493} exe={'python3.12': 493} exe!=comm=0
+     frame types (samples containing): {'cpython': 492, 'native': 492, 'abort-marker': 1, 'kernel': 6}
+     leaf frames: {'cpython:b_leaf': 491}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+== py-reuse-same: PID 1508887, split at EXIT
+  A: samples=126 comm={'python3.12': 126} exe={'python3.12': 126} exe!=comm=0
+     frame types (samples containing): {'cpython': 126, 'native': 126, 'kernel': 1}
+     leaf frames: {'cpython:b_leaf': 126}
+     error frames: {}
+  B: samples=485 comm={'python3.12': 485} exe={'python3.12': 485} exe!=comm=0
+     frame types (samples containing): {'cpython': 484, 'native': 485, 'abort-marker': 1, 'kernel': 2}
+     leaf frames: {'cpython:b_leaf': 484}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+== go-reuse-diff: PID 1576776, split at EXIT
+  A: samples=29 comm={'burngo-a': 29} exe={'burngo-a': 26, 'burngo-b': 3} exe!=comm=3
+     interpreter samples with the wrong executable: {'burngo-a frames on exe burngo-b': 3}
+     frame types (samples containing): {'go': 29, 'native': 10}
+     leaf frames: {'go:main.burnLeaf': 28}
+     error frames: {}
+     label issue115: {'a': 29}
+  B: samples=94 comm={'burngo-b': 94} exe={'burngo-b': 94} exe!=comm=0
+     frame types (samples containing): {'go': 94, 'native': 31, 'kernel': 5}
+     leaf frames: {'go:main.burnLeaf': 93}
+     error frames: {}
+     label issue115: {'b': 94}
+== py-reuse-native: PID 1648229, split at EXIT
+  A: samples=129 comm={'python3.11': 129} exe={'python3.11': 129} exe!=comm=0
+     frame types (samples containing): {'cpython': 129, 'native': 129}
+     leaf frames: {}
+     error frames: {}
+  B: samples=84 comm={'burn': 84} exe={'python3.11': 1, 'burn': 83} exe!=comm=1
+     frame types (samples containing): {'abort-marker': 1, 'native': 83, 'kernel': 3}
+     leaf frames: {}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+metric deltas per scenario:
+  py-exec-diff: {'python_frames': 4265}
+  py-exec-same: {'python_frames': 4565}
+  py-exec-same-pie: {'python_frames': 513, 'python_errors_bad_auto_tls_key_addr': 885}
+  go-exec-diff: {'python_frames': 13}
+  go-exec-same: {'python_frames': 27}
+  py-reuse-diff: {'python_frames': 3214, 'python_errors_bad_auto_tls_key_addr': 1}
+  py-reuse-same: {'python_frames': 3614}
+  go-reuse-diff: {'python_frames': 24, 'python_errors_bad_auto_tls_key_addr': 1}
+  py-reuse-native: {'python_frames': 491}
+'Failed to unload interpreter' lines: {'other PIDs': 30}

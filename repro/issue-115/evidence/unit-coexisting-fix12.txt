@@ -1,0 +1,15 @@
+=== RUN   TestIssue115CoexistingSameTypeInstances
+    interpswap_test.go:691: with both loaded: 2 instances, AutoTLSKeyAddr 0x743a43ebfcec (python3.12 image [0x1ff000, 0x1ce3000), libpython3.11 image [0x743a42c00000, 0x743a43ee9000))
+    interpswap_test.go:698: cpython proc data operations: UpdateProcData(cpython, 2523537), UpdateProcData(cpython, 2523537), DeleteProcData(cpython, 2523537)
+    interpswap_test.go:700: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:700
+        	Error:      	Should be true
+        	Test:       	TestIssue115CoexistingSameTypeInstances
+        	Messages:   	python3.12 proc data deleted by the Detach of libpython3.11
+    interpswap_test.go:701: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:701
+        	Error:      	Should be true
+        	Test:       	TestIssue115CoexistingSameTypeInstances
+        	Messages:   	AutoTLSKeyAddr 0x0 does not belong to python3.12
+--- FAIL: TestIssue115CoexistingSameTypeInstances (0.11s)
+FAIL
