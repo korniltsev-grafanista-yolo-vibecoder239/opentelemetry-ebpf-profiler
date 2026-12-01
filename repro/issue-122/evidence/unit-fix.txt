@@ -1,0 +1,6 @@
+=== RUN   TestGetELFInfoInodeReuseSameMtime
+--- PASS: TestGetELFInfoInodeReuseSameMtime (0.04s)
+=== RUN   TestGetELFInfoSameFileHits
+--- PASS: TestGetELFInfoSameFileHits (0.06s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager	0.119s

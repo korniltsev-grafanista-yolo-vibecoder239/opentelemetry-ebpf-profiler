@@ -1,0 +1,25 @@
+=== RUN   TestGetELFInfoInodeReuseSameMtime
+    elfinfo_inode_reuse_test.go:125: 
+        	Error Trace:	processmanager/elfinfo_inode_reuse_test.go:125
+        	Error:      	Not equal: 
+        	            	expected: 0xc6c3ce521581a269bf674ed42f97e0fc
+        	            	actual  : 0xdc561f0c5f60ec0022e6164e3b647bca
+        	            	
+        	            	Diff:
+        	            	--- Expected
+        	            	+++ Actual
+        	            	@@ -2,4 +2,4 @@
+        	            	  Hash128: (basehash.Hash128) {
+        	            	-  hi: (uint64) 14322518091911766633,
+        	            	-  lo: (uint64) 13792079057083949308
+        	            	+  hi: (uint64) 15876911674341518336,
+        	            	+  lo: (uint64) 2514721967192701898
+        	            	  }
+        	Test:       	TestGetELFInfoInodeReuseSameMtime
+        	Messages:   	stale ELF info: got the FileID of the file that previously used this inode
+--- FAIL: TestGetELFInfoInodeReuseSameMtime (0.04s)
+=== RUN   TestGetELFInfoSameFileHits
+--- PASS: TestGetELFInfoSameFileHits (0.05s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/processmanager	0.095s
+FAIL

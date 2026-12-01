@@ -1,0 +1,369 @@
+diff --git a/interpreter/dotnet/pe.go b/interpreter/dotnet/pe.go
+index 246e45b0..a2a5dc1d 100644
+--- a/interpreter/dotnet/pe.go
++++ b/interpreter/dotnet/pe.go
+@@ -1317,11 +1317,12 @@ func (pi *peInfo) parse(r io.ReaderAt) error {
+ }
+ 
+ // peErrEntry caches a previously-observed open/parse error against the
+-// (dev,inode,mtime) of the mapping that produced it. mtime invalidation lets
+-// us retry once the broken file is replaced.
++// (dev,inode) and FileStamp of the mapping that produced it. Stamp
++// invalidation lets us retry once the broken file is replaced, also when the
++// replacement reuses the inode number and keeps the mtime.
+ type peErrEntry struct {
+-	err          error
+-	lastModified int64
++	err   error
++	stamp process.FileStamp
+ }
+ 
+ type peCache struct {
+@@ -1371,9 +1372,9 @@ func (pc *peCache) init() error {
+ 
+ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo {
+ 	odk := mapping.GetOnDiskFileIdentifier()
+-	lastModified := pr.GetMappingFileLastModified(mapping)
++	stamp := pr.GetMappingFileStamp(mapping)
+ 
+-	if e, ok := pc.peInfoErrCache.Get(odk); ok && e.lastModified == lastModified {
++	if e, ok := pc.peInfoErrCache.Get(odk); ok && e.stamp == stamp {
+ 		pc.peInfoErrCacheHit.Add(1)
+ 		return &peInfo{err: e.err}
+ 	}
+@@ -1381,7 +1382,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo
+ 	file, err := pr.OpenMappingFile(mapping)
+ 	if err != nil {
+ 		if !errors.Is(err, os.ErrNotExist) {
+-			pc.peInfoErrCache.Add(odk, peErrEntry{err, lastModified})
++			pc.peInfoErrCache.Add(odk, peErrEntry{err, stamp})
+ 		}
+ 		return &peInfo{err: err}
+ 	}
+@@ -1395,7 +1396,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo
+ 	var hdr [4096]byte
+ 	n, err := file.ReadAt(hdr[:], 0)
+ 	if err != nil && !errors.Is(err, io.EOF) {
+-		pc.peInfoErrCache.Add(odk, peErrEntry{err, lastModified})
++		pc.peInfoErrCache.Add(odk, peErrEntry{err, stamp})
+ 		return &peInfo{err: err}
+ 	}
+ 	key := peHashFromHeader(hdr[:n])
+@@ -1409,7 +1410,7 @@ func (pc *peCache) Get(pr process.Process, mapping *process.RawMapping) *peInfo
+ 	info := &peInfo{hash: key}
+ 	info.err = info.parse(file)
+ 	if info.err != nil {
+-		pc.peInfoErrCache.Add(odk, peErrEntry{info.err, lastModified})
++		pc.peInfoErrCache.Add(odk, peErrEntry{info.err, stamp})
+ 		return info
+ 	}
+ 
+diff --git a/process/coredump.go b/process/coredump.go
+index da50ce25..97df09f1 100644
+--- a/process/coredump.go
++++ b/process/coredump.go
+@@ -241,9 +241,9 @@ func (cd *CoredumpProcess) OpenMappingFile(_ *RawMapping) (ReadAtCloser, error)
+ 	return nil, ErrMappingFileUnavailable
+ }
+ 
+-// GetMappingFileLastModified implements the Process interface.
+-func (cd *CoredumpProcess) GetMappingFileLastModified(_ *RawMapping) int64 {
+-	return 0
++// GetMappingFileStamp implements the Process interface.
++func (cd *CoredumpProcess) GetMappingFileStamp(_ *RawMapping) FileStamp {
++	return FileStamp{}
+ }
+ 
+ // CalculateMappingFileID implements the Process interface.
+diff --git a/process/process.go b/process/process.go
+index e374a0f2..505c5c71 100644
+--- a/process/process.go
++++ b/process/process.go
+@@ -563,17 +563,21 @@ func (sp *systemProcess) OpenMappingFile(m *RawMapping) (ReadAtCloser, error) {
+ 	return sp.getMappingFile(m)
+ }
+ 
+-func (sp *systemProcess) GetMappingFileLastModified(m *RawMapping) int64 {
++func (sp *systemProcess) GetMappingFileStamp(m *RawMapping) FileStamp {
+ 	f, err := sp.getMappingFile(m)
+ 	if err != nil {
+-		return 0
++		return FileStamp{}
+ 	}
+ 	defer f.Close()
+ 	var st unix.Stat_t
+ 	if err := unix.Fstat(int(f.Fd()), &st); err == nil {
+-		return st.Mtim.Nano()
++		return FileStamp{
++			ModTime:    st.Mtim.Nano(),
++			ChangeTime: st.Ctim.Nano(),
++			Size:       st.Size,
++		}
+ 	}
+-	return 0
++	return FileStamp{}
+ }
+ 
+ // vdsoFileID caches the VDSO FileID. This assumes there is single instance of
+diff --git a/process/types.go b/process/types.go
+index 4a535c98..a5dd4938 100644
+--- a/process/types.go
++++ b/process/types.go
+@@ -76,6 +76,19 @@ func (m *RawMapping) IsVDSO() bool {
+ 	return m.Path == VdsoPathName
+ }
+ 
++// FileStamp identifies one version of the file behind a (device, inode) pair.
++// The pair alone only identifies a file while it exists: filesystems such as
++// ext4 hand a freed inode number to the next file they create, and tools that
++// preserve or fix modification times (cp -p, tar, rsync -t, SOURCE_DATE_EPOCH
++// builds, the Nix store) give the new file the old one's mtime. The change
++// time cannot be set from user space and is updated when the inode is created
++// and on every content or metadata change, so it tells such files apart.
++type FileStamp struct {
++	ModTime    int64 // st_mtim in nanoseconds
++	ChangeTime int64 // st_ctim in nanoseconds
++	Size       int64 // st_size
++}
++
+ func (m *RawMapping) GetOnDiskFileIdentifier() util.OnDiskFileIdentifier {
+ 	return util.OnDiskFileIdentifier{
+ 		DeviceID: m.Device,
+@@ -159,9 +172,10 @@ type Process interface {
+ 	// OpenMappingFile returns ReadAtCloser accessing the backing file of the mapping.
+ 	OpenMappingFile(*RawMapping) (ReadAtCloser, error)
+ 
+-	// GetMappingFileLastModifed returns the timestamp when the backing file was last modified
+-	// or zero if an error occurs or mapping file is not accessible via filesystem.
+-	GetMappingFileLastModified(*RawMapping) int64
++	// GetMappingFileStamp returns the FileStamp of the backing file, or the
++	// zero FileStamp if an error occurs or the mapping file is not accessible
++	// via the filesystem.
++	GetMappingFileStamp(*RawMapping) FileStamp
+ 
+ 	// CalculateMappingFileID calculates FileID of the backing file.
+ 	CalculateMappingFileID(*RawMapping) (libpf.FileID, error)
+diff --git a/processmanager/elfinfo_inode_reuse_test.go b/processmanager/elfinfo_inode_reuse_test.go
+new file mode 100644
+index 00000000..569891a4
+--- /dev/null
++++ b/processmanager/elfinfo_inode_reuse_test.go
+@@ -0,0 +1,148 @@
++package processmanager // import "go.opentelemetry.io/ebpf-profiler/processmanager"
++
++import (
++	"debug/elf"
++	"os"
++	"path/filepath"
++	"testing"
++
++	lru "github.com/elastic/go-freelru"
++	"github.com/stretchr/testify/require"
++
++	"go.opentelemetry.io/ebpf-profiler/libpf"
++	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
++	"go.opentelemetry.io/ebpf-profiler/process"
++	"go.opentelemetry.io/ebpf-profiler/util"
++)
++
++// inodeReuseProcess is a fake process whose single mapping is always reported
++// with the same device and inode (as /proc/PID/maps would after the inode was
++// reused), while the mapped file can be swapped for a different one. The
++// file's metadata is what fstat would return for the currently mapped file.
++type inodeReuseProcess struct {
++	testProcess
++	path  string // backing file currently mapped
++	mtime int64  // st_mtim, fixed by cp -p, tar, SOURCE_DATE_EPOCH, Nix
++	ctime int64  // st_ctim, set by the kernel when the inode is (re)created
++}
++
++func (p *inodeReuseProcess) OpenMappingFile(*process.RawMapping) (process.ReadAtCloser, error) {
++	return os.Open(p.path)
++}
++
++func (p *inodeReuseProcess) GetMappingFileStamp(*process.RawMapping) process.FileStamp {
++	st, err := os.Stat(p.path)
++	if err != nil {
++		return process.FileStamp{}
++	}
++	return process.FileStamp{ModTime: p.mtime, ChangeTime: p.ctime, Size: st.Size()}
++}
++
++func (p *inodeReuseProcess) CalculateMappingFileID(*process.RawMapping) (libpf.FileID, error) {
++	f, err := os.Open(p.path)
++	if err != nil {
++		return libpf.FileID{}, err
++	}
++	defer f.Close()
++	return libpf.FileIDFromExecutableReader(f)
++}
++
++func newELFInfoTestManager(t *testing.T) *ProcessManager {
++	t.Helper()
++	cache, err := lru.New[util.OnDiskFileIdentifier, elfInfo](16, util.OnDiskFileIdentifier.Hash32)
++	require.NoError(t, err)
++	return &ProcessManager{elfInfoCache: cache, exeReporter: executableReporterStub{}}
++}
++
++func elfInfoFor(pm *ProcessManager, pr *inodeReuseProcess, m *process.RawMapping) elfInfo {
++	elfRef := pfelf.NewReferenceWithOpenFunc(m.Path, pr, func() (*pfelf.File, error) {
++		f, err := pr.OpenMappingFile(m)
++		if err != nil {
++			return nil, err
++		}
++		return pfelf.NewFileOwned(f)
++	})
++	defer elfRef.Close()
++	return pm.getELFInfo(pr, m, elfRef)
++}
++
++func fileIDOf(t *testing.T, path string) libpf.FileID {
++	t.Helper()
++	f, err := os.Open(path)
++	require.NoError(t, err)
++	defer f.Close()
++	id, err := libpf.FileIDFromExecutableReader(f)
++	require.NoError(t, err)
++	return id
++}
++
++// writeVariants writes two different, valid ELF files derived from the test
++// binary: "a" is the binary with 64 extra trailing bytes, "b" has the same
++// size as "a" but different trailing bytes. Different content means different
++// FileIDs, so any FileID reported for "b" that equals "a"'s is stale.
++func writeVariants(t *testing.T) (a, b string) {
++	t.Helper()
++	exe, err := os.Executable()
++	require.NoError(t, err)
++	data, err := os.ReadFile(exe)
++	require.NoError(t, err)
++	dir := t.TempDir()
++	a = filepath.Join(dir, "a")
++	b = filepath.Join(dir, "b")
++	pad := make([]byte, 64)
++	require.NoError(t, os.WriteFile(a, append(append([]byte{}, data...), pad...), 0o755))
++	for i := range pad {
++		pad[i] = 0xff
++	}
++	require.NoError(t, os.WriteFile(b, append(append([]byte{}, data...), pad...), 0o755))
++	return a, b
++}
++
++// TestGetELFInfoInodeReuseSameMtime reproduces issue 122: the ELF info cache is
++// keyed by (device, inode) and validated only by mtime, so a different file
++// that gets the same inode number and the same mtime is served the previous
++// file's FileID, build IDs and address mapper.
++func TestGetELFInfoInodeReuseSameMtime(t *testing.T) {
++	a, b := writeVariants(t)
++	idA, idB := fileIDOf(t, a), fileIDOf(t, b)
++	require.NotEqual(t, idA, idB)
++
++	pm := newELFInfoTestManager(t)
++	m := &process.RawMapping{
++		Vaddr: 0x400000, Length: 0x1000, Flags: elf.PF_R | elf.PF_X,
++		Device: 0x700, Inode: 12, Path: "/srv/app/bin/server",
++	}
++	const fixedMtime = 1790000000 * 1e9
++	pr := &inodeReuseProcess{testProcess: testProcess{pid: 1}, path: a,
++		mtime: fixedMtime, ctime: 1}
++
++	infoA := elfInfoFor(pm, pr, m)
++	require.NoError(t, infoA.err)
++	require.Equal(t, idA, infoA.mappingFile.Value().FileID)
++
++	// The file is deleted and a different build lands on the same inode with
++	// the same mtime. The kernel gives the new inode a new ctime.
++	pr.path, pr.ctime = b, 2
++	infoB := elfInfoFor(pm, pr, m)
++	require.NoError(t, infoB.err)
++	require.Equal(t, idB, infoB.mappingFile.Value().FileID,
++		"stale ELF info: got the FileID of the file that previously used this inode")
++	require.Equal(t, uint64(2), pm.elfInfoCacheMiss.Load())
++}
++
++// TestGetELFInfoSameFileHits checks that an unchanged file is still served from
++// the cache, so the validation does not turn every lookup into a miss.
++func TestGetELFInfoSameFileHits(t *testing.T) {
++	a, _ := writeVariants(t)
++	pm := newELFInfoTestManager(t)
++	m := &process.RawMapping{
++		Vaddr: 0x400000, Length: 0x1000, Flags: elf.PF_R | elf.PF_X,
++		Device: 0x700, Inode: 12, Path: "/srv/app/bin/server",
++	}
++	pr := &inodeReuseProcess{testProcess: testProcess{pid: 1}, path: a, mtime: 5, ctime: 7}
++	for range 3 {
++		require.NoError(t, elfInfoFor(pm, pr, m).err)
++	}
++	require.Equal(t, uint64(1), pm.elfInfoCacheMiss.Load())
++	require.Equal(t, uint64(2), pm.elfInfoCacheHit.Load())
++}
+diff --git a/processmanager/processinfo.go b/processmanager/processinfo.go
+index 52fdc37a..5a76fae3 100644
+--- a/processmanager/processinfo.go
++++ b/processmanager/processinfo.go
+@@ -251,9 +251,11 @@ func (pm *ProcessManager) attachProbesForMapping(pr process.Process, m *process.
+ func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMapping,
+ 	elfRef *pfelf.Reference,
+ ) elfInfo {
++	// The (device, inode) key is reused once the file is deleted, so an entry
++	// is only valid for the same version of the file: see process.FileStamp.
+ 	key := mapping.GetOnDiskFileIdentifier()
+-	lastModified := pr.GetMappingFileLastModified(mapping)
+-	if info, ok := pm.elfInfoCache.Get(key); ok && info.lastModified == lastModified {
++	stamp := pr.GetMappingFileStamp(mapping)
++	if info, ok := pm.elfInfoCache.Get(key); ok && info.stamp == stamp {
+ 		// Cached data ok
+ 		pm.elfInfoCacheHit.Add(1)
+ 		return info
+@@ -263,7 +265,7 @@ func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMap
+ 	pm.elfInfoCacheMiss.Add(1)
+ 
+ 	info := elfInfo{
+-		lastModified: lastModified,
++		stamp: stamp,
+ 	}
+ 
+ 	var fileID libpf.FileID
+diff --git a/processmanager/processinfo_test.go b/processmanager/processinfo_test.go
+index 4cd9ee0c..16b46a7f 100644
+--- a/processmanager/processinfo_test.go
++++ b/processmanager/processinfo_test.go
+@@ -192,8 +192,8 @@ func (tp *testProcess) OpenMappingFile(*process.RawMapping) (process.ReadAtClose
+ 	return nil, errors.New("not implemented")
+ }
+ 
+-func (tp *testProcess) GetMappingFileLastModified(*process.RawMapping) int64 {
+-	return 0
++func (tp *testProcess) GetMappingFileStamp(*process.RawMapping) process.FileStamp {
++	return process.FileStamp{}
+ }
+ 
+ func (tp *testProcess) CalculateMappingFileID(*process.RawMapping) (libpf.FileID, error) {
+diff --git a/processmanager/types.go b/processmanager/types.go
+index 31d16eb9..290766ee 100644
+--- a/processmanager/types.go
++++ b/processmanager/types.go
+@@ -30,7 +30,7 @@ import (
+ // error. This avoids inspection of non-ELF or corrupted files again and again.
+ type elfInfo struct {
+ 	err           error
+-	lastModified  int64
++	stamp         process.FileStamp
+ 	mappingFile   libpf.FrameMappingFile
+ 	addressMapper pfelf.AddressMapper
+ }
+diff --git a/tools/coredump/new.go b/tools/coredump/new.go
+index 5f6c7e8f..a99b6c40 100644
+--- a/tools/coredump/new.go
++++ b/tools/coredump/new.go
+@@ -61,8 +61,8 @@ func newTrackedCoredump(corePath, filePrefix string) (*trackedCoredump, error) {
+ 	}, nil
+ }
+ 
+-func (tc *trackedCoredump) GetMappingFileLastModified(_ *process.RawMapping) int64 {
+-	return 0
++func (tc *trackedCoredump) GetMappingFileStamp(_ *process.RawMapping) process.FileStamp {
++	return process.FileStamp{}
+ }
+ 
+ func (tc *trackedCoredump) warnMissing(fileName string) {

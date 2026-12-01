@@ -1,0 +1,6 @@
+before:agent_elf_info_cache_hits 528
+before:agent_elf_info_cache_misses 99
+before:agent_go_symbolization_successes 519
+after:agent_elf_info_cache_hits 1142
+after:agent_elf_info_cache_misses 193
+after:agent_go_symbolization_successes 791

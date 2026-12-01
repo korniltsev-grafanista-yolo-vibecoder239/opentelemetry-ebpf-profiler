@@ -1,0 +1,59 @@
+== nix release 1 (service) pid 3311686 inode 25: 34 samples
+   real build ID: go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac
+   reported:      go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac fileid=5e6594af696260adb6c8c024f522b361 x34
+     10  native:0x8e2f < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+     10  native:0x8e24 < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+      4  native:0x8e44 < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+      2  native:0x8e0a < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+      2  kernel:irqentry_exit < kernel:sysvec_call_function < kernel:asm_sysvec_call_function
+         real binary: 
+   samples with error frames: 0
+== nix release 2 (service) pid 3316873 inode 28: 44 samples
+   real build ID: go= gnu=db10668187425a4829d24e3599b4eb929036a32b
+   reported:      go= gnu=db10668187425a4829d24e3599b4eb929036a32b fileid=66adb990f685ca789fd09d4ab0bf9ecf x44
+     14  native:0x5004 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+     14  native:0x500f < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+      6  kernel:irqentry_exit < kernel:sysvec_call_function_single < kernel:asm_sysvec_call_function_single
+         real binary: 
+      4  native:0x5024 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+      2  native:0x5013 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+   samples with error frames: 0
+== nix release 3 (service) pid 3323689 inode 25: 55 samples
+   real build ID: go= gnu=674e3dcc3fad45ad76111125254ebccf9d2134c9
+   reported:      go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac fileid=5e6594af696260adb6c8c024f522b361 x55  <-- STALE: identity of nix1
+     14  native:0x12f2 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+     14  native:0x12e4 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+     10  native:0x12f2 < abort-marker:err=4019
+         real binary: release3_inner   | as capp1: pad
+      5  kernel:irqentry_exit < kernel:sysvec_call_function_single < kernel:asm_sysvec_call_function_single
+         real binary:    | as capp1: 
+      2  native:0x12f6 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+   samples with error frames: 55
+== reload plugin v1 pid 3329655 inode 32 size 30296 r-x 7537e40eb000-7537e40ee000: 31 samples
+   real build ID: gnu=c4588415ab2a0367b2359440cc565ea37e7c42a6
+   reported:      gnu=c4588415ab2a0367b2359440cc565ea37e7c42a6 fileid=18cb64259c6f3b1ebced3729e64336f1 x31
+     11  leaf native:0x3f4f   as plugin1.so: plugin1_inner   as plugin2.so: v2pad59
+     11  leaf native:0x3f44   as plugin1.so: plugin1_inner   as plugin2.so: v2pad59
+      3  leaf native:0x3f64   as plugin1.so: plugin1_inner   as plugin2.so: v2pad59
+      1  leaf native:0x2834   as plugin1.so: ??   as plugin2.so: ??
+   samples with error frames: 0
+== reload plugin v2 pid 3329655 inode 32 size 30296 r-x 7537e40eb000-7537e40ee000: 32 samples
+   real build ID: gnu=bec082026bf6da0a82ebbee77d6d733f5380c151
+   reported:      gnu=c4588415ab2a0367b2359440cc565ea37e7c42a6 fileid=18cb64259c6f3b1ebced3729e64336f1 x32  <-- STALE: identity of plugin v1
+     12  leaf native:0x2952   as plugin1.so: v1pad2   as plugin2.so: plugin2_inner
+     11  leaf native:0x2944   as plugin1.so: v1pad1   as plugin2.so: plugin2_inner
+      4  leaf native:0x2969   as plugin1.so: v1pad2   as plugin2.so: plugin2_inner
+      2  leaf native:0x296c   as plugin1.so: v1pad2   as plugin2.so: plugin2_inner
+   samples with error frames: 32
+STALE processes: 2

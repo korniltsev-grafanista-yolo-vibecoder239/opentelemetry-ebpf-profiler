@@ -1,0 +1,31 @@
+Side observation from the first e2e attempt (2026-12-01 15:12-15:16 UTC, no canary).
+
+Release 1 of the Go service ran from inode 17 of the private ext4 image, exited at
+15:12:33 and was unlinked. Release 3 was extracted at 15:12:43, but got a fresh
+inode (19) instead of 17. At 15:14 the system-wide race-hunt profiler on the box
+(PID 2975517, a build of the same 36fadc88 code) still had every Go release
+mapped in full, read-only shared, so inodes 17 and 18 stayed allocated:
+
+  $ sudo grep " 07:02 " /proc/2975517/maps
+  7f081c200000-7f081c443000 r--s 00000000 07:02 19   /srv/app/bin/app
+  7f081d200000-7f081d453000 r--s 00000000 07:02 18   /srv/app/bin/app (deleted)
+  7f081de00000-7f081e064000 r--s 00000000 07:02 17   /srv/app/bin/app (deleted)
+
+The umount at the end of that run failed with "target is busy" for the same
+reason; the loop device detached on its own once the profiler unloaded the
+executables (ExecutableUnloadDelay, 5 min, checked every 5 min).
+
+These are the gopclntab mappings that interpreter/go keeps through
+pfelf.File.Take() for the first file seen with a FileID, for as long as the
+FileID's executable info is loaded. Consequence for issue 122: for Go
+binaries the profiler itself prevents reuse of the inode while the old
+release's exec info is loaded, unless another file with the same content (a
+canary, a second replica, a second container from the same image) was seen
+first. That is why deploy.sh starts a canary in the "go" scenario. Native
+binaries are not mapped after extraction, so their inodes are freed and reused
+right away (scenarios "c" and "nix").
+
+At 15:26 the race-hunt profiler still mapped the canary file from a run that
+ended at 15:19 (07:08 inode 23), because later runs kept using the same
+FileID: the pinned file is whichever was seen first, even on a filesystem that
+has been unmounted (lazily) since.

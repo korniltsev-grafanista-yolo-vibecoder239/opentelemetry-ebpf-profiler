@@ -1,0 +1,10 @@
+base BenchmarkGetELFInfoHit 	  144402	      8033 ns/op	     296 B/op	       6 allocs/op
+fix BenchmarkGetELFInfoHit 	  153264	      7959 ns/op	     296 B/op	       6 allocs/op
+base BenchmarkGetELFInfoHit 	  150794	      7925 ns/op	     296 B/op	       6 allocs/op
+fix BenchmarkGetELFInfoHit 	  149133	      7796 ns/op	     296 B/op	       6 allocs/op
+base BenchmarkGetELFInfoHit 	  150283	      7794 ns/op	     296 B/op	       6 allocs/op
+fix BenchmarkGetELFInfoHit 	  154759	      7722 ns/op	     296 B/op	       6 allocs/op
+base BenchmarkGetELFInfoHit 	  152100	      8026 ns/op	     296 B/op	       6 allocs/op
+fix BenchmarkGetELFInfoHit 	  151718	      7953 ns/op	     296 B/op	       6 allocs/op
+base BenchmarkGetELFInfoHit 	  150943	      8050 ns/op	     296 B/op	       6 allocs/op
+fix BenchmarkGetELFInfoHit 	  149670	      7980 ns/op	     296 B/op	       6 allocs/op

@@ -1,0 +1,79 @@
+== go release 1 (canary) pid 3230481 inode 23: 15 samples
+   real build ID: go=WLY/5syEflnVDz2wAmKWg5r8 gnu=9accb4ee2b9f30c132845d5ef3cf188c806e2387
+   reported:      go=WLY/5syEflnVDz2wAmKWg5r8 gnu=9accb4ee2b9f30c132845d5ef3cf188c806e2387 fileid=2b6324dc9f426fc56617eb6dc9d88b3a x15
+      7  go:main.release1Inner < go:main.main < go:runtime.main
+      4  native:0xa09 < go:time.now < go:time.runtimeNow
+      2  go:time.now < go:time.runtimeNow < go:time.Now
+      1  native:0xa42 < go:time.now < go:time.runtimeNow
+      1  go:time.now < go:time.Now < go:main.release1Hot
+   samples with error frames: 0
+== go release 1 (service) pid 3233925 inode 26: 84 samples
+   real build ID: go=WLY/5syEflnVDz2wAmKWg5r8 gnu=9accb4ee2b9f30c132845d5ef3cf188c806e2387
+   reported:      go=WLY/5syEflnVDz2wAmKWg5r8 gnu=9accb4ee2b9f30c132845d5ef3cf188c806e2387 fileid=2b6324dc9f426fc56617eb6dc9d88b3a x84
+     29  go:main.release1Inner < go:main.main < go:runtime.main
+     20  native:0xa09 < go:time.now < go:time.runtimeNow
+      8  native:0xa42 < go:time.now < go:time.runtimeNow
+      4  go:main.release1Hot < go:main.main < go:runtime.main
+      3  go:time.now < go:time.runtimeNow < go:time.Now
+   samples with error frames: 1
+== go release 2 (service) pid 3241249 inode 27: 74 samples
+   real build ID: go=EaQ/da64vOW1-w4ZoajCmKnB gnu=9c15e575f31e963ddaf9b5a4db53f0c3bb0cc91e
+   reported:      go=EaQ/da64vOW1-w4ZoajCmKnB gnu=9c15e575f31e963ddaf9b5a4db53f0c3bb0cc91e fileid=e38ea87e3ae2ee7a5b1a87936e396ec1 x74
+     29  go:main.release2Inner < go:main.main < go:runtime.main
+     24  native:0xa09 < go:time.now < go:time.runtimeNow
+      3  native:0x9c5 < go:time.now < go:time.runtimeNow
+      2  native:0xa17 < go:time.now < go:time.runtimeNow
+      2  go:time.Time.Before < go:main.main < go:runtime.main
+   samples with error frames: 0
+== go release 3 (service) pid 3250374 inode 26: 96 samples
+   real build ID: go=lsy/8Ga4JzPUB5JbpP_5RKRa gnu=dfae35a7bc06bc90a9e5009cd28566151800779d
+   reported:      go=WLY/5syEflnVDz2wAmKWg5r8 gnu=9accb4ee2b9f30c132845d5ef3cf188c806e2387 fileid=2b6324dc9f426fc56617eb6dc9d88b3a x95  <-- STALE: identity of go1
+     37  go:main.r1pad1 < go:main.r1pad3 < go:runtime.main
+     23  native:0xa09 < go:time.now < go:time.runtimeNow
+      4  native:0xa31 < go:time.now < go:time.runtimeNow
+      4  native:0xa42 < go:time.now < go:time.runtimeNow
+      3  go:time.Time.Before < go:main.r1pad3 < go:runtime.main
+   samples with error frames: 1
+== c release 1 (service) pid 3256534 inode 30: 32 samples
+   real build ID: go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac
+   reported:      go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac fileid=5e6594af696260adb6c8c024f522b361 x32
+     11  native:0x8e2f < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+     11  native:0x8e24 < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+      2  native:0x10c0 < native:0x8e99 < native:0x114a
+         real binary: ?? < release1_hot < main
+      1  native:0x8e0a < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+      1  native:0x8dd0 < native:0x8e8f < native:0x114a
+         real binary: release1_inner < release1_hot < main
+   samples with error frames: 0
+== c release 2 (service) pid 3262637 inode 31: 35 samples
+   real build ID: go= gnu=db10668187425a4829d24e3599b4eb929036a32b
+   reported:      go= gnu=db10668187425a4829d24e3599b4eb929036a32b fileid=66adb990f685ca789fd09d4ab0bf9ecf x35
+     14  native:0x500f < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+     14  native:0x5004 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+      2  native:0x5018 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+      1  native:0x4fc4 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+      1  native:0x5024 < native:0x506f < native:0x114a
+         real binary: release2_inner < release2_hot < main
+   samples with error frames: 0
+== c release 3 (service) pid 3274036 inode 30: 43 samples
+   real build ID: go= gnu=674e3dcc3fad45ad76111125254ebccf9d2134c9
+   reported:      go= gnu=e0ba453122102c9c808841a01a4132ce48da31ac fileid=5e6594af696260adb6c8c024f522b361 x43  <-- STALE: identity of c1
+     12  native:0x12f2 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+     12  native:0x12e4 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+      4  native:0x1309 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+      4  native:0x12f6 < abort-marker:err=4011
+         real binary: release3_inner   | as capp1: pad
+      2  kernel:e1000_xmit_frame < kernel:xmit_one.constprop.0 < kernel:dev_hard_start_xmit
+         real binary:    | as capp1: 
+   samples with error frames: 43
+STALE processes: 2
