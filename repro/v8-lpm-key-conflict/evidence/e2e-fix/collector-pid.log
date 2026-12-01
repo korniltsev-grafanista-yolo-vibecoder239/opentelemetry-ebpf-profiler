@@ -1,0 +1,28 @@
+2026-12-01T17:29:51.276Z	debug	=> PID: 747571 TID: 747571
+2026-12-01T17:29:51.277Z	debug	= PID: 747571
+2026-12-01T17:29:51.419Z	debug	Loading symbol addresses into eBPF map for PID 747571 type 8
+2026-12-01T17:29:51.419Z	debug	Attached to V8 12.4.254 interpreter in PID 747571
+2026-12-01T17:29:51.425Z	debug	Added 27 mappings, removed 0 mappings for PID 747571 with 1 interpreters
+2026-12-01T17:29:51.425Z	debug	+ PID: 747571
+2026-12-01T17:29:51.430Z	debug	=> PID: 747571 TID: 747580
+2026-12-01T17:29:51.431Z	debug	= PID: 747571
+2026-12-01T17:29:51.431Z	debug	Enabling V8 for 0x70098b430000/0x6000
+2026-12-01T17:29:51.431Z	debug	Added 1 mappings, removed 0 mappings for PID 747571 with 1 interpreters
+2026-12-01T17:30:27.121Z	debug	=> PID: 747571 TID: 747580
+2026-12-01T17:30:27.121Z	debug	= PID: 747571
+2026-12-01T17:30:27.122Z	debug	Delete V8 prefix lpm.Prefix{Key:0x70098b434000, Length:0x33}
+2026-12-01T17:30:27.122Z	debug	Delete V8 prefix lpm.Prefix{Key:0x70098b430000, Length:0x32}
+2026-12-01T17:30:27.122Z	debug	Disabling V8 for 0x70098b430000/0x6000
+2026-12-01T17:30:27.122Z	debug	Added 2 mappings, removed 0 mappings for PID 747571 with 1 interpreters
+2026-12-01T17:31:00.008Z	debug	=> PID: 747571 TID: 747580
+2026-12-01T17:31:00.008Z	debug	= PID: 747571
+2026-12-01T17:31:03.945Z	debug	=> PID: 747571 TID: 747580
+2026-12-01T17:31:03.946Z	debug	= PID: 747571
+2026-12-01T17:31:03.946Z	debug	Enabling V8 for 0x70098b430000/0x6000
+2026-12-01T17:31:03.946Z	debug	Added 1 mappings, removed 1 mappings for PID 747571 with 1 interpreters
+2026-12-01T17:31:15.741Z	debug	=> PID: 747571 TID: 747571
+2026-12-01T17:31:15.741Z	debug	= PID: 747571
+2026-12-01T17:31:15.741Z	debug	- PID: 747571
+2026-12-01T17:31:15.741Z	debug	Removing symbol addresses from eBPF map for PID 747571 type 8
+2026-12-01T17:31:16.457Z	debug	PID 747571 deleted
+2026-12-01T17:31:16.457Z	debug	PID 747571 exit latency 716 ms

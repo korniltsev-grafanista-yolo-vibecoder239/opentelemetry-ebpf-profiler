@@ -800,7 +800,26 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 			log.Debugf("Failed to update anonymous mapping interest for PID %d: %v", pid, err)
 		}
 	}
+	interpreters := pm.interpreters[pid]
 	pm.mu.Unlock()
+
+	// Synchronize all interpreters with updated mappings. This must run after the
+	// native removals and before the native additions: interpreters such as V8,
+	// BEAM and LuaJIT delete the pid_page_to_mapping_info prefixes of anonymous
+	// mappings that are gone. When such a range was reused by a file-backed
+	// mapping, its native prefixes can be identical, so deleting them after the
+	// native code inserted its own entries would remove the native entries.
+	for _, instance := range interpreters {
+		err := instance.SynchronizeMappings(pm.ebpf, pm.exeReporter, pr, interpreterMappings.mappings())
+		if err != nil {
+			if alive, _ := isPIDLive(pid); alive {
+				log.Debugf("Failed to handle new anonymous mapping for PID %d: %v", pid, err)
+			} else {
+				log.Debugf("Failed to handle new anonymous mapping for PID %d: process exited",
+					pid)
+			}
+		}
+	}
 
 	// Add new mappings
 	numChanges = 0
@@ -834,21 +853,7 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 		}
 		info.processContext = newProcessContextInfo
 	}
-	interpreters := pm.interpreters[pid]
 	pm.mu.Unlock()
-
-	// Synchronize all interpreters with updated mappings
-	for _, instance := range interpreters {
-		err := instance.SynchronizeMappings(pm.ebpf, pm.exeReporter, pr, interpreterMappings.mappings())
-		if err != nil {
-			if alive, _ := isPIDLive(pid); alive {
-				log.Debugf("Failed to handle new anonymous mapping for PID %d: %v", pid, err)
-			} else {
-				log.Debugf("Failed to handle new anonymous mapping for PID %d: process exited",
-					pid)
-			}
-		}
-	}
 
 	if len(mpAdd) > 0 || len(mpRemove) > 0 || len(interpreters) > 0 {
 		log.Debugf("Added %v mappings, removed %v mappings for PID %v with %d interpreters",

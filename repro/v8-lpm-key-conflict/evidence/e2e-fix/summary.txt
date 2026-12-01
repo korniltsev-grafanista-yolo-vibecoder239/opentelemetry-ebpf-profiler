@@ -1,0 +1,36 @@
+flip thread tid 747580 of pid 747571
+A1: 16 samples
+    11 abort-marker:err=5001 (depth 1)
+     3 kernel:irqentry_exit (depth 4)
+     1 abort-marker:err=4012 (depth 1)
+     1 kernel:__pi_memset (depth 13)
+B-stale: 15 samples
+     7 abort-marker:err=5001 (depth 1)
+     2 kernel:irqentry_exit (depth 4)
+     2 libfliptrig.so (depth 4)
+     1 kernel:path_lookupat (depth 12)
+     1 kernel:_raw_spin_unlock_irqrestore (depth 17)
+     1 abort-marker:err=4012 (depth 1)
+     1 libflipT.so (depth 4)
+B: 48 samples
+    37 libflipT.so (depth 4)
+     6 kernel:irqentry_exit (depth 7)
+     2 libfliptrig.so (depth 4)
+     1 kernel:map_id_range_down (depth 12)
+     1 kernel:_raw_spin_unlock_irqrestore (depth 16)
+     1 abort-marker:err=4012 (depth 1)
+A2: 11 samples
+     6 abort-marker:err=5000 (depth 1)
+     2 libfliptrig.so (depth 4)
+     1 abort-marker:err=4012 (depth 1)
+     1 kernel:hrtimer_nanosleep (depth 14)
+     1 kernel:irqentry_exit (depth 4)
+map snapshots (page, prefix bits, file_id, prog, bias):
+  A1       pid entries  181 region [['0x70098b430000', 50, '0x0', 7, '0x0'], ['0x70098b434000', 51, '0x0', 7, '0x0']]
+  B0       pid entries  181 region [['0x70098b430000', 50, '0x0', 7, '0x0'], ['0x70098b434000', 51, '0x0', 7, '0x0']]
+  B0-late  pid entries  181 region [['0x70098b430000', 50, '0x0', 7, '0x0'], ['0x70098b434000', 51, '0x0', 7, '0x0']]
+  B1       pid entries  183 region [['0x70098b430000', 50, '0xa161239c252444c1', 1, '0x70098b42f000'], ['0x70098b434000', 51, '0xa161239c252444c1', 1, '0x70098b42f000']]
+  B2       pid entries  183 region [['0x70098b430000', 50, '0xa161239c252444c1', 1, '0x70098b42f000'], ['0x70098b434000', 51, '0xa161239c252444c1', 1, '0x70098b42f000']]
+  B3       pid entries  185 region [['0x70098b430000', 50, '0xa161239c252444c1', 1, '0x70098b42f000'], ['0x70098b434000', 51, '0xa161239c252444c1', 1, '0x70098b42f000']]
+  A2       pid entries  186 region [['0x70098b430000', 50, '0x0', 7, '0x0'], ['0x70098b434000', 51, '0x0', 7, '0x0']]
+  exit     pid entries    0 region []

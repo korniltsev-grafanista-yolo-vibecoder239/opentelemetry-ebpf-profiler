@@ -1,0 +1,81 @@
+=== RUN   TestLPMOwnerConflictAnonToFile
+    lpm_owner_conflict_test.go:347: sync 1 (anon r-x):
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:347:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:354: sync 2 (same range now file r-x):
+    lpm_owner_conflict_test.go:354:   interp delete(owner=interp) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:354:   interp delete(owner=interp) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:354:   interp delete(owner=interp) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:354:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:354:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:354:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:356: after sync 2: lookup(0x7f2000000123) = {owner:native prog:1 fileID:6779673482285553085 bias:139775415668736} found=true
+    lpm_owner_conflict_test.go:362: sync 3 (unchanged):
+    lpm_owner_conflict_test.go:371:   exit: native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:371:   exit: native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:371:   exit: native delete         0x7f2000012000/52
+--- PASS: TestLPMOwnerConflictAnonToFile (0.08s)
+=== RUN   TestLPMOwnerConflictFileToAnon
+    lpm_owner_conflict_test.go:392: sync 1 (file r-x):
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:392:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:398: sync 2 (same range now anon r-x):
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:398:   native delete         0x7f2000012000/52
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:398:   interp insert         0x7f2000012000/52
+--- PASS: TestLPMOwnerConflictFileToAnon (0.07s)
+=== RUN   TestLPMOwnerConflictAnonFileAnon
+    lpm_owner_conflict_test.go:421: cycle 0 anon:
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 0 file:
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:421: cycle 1 anon:
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000012000/52
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 1 file:
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:421: cycle 2 anon:
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   native delete         0x7f2000012000/52
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:421:   interp insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:422: cycle 2 file:
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   interp delete(owner=interp) 0x7f2000012000/52
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:422:   native insert         0x7f2000012000/52
+    lpm_owner_conflict_test.go:424: final anon:
+    lpm_owner_conflict_test.go:424:   native delete         0x7f2000000000/48
+    lpm_owner_conflict_test.go:424:   native delete         0x7f2000010000/51
+    lpm_owner_conflict_test.go:424:   native delete         0x7f2000012000/52
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000000000/48
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000010000/51
+    lpm_owner_conflict_test.go:424:   interp insert         0x7f2000012000/52
+--- PASS: TestLPMOwnerConflictAnonFileAnon (0.07s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager	0.225s
