@@ -1,6 +1,6 @@
 # Issue 131 reproducer: BEAM loader panics on a zero-size version symbol
 
-See FINDINGS.md for the analysis. Everything here runs offline: nothing loads
+See FINDINGS.md for the analysis, the audit of the other loaders and the fix. Everything here runs offline: nothing loads
 eBPF programs and nothing executes a file named beam.smp, so profilers running
 system-wide on the same host are not affected.
 
