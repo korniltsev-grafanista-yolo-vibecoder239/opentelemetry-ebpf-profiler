@@ -1,0 +1,48 @@
+=== RUN   TestInterpreterOffsetsMapCapacity
+    interpoffsets_integration_test.go:74: interpreter_offsets in the eBPF blob: type Hash, max_entries 32
+    interpoffsets_integration_test.go:91: interpreter file #33: failed to place interpreter range in map: update: key too big for map: argument list too long
+--- PASS: TestInterpreterOffsetsMapCapacity (0.01s)
+=== RUN   TestInterpreterOffsetsRealPython
+    interpoffsets_integration_test.go:170: interpreter_offsets in the eBPF blob: type Hash, max_entries 32
+    interpoffsets_integration_test.go:201: python file #1 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #2 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #3 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #4 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #5 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #6 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #7 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #8 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #9 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #10 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #11 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #12 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #13 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #14 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #15 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #16 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #17 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #18 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #19 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #20 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #21 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #22 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #23 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #24 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #25 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #26 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #27 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #28 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #29 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #30 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #31 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #32 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #33 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #34 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #35 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #36 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #37 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #38 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #39 loaded, interpreter_offsets entries after unload: 0
+    interpoffsets_integration_test.go:201: python file #40 loaded, interpreter_offsets entries after unload: 0
+--- PASS: TestInterpreterOffsetsRealPython (1.16s)
+PASS

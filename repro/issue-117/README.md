@@ -22,7 +22,8 @@ Layout
   after every phase. `e2e/analyze.py OUTDIR` prints the table.
 - `e2e/containers.sh`: live count. Runs one short interpreter workload in each
   image of `images/images.txt` (pinned to CPU 14) under a real profiler and
-  matches the map keys to the image files.
+  matches the map keys to the image files. `e2e/analyze_live.py OUTDIR`
+  prints entries, samples and interpreter frames per image.
 - `images/survey.sh`: pulls the images (via mirror.gcr.io), copies out every
   file an interpreter loader might match and runs `tools/interpcount`, which
   runs all profiler interpreter loaders on each file and reports which ones
@@ -31,7 +32,9 @@ Layout
 - `e2e/sink`: minimal OTLP profiles receiver that prints one JSON line per
   sample (copied from the issue 115 reproducer).
 - `evidence/`: trimmed outputs. `before/` is upstream main 36fadc88, `after/`
-  is with the fix commit.
+  is with the fix commit, `pyroscope_alloy/` the unit tests on 01c49966
+  before and after applying the fix (and the ported patch), `survey/` the
+  offline image survey, `live/` the live container count (fixed profiler).
 - `scratch/` (git-ignored): binaries, copied files and full run outputs.
 
 Running
@@ -64,6 +67,7 @@ python3 repro/issue-117/e2e/analyze.py $S/e2e
 # Image survey and live count (CPU 14, ports 48173/48174).
 repro/issue-117/images/survey.sh $S/survey
 repro/issue-117/e2e/containers.sh $S/live $S/bin/otelcol $S/survey
+python3 repro/issue-117/e2e/analyze_live.py $S/live
 ```
 
 The e2e scripts kill only the processes they started and remove their BPF

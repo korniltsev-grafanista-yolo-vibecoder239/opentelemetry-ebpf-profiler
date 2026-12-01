@@ -1,0 +1,3 @@
+136992: hash  name interpreter_off  flags 0x0
+	key 8B  value 40B  max_entries 256  memlock 42880B
+	btf_id 142474

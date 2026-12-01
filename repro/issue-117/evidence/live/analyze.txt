@@ -1,0 +1,31 @@
+image                 map samples interp  frame types
+python:3.9-slim         2     124    121  cpython
+python:3.10-slim        3     111    108  cpython
+python:3.11-slim        4     179    176  cpython
+python:3.12-slim        5     188    187  cpython
+python:3.13-slim        6     192    189  cpython
+python:3.14-slim        7     191    189  cpython
+python:3.12             8     188    184  cpython
+python:3.12-alpine     10      81      0  
+python:3.13-alpine     11     118      1  go
+node:18-slim           12      93     85  v8js
+node:20-slim           13      82     72  v8js
+node:22-slim           14      79     63  v8js
+node:24-slim           15      78     58  v8js
+node:20-alpine         16     104     48  v8js
+node:22-alpine         17      98     46  v8js
+ruby:3.1-slim          18     242     93  ruby
+ruby:3.2-slim          19     214      1  go
+ruby:3.3-slim          20     195    133  go,ruby
+ruby:3.4-slim          21     203    135  ruby
+ruby:3.3-alpine        22     206      0  
+php:8.1-cli            23      75     69  go,php
+php:8.2-cli            24      60     58  php
+php:8.3-cli            25      73     67  php
+php:8.4-cli            26      57     52  go,php
+php:8.3-fpm            28       0      0  
+php:8.3-apache         30       0      0  
+php:8.3-cli-alpine     31      76     36  go,php
+perl:5.36-slim         32     128    127  go,perl
+perl:5.38-slim         33     141    139  perl
+perl:5.40-slim         34     134    131  go,perl

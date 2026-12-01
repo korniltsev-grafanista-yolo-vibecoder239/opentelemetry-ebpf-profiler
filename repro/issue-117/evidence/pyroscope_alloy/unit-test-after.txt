@@ -1,0 +1,9 @@
+=== RUN   TestInterpreterOffsetsReleasedOnUnload
+--- PASS: TestInterpreterOffsetsReleasedOnUnload (0.00s)
+=== RUN   TestInterpreterOffsetsKeptWhileInUse
+--- PASS: TestInterpreterOffsetsKeptWhileInUse (0.00s)
+=== RUN   TestInterpreterOffsetsConcurrentLimit
+time=2026-12-01T12:14:30.557Z level=WARN msg="Failed to load /image32/usr/bin/python3 (0x0000000000001020): failed to place interpreter range in map: update: key too big for map: argument list too long"
+--- PASS: TestInterpreterOffsetsConcurrentLimit (0.00s)
+PASS
+ok  	go.opentelemetry.io/ebpf-profiler/processmanager/execinfomanager	0.007s

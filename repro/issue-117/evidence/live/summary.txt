@@ -1,0 +1,3 @@
+map entries at start: 1
+map entries at end: 34
+entries matching image files: 32

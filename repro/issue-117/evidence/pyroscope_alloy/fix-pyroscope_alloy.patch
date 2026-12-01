@@ -1,0 +1,115 @@
+diff --git a/processmanager/ebpf/ebpf.go b/processmanager/ebpf/ebpf.go
+index 3dab05b9..62dcaca6 100644
+--- a/processmanager/ebpf/ebpf.go
++++ b/processmanager/ebpf/ebpf.go
+@@ -147,6 +147,16 @@ func (impl *ebpfMapsImpl) UpdateInterpreterOffsets(ebpfProgIndex uint16, fileID
+ 	return nil
+ }
+ 
++// DeleteInterpreterOffsets removes the entry for fileID from the eBPF map interpreterOffsets.
++func (impl *ebpfMapsImpl) DeleteInterpreterOffsets(fileID host.FileID) error {
++	key := uint64(fileID)
++	if err := impl.InterpreterOffsets.Delete(unsafe.Pointer(&key)); err != nil &&
++		!errors.Is(err, cebpf.ErrKeyNotExist) {
++		return fmt.Errorf("failed to remove interpreter range from map: %v", err)
++	}
++	return nil
++}
++
+ // getInterpreterTypeMap returns the eBPF map for the given typ
+ // or an error if typ is not supported.
+ func (impl *ebpfMapsImpl) getInterpreterTypeMap(typ libpf.InterpreterType) (*cebpf.Map, error) {
+diff --git a/processmanager/ebpfapi/ebpf.go b/processmanager/ebpfapi/ebpf.go
+index aa244f72..54160314 100644
+--- a/processmanager/ebpfapi/ebpf.go
++++ b/processmanager/ebpfapi/ebpf.go
+@@ -21,6 +21,10 @@ type EbpfHandler interface {
+ 	// Embed interpreter.EbpfHandler as subset of this interface.
+ 	interpreter.EbpfHandler
+ 
++	// DeleteInterpreterOffsets removes the entry for fileID from the eBPF map
++	// interpreter_offsets. A missing entry is not an error.
++	DeleteInterpreterOffsets(fileID host.FileID) error
++
+ 	// RemoveReportedPID removes a PID from the reported_pids eBPF map.
+ 	RemoveReportedPID(pid libpf.PID)
+ 
+diff --git a/processmanager/execinfomanager/manager.go b/processmanager/execinfomanager/manager.go
+index 17d2813d..fcc3d69e 100644
+--- a/processmanager/execinfomanager/manager.go
++++ b/processmanager/execinfomanager/manager.go
+@@ -253,6 +253,13 @@ func (mgr *ExecutableInfoManager) CleanupUnused(age time.Duration) error {
+ 
+ 		if info.Data != nil {
+ 			info.Data.Unload(state.ebpf)
++			// The interpreter loaders register the interpreter loop of the
++			// file in interpreter_offsets when the file is loaded. Remove it
++			// again, otherwise the map fills up over time.
++			if err := state.ebpf.DeleteInterpreterOffsets(fileID); err != nil {
++				log.Warnf("Failed to remove interpreter offsets of fileID 0x%x: %v",
++					fileID, err)
++			}
+ 		}
+ 
+ 		delete(state.executables, fileID)
+@@ -295,6 +302,7 @@ type executableInfoManagerState struct {
+ 	//
+ 	// - stack_delta_page_to_info
+ 	// - exe_id_to_%d_stack_deltas
++	// - interpreter_offsets (entries are added by the interpreter loaders)
+ 	executables map[host.FileID]*entry
+ 
+ 	// unusedExecutables is an additional mapping from file ID to the time when their reference
+diff --git a/processmanager/processinfo_test.go b/processmanager/processinfo_test.go
+index 4cd9ee0c..a34f96fe 100644
+--- a/processmanager/processinfo_test.go
++++ b/processmanager/processinfo_test.go
+@@ -79,6 +79,10 @@ func (h *testEbpfHandler) UpdateInterpreterOffsets(uint16, host.FileID, []util.R
+ 	return nil
+ }
+ 
++func (h *testEbpfHandler) DeleteInterpreterOffsets(host.FileID) error {
++	return nil
++}
++
+ func (h *testEbpfHandler) UpdateProcData(libpf.InterpreterType, libpf.PID, unsafe.Pointer) error {
+ 	return nil
+ }
+diff --git a/tools/coredump/ebpfmaps.go b/tools/coredump/ebpfmaps.go
+index aa055191..8045d083 100644
+--- a/tools/coredump/ebpfmaps.go
++++ b/tools/coredump/ebpfmaps.go
+@@ -53,6 +53,11 @@ func (emc *ebpfMapsCoredump) UpdateInterpreterOffsets(ebpfProgIndex uint16,
+ 	return nil
+ }
+ 
++func (emc *ebpfMapsCoredump) DeleteInterpreterOffsets(fileID host.FileID) error {
++	emc.ctx.delMap(unsafe.Pointer(&C.interpreter_offsets), C.u64(fileID))
++	return nil
++}
++
+ func (emc *ebpfMapsCoredump) UpdateProcData(t libpf.InterpreterType, pid libpf.PID,
+ 	ptr unsafe.Pointer) error {
+ 	switch t {
+diff --git a/tracer/tracer.go b/tracer/tracer.go
+index fa9f15ea..a5adf764 100644
+--- a/tracer/tracer.go
++++ b/tracer/tracer.go
+@@ -705,12 +705,17 @@ func loadAllMaps(coll *cebpf.CollectionSpec, cfg *Config,
+ 		pidPageMappingInfoSize   = 20
+ 		stackDeltaPageToInfoSize = 16
+ 		exeIDToStackDeltasSize   = 16
++		// Distinct interpreter files (Python, Perl, PHP, Ruby, V8 builds) in use,
++		// or unused for less than ExecutableUnloadDelay, at the same time.
++		interpreterOffsetsSize = 8
+ 	)
+ 
+ 	adaption["pid_page_to_mapping_info"] = 1 << uint32(pidPageMappingInfoSize+cfg.MapScaleFactor)
+ 
+ 	adaption["stack_delta_page_to_info"] = 1 << uint32(stackDeltaPageToInfoSize+cfg.MapScaleFactor)
+ 
++	adaption["interpreter_offsets"] = 1 << uint32(interpreterOffsetsSize+cfg.MapScaleFactor)
++
+ 	// Allow for 1s of 'burst' trace data (sizing by Trace length worst-case)
+ 	// TODO: Base this on present CPUs instead, as runtime.NumCPU is fixed for the lifetime
+ 	// of the process?
