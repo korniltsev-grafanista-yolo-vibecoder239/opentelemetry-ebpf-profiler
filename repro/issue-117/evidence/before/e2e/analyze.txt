@@ -1,0 +1,56 @@
+interpreter_offsets entries at start: 1
+phase run        pid  map samples interp  burn  load-failure-logged
+A     py01    869669    3     201    199   199  no
+A     py02    872574    4     219    218   218  no
+A     py03    875509    5     219    218   218  no
+A     py04    878452    6     189    187   187  no
+A     py05    880851    7     232    231   231  no
+A     py06    883709    8     213    211   211  no
+A     py07    887257    9     196    195   195  no
+A     py08    890134   10     205    203   203  no
+A     py09    892396   11     210    209   209  no
+A     py10    895581   12     209    207   206  no
+A     py11    898413   13     220    218   218  no
+A     py12    900976   14     203    202   202  no
+A     py13    903341   15     218    217   217  no
+A     py14    906124   16     185    184   184  no
+A     py15    908562   17     217    215   215  no
+A     py16    910863   18     218    217   217  no
+A     py17    912877   19     209    207   207  no
+A     py18    916388   20     201    200   199  no
+A     py19    919169   21     219    218   218  no
+A     py20    922386   22     220    219   219  no
+A     py21    925199   23     206    205   205  no
+A     py22    928159   24      75     74    74  no
+A     py23    930668   25     216    216   216  no
+A     py24    933166   26     211    211   211  no
+A     py25    935502   27     224    223   223  no
+A     py26    938112   28     228    227   227  no
+A     py27    940612   29     215    213   213  no
+A     py28    944645   30     219    218   218  no
+A     py29    948189   31     208    206   206  no
+A     py30    950761   32     221    220   220  no
+A     py31    953220   32     218      0     0  yes
+A     py32    956068   32     207      0     0  yes
+A     py33    959144   32     225      0     0  yes
+A     py34    962079   32     238      0     0  yes
+A     py35    965128   32     202      0     0  yes
+A     py36    969876   32     228      0     0  yes
+A     py37    973407   32     204      0     0  yes
+A     py38    976568   32     204      0     0  yes
+A     py39    979788   32     224      0     0  yes
+A     py40    984106   32     225      0     0  yes
+A     pl01    987229   32     166      0     0  yes
+A     pl02    990165   32     164      0     0  yes
+A     pl03    993944   32     157      0     0  yes
+B     py41   1748496   32     201      0     0  yes
+B     py42   1754670   32     215      0     0  yes
+B     py43   1761207   32     218      0     0  yes
+B     py01   1769795   32     226    225   225  no
+B     pl04   1777406   32     139      0     0  yes
+interpreter_offsets entries during wait (every 60 s): [32, 32, 32, 32, 32, 32, 32, 32, 32, 32, 32]
+map after start: 1 entries, 0 ours (), 1 other
+map after after-A: 32 entries, 30 ours (py01 py02 py03 py04 py05 py06 py07 py08 py09 py10 py11 py12 py13 py14 py15 py16 py17 py18 py19 py20 py21 py22 py23 py24 py25 py26 py27 py28 py29 py30), 2 other
+map after after-W: 32 entries, 30 ours (py01 py02 py03 py04 py05 py06 py07 py08 py09 py10 py11 py12 py13 py14 py15 py16 py17 py18 py19 py20 py21 py22 py23 py24 py25 py26 py27 py28 py29 py30), 2 other
+map after after-B: 32 entries, 30 ours (py01 py02 py03 py04 py05 py06 py07 py08 py09 py10 py11 py12 py13 py14 py15 py16 py17 py18 py19 py20 py21 py22 py23 py24 py25 py26 py27 py28 py29 py30), 2 other
+'key too big for map' lines in collector.log: 17

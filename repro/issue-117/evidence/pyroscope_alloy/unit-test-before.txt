@@ -1,0 +1,20 @@
+=== RUN   TestInterpreterOffsetsReleasedOnUnload
+time=2026-12-01T12:14:17.857Z level=WARN msg="Failed to load /image32/usr/lib/libpython3.12.so.1.0 (0x0000000000001020): failed to place interpreter range in map: update: key too big for map: argument list too long"
+    interpoffsets_test.go:133: 
+        	Error Trace:	repro/issue-117/scratch/alloy/processmanager/execinfomanager/interpoffsets_test.go:133
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInterpreterOffsetsReleasedOnUnload
+        	Messages:   	interpreter file #33 (32 still in interpreter_offsets) failed to load
+--- FAIL: TestInterpreterOffsetsReleasedOnUnload (0.00s)
+=== RUN   TestInterpreterOffsetsKeptWhileInUse
+    interpoffsets_test.go:170: 
+        	Error Trace:	repro/issue-117/scratch/alloy/processmanager/execinfomanager/interpoffsets_test.go:170
+        	Error:      	map[host.FileID]uint16{0x42:0x4} should not contain 0x42
+        	Test:       	TestInterpreterOffsetsKeptWhileInUse
+--- FAIL: TestInterpreterOffsetsKeptWhileInUse (0.00s)
+=== RUN   TestInterpreterOffsetsConcurrentLimit
+time=2026-12-01T12:14:17.858Z level=WARN msg="Failed to load /image32/usr/bin/python3 (0x0000000000001020): failed to place interpreter range in map: update: key too big for map: argument list too long"
+--- PASS: TestInterpreterOffsetsConcurrentLimit (0.00s)
+FAIL
+FAIL	go.opentelemetry.io/ebpf-profiler/processmanager/execinfomanager	0.007s
+FAIL

@@ -1,0 +1,33 @@
+# Profiler config for the issue 117 end-to-end check. Only CPU 15 is sampled;
+# run.sh pins the workloads to it with taskset. Samples go to the local sink
+# (sink/) on 127.0.0.1:48171, metrics to 127.0.0.1:48172.
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 5s
+    send_error_frames: true
+    pin_cpu_ids: "15"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-117/
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48171
+    compression: none
+    tls:
+      insecure: true
+service:
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48172
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]

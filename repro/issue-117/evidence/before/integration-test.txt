@@ -1,0 +1,46 @@
+=== RUN   TestInterpreterOffsetsMapCapacity
+    interpoffsets_integration_test.go:74: interpreter_offsets in the eBPF blob: type Hash, max_entries 32
+    interpoffsets_integration_test.go:91: interpreter file #33: failed to place interpreter range in map: update: key too big for map: argument list too long
+--- PASS: TestInterpreterOffsetsMapCapacity (0.01s)
+=== RUN   TestInterpreterOffsetsRealPython
+    interpoffsets_integration_test.go:162: interpreter_offsets in the eBPF blob: type Hash, max_entries 32
+    interpoffsets_integration_test.go:193: python file #1 loaded, interpreter_offsets entries after unload: 1
+    interpoffsets_integration_test.go:193: python file #2 loaded, interpreter_offsets entries after unload: 2
+    interpoffsets_integration_test.go:193: python file #3 loaded, interpreter_offsets entries after unload: 3
+    interpoffsets_integration_test.go:193: python file #4 loaded, interpreter_offsets entries after unload: 4
+    interpoffsets_integration_test.go:193: python file #5 loaded, interpreter_offsets entries after unload: 5
+    interpoffsets_integration_test.go:193: python file #6 loaded, interpreter_offsets entries after unload: 6
+    interpoffsets_integration_test.go:193: python file #7 loaded, interpreter_offsets entries after unload: 7
+    interpoffsets_integration_test.go:193: python file #8 loaded, interpreter_offsets entries after unload: 8
+    interpoffsets_integration_test.go:193: python file #9 loaded, interpreter_offsets entries after unload: 9
+    interpoffsets_integration_test.go:193: python file #10 loaded, interpreter_offsets entries after unload: 10
+    interpoffsets_integration_test.go:193: python file #11 loaded, interpreter_offsets entries after unload: 11
+    interpoffsets_integration_test.go:193: python file #12 loaded, interpreter_offsets entries after unload: 12
+    interpoffsets_integration_test.go:193: python file #13 loaded, interpreter_offsets entries after unload: 13
+    interpoffsets_integration_test.go:193: python file #14 loaded, interpreter_offsets entries after unload: 14
+    interpoffsets_integration_test.go:193: python file #15 loaded, interpreter_offsets entries after unload: 15
+    interpoffsets_integration_test.go:193: python file #16 loaded, interpreter_offsets entries after unload: 16
+    interpoffsets_integration_test.go:193: python file #17 loaded, interpreter_offsets entries after unload: 17
+    interpoffsets_integration_test.go:193: python file #18 loaded, interpreter_offsets entries after unload: 18
+    interpoffsets_integration_test.go:193: python file #19 loaded, interpreter_offsets entries after unload: 19
+    interpoffsets_integration_test.go:193: python file #20 loaded, interpreter_offsets entries after unload: 20
+    interpoffsets_integration_test.go:193: python file #21 loaded, interpreter_offsets entries after unload: 21
+    interpoffsets_integration_test.go:193: python file #22 loaded, interpreter_offsets entries after unload: 22
+    interpoffsets_integration_test.go:193: python file #23 loaded, interpreter_offsets entries after unload: 23
+    interpoffsets_integration_test.go:193: python file #24 loaded, interpreter_offsets entries after unload: 24
+    interpoffsets_integration_test.go:193: python file #25 loaded, interpreter_offsets entries after unload: 25
+    interpoffsets_integration_test.go:193: python file #26 loaded, interpreter_offsets entries after unload: 26
+    interpoffsets_integration_test.go:193: python file #27 loaded, interpreter_offsets entries after unload: 27
+    interpoffsets_integration_test.go:193: python file #28 loaded, interpreter_offsets entries after unload: 28
+    interpoffsets_integration_test.go:193: python file #29 loaded, interpreter_offsets entries after unload: 29
+    interpoffsets_integration_test.go:193: python file #30 loaded, interpreter_offsets entries after unload: 30
+    interpoffsets_integration_test.go:193: python file #31 loaded, interpreter_offsets entries after unload: 31
+    interpoffsets_integration_test.go:193: python file #32 loaded, interpreter_offsets entries after unload: 32
+time=2026-12-01T12:04:01.685Z level=WARN msg="Failed to load repro/issue-117/scratch/TestInterpreterOffsetsRealPython1159643740/001/image32/libpython3.14.so.1.0 (0x0570e8403c93f274): failed to place interpreter range in map: update: key too big for map: argument list too long"
+    interpoffsets_integration_test.go:185: 
+        	Error Trace:	processmanager/ebpf/interpoffsets_integration_test.go:185
+        	Error:      	Expected value not to be nil.
+        	Test:       	TestInterpreterOffsetsRealPython
+        	Messages:   	python file #33 (repro/issue-117/scratch/TestInterpreterOffsetsRealPython1159643740/001/image32/libpython3.14.so.1.0, FileID 0570e8403c93f2740570e8403c93f274) got no interpreter data; interpreter_offsets holds 32 of 32 entries
+--- FAIL: TestInterpreterOffsetsRealPython (0.50s)
+FAIL
