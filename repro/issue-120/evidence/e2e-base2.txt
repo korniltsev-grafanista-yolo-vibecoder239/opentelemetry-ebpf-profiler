@@ -1,0 +1,124 @@
+# repeat e2e run with otelcol-base (2026-12-01T14:35:47Z), summary only
+== pre-keep pid=2633176 zl -m keep -s 170 -D 30
+   profiler ready at t=+7.7s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 S
+    10-20           0        0    0         48 S
+    20-30           0        0    0         48 S
+    30-40         199      199  0,1      48,cc S
+    40-50         198      198    1         cc S
+    50-60         199      199    1         cc S
+    60-70         199      199    1         cc S
+    70-80         198      198    1         cc S
+    80-90         200      200    1         cc S
+    90-100        199      199    1         cc S
+   100-110        199      199    1         cc S
+   110-120        198      198    1         cc S
+   120-130        200      200    1         cc S
+   130-140        198      198    1         cc S
+   140-150        200      200    1         cc S
+   150-160        198      198    1         cc S
+   160-170        200      200    1         cc S
+   170-180          0        0    1         cc S
+   total: tick=2785 alloc=2785
+   | DLOPEN tid=2633180 t=30.0 ok
+   | SUMMARY pid=2633176 samples=170 sem_max=1 tick_cc=140 fork_cc=0 leader=S ticks=3384 forks=134
+
+== pre-exit pid=2633186 zl -m exit -s 170 -D 30
+   profiler ready at t=+7.7s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 Z
+    10-20           0        0    0         48 Z
+    20-30           0        0    0         48 Z
+    30-40           0        0    0         48 Z
+    40-50           0        0    0         48 Z
+    50-60           0        0    0         48 Z
+    60-70           0        0    0         48 Z
+    70-80           0        0    0         48 Z
+    80-90           0        0    0         48 Z
+    90-100          0        0    0         48 Z
+   100-110          0        0    0         48 Z
+   110-120          0        0    0         48 Z
+   120-130          0        0    0         48 Z
+   130-140          0        0    0         48 Z
+   140-150          0        0    0         48 Z
+   150-160          0        0    0         48 Z
+   160-170          0        0    0         48 Z
+   170-180          0        0    0         48 Z
+   total: tick=0 alloc=0
+   | DLOPEN tid=2633190 t=30.0 ok
+   | SUMMARY pid=2633186 samples=170 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=3384 forks=134
+   log: 2026-12-01T14:36:15.584Z	warn	heap probe: attach otel_memory:alloc for PID 2633186 at offset 0x1e88: creating perf_uprobe PMU: token /proc/self/fd/232:0x1e88(0x310c): opening perf event: no such process
+   log: 2026-12-01T14:36:15.622Z	error	Failed to attach probe for PID 2633186, mapping /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl: uprobe /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl:zl_tick: attach to PID 2633186: creating perf_uprobe PMU: token /proc/self/fd/232
+
+== pre-exitx pid=2633192 zl -m exit -s 170 -D 30 -x 70
+   profiler ready at t=+7.7s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 Z
+    10-20           0        0    0         48 Z
+    20-30           0        0    0         48 Z
+    30-40           0        0    0         48 Z
+    40-50           0        0    0         48 Z
+    50-60           0        0    0         48 Z
+    60-70           0        0    0         48 Z
+    70-80           0        0    0         48 Z
+    80-90           0        0    0         48 Z
+    90-100          0        0    0         48 Z
+   100-110          0        0    0         48 Z
+   110-120          0        0    0         48 Z
+   120-130          0        0    0         48 Z
+   130-140          0        0    0         48 Z
+   140-150          0        0    0         48 Z
+   150-160          0        0    0         48 Z
+   160-170          0        0    0         48 Z
+   170-180          0        0    0         48 Z
+   total: tick=0 alloc=0
+   | DLOPEN tid=2633196 t=30.0 ok
+   | EXIT tid=2633194 t=70.1
+   | SUMMARY pid=2633192 samples=170 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=2389 forks=94
+   log: 2026-12-01T14:36:15.711Z	warn	heap probe: attach otel_memory:alloc for PID 2633192 at offset 0x1e88: creating perf_uprobe PMU: token /proc/self/fd/232:0x1e88(0x310c): opening perf event: no such process
+   log: 2026-12-01T14:36:15.794Z	error	Failed to attach probe for PID 2633192, mapping /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl: uprobe /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl:zl_tick: attach to PID 2633192: creating perf_uprobe PMU: token /proc/self/fd/232
+
+== live-keep pid=2636243 zl -m keep -s 60
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10         188      188    1         cc S
+    10-20         200      200    1         cc S
+    20-30         198      198    1         cc S
+    30-40         200      200    1         cc S
+    40-50         198      198    1         cc S
+    50-60         199      199    1         cc S
+    60-70           0        0    1         cc S
+   total: tick=1183 alloc=1183
+   | SUMMARY pid=2636243 samples=60 sem_max=1 tick_cc=60 fork_cc=0 leader=S ticks=1195 forks=46
+
+== live-late pid=2636248 zl -m late -L 20 -s 60
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10         198      198    1         cc S
+    10-20         199      199    1         cc S
+    20-30           0        0    0         48 Z
+    30-40           0        0    0         48 Z
+    40-50           0        0    0         48 Z
+    50-60           0        0    0         48 Z
+    60-70           0        0    0         48 Z
+   total: tick=397 alloc=397
+   | LEADER_EXIT t=20.0
+   | SUMMARY pid=2636248 samples=60 sem_max=1 tick_cc=19 fork_cc=0 leader=Z ticks=1194 forks=46
+
+== live-exit pid=2636253 zl -m exit -s 60 -D 5
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 Z
+    10-20           0        0    0         48 Z
+    20-30           0        0    0         48 Z
+    30-40           0        0    0         48 Z
+    40-50           0        0    0         48 Z
+    50-60           0        0    0         48 Z
+    60-70           0        0    0         48 Z
+   total: tick=0 alloc=0
+   | DLOPEN tid=2636257 t=5.0 ok
+   | SUMMARY pid=2636253 samples=60 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=1195 forks=46
+   log: 2026-12-01T14:36:03.360Z	warn	heap probe: attach otel_memory:alloc for PID 2636253 at offset 0x1e88: creating perf_uprobe PMU: token /proc/self/fd/226:0x1e88(0x310c): opening perf event: no such process
+   log: 2026-12-01T14:36:03.473Z	error	Failed to attach probe for PID 2636253, mapping /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl: uprobe /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl:zl_tick: attach to PID 2636253: creating perf_uprobe PMU: token /proc/self/fd/226
+

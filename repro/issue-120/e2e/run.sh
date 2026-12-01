@@ -69,7 +69,7 @@ sleep 5
 # Started while the profiler runs.
 zl live-keep -m keep -s 60           # control
 zl live-late -m late -L 20 -s 60     # attached while the leader is alive, leader exits at t=20
-zl live-exit -m exit -s 60           # leader exits right away (races with the first sync)
+zl live-exit -m exit -s 60 -D 5      # leader exits right away; a later dlopen (t=5) syncs it from a worker TID
 
 for p in "${ZL_PIDS[@]}"; do wait "$p" || true; done
 echo "WORKLOADS_DONE $(ns)" >> "$EV"

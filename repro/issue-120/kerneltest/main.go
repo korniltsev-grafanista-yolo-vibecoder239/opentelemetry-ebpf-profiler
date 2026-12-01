@@ -326,6 +326,10 @@ type scenario struct {
 	target   target
 	attachAt float64
 	windows  [][2]float64 // [from, to) seconds since start
+	// Optional: at reopenAt, open a new event for reopenTarget and then close
+	// the old one, as threadgroup.Link.Refresh does.
+	reopenAt     float64
+	reopenTarget target
 }
 
 func (e *env) run(s scenario) {
@@ -350,14 +354,29 @@ func (e *env) run(s scenario) {
 			pid, z.name(pid), st, errnoName(err), err)
 	} else {
 		fmt.Printf("    attach PID=%d (%s, leader state %s): ok\n", pid, z.name(pid), st)
-		defer lnk.Close()
+		defer func() { lnk.Close() }()
 	}
 	for _, w := range s.windows {
+		if s.reopenTarget != nil && lnk != nil && w[0] > s.reopenAt {
+			z.at(s.reopenAt)
+			tid := s.reopenTarget(z)
+			nl, err := e.attach(s.kind, tid)
+			if err != nil {
+				fmt.Printf("    reopen at t=%.1f PID=%d (%s): FAILED errno=%s: %v\n",
+					s.reopenAt, tid, z.name(tid), errnoName(err), err)
+			} else {
+				lnk.Close()
+				lnk = nl
+				fmt.Printf("    reopen at t=%.1f PID=%d (%s): ok, old event closed\n",
+					s.reopenAt, tid, z.name(tid))
+			}
+			s.reopenTarget = nil
+		}
 		z.at(w[0])
 		a := e.c.snapshot(z.pid)
 		z.at(w[1])
 		b := e.c.snapshot(z.pid)
-		fmt.Printf("    t=[%.0f,%.0f) leader=%s hits: %s%s\n", w[0], w[1], leaderState(z.pid),
+		fmt.Printf("    t=[%.1f,%.1f) leader=%s hits: %s%s\n", w[0], w[1], leaderState(z.pid),
 			z.fmtHits(diff(a, b)), pollState(lnk))
 	}
 	if lnk != nil {
@@ -414,30 +433,41 @@ func main() {
 	two := [][2]float64{{1.5, 3.5}, {5, 8}}
 	scenarios := []scenario{
 		{"S1-keep-tgid", "control: leader alive, PID=TGID",
-			[]string{"-m", "keep", "-s", "9", "-q"}, symUprobe, tgid, 1, two},
+			[]string{"-m", "keep", "-s", "9", "-q"}, symUprobe, tgid, 1, two, 0, nil},
 		{"S2-zombie-tgid", "leader exited before attach, PID=TGID (what the profiler does today)",
-			[]string{"-m", "exit", "-s", "9", "-q"}, symUprobe, tgid, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-q"}, symUprobe, tgid, 1, two, 0, nil},
 		{"S3-zombie-tid", "leader exited before attach, PID=TID of worker 1",
-			[]string{"-m", "exit", "-s", "9", "-q"}, symUprobe, worker1, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-q"}, symUprobe, worker1, 1, two, 0, nil},
 		{"S4-zombie-tid-target-exits", "leader exited, PID=TID of worker 0, worker 0 exits at t=4",
-			[]string{"-m", "exit", "-s", "9", "-x", "4"}, symUprobe, worker0, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-x", "4"}, symUprobe, worker0, 1, two, 0, nil},
 		{"S5-zombie-tid-other-exits", "leader exited, PID=TID of worker 1, worker 0 exits at t=4",
-			[]string{"-m", "exit", "-s", "9", "-x", "4", "-q"}, symUprobe, worker1, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-x", "4", "-q"}, symUprobe, worker1, 1, two, 0, nil},
 		{"S6-late-leader-exit", "leader alive at attach (PID=TGID), leader exits at t=4",
-			[]string{"-m", "late", "-L", "4", "-s", "9"}, symUprobe, tgid, 1, two},
+			[]string{"-m", "late", "-L", "4", "-s", "9"}, symUprobe, tgid, 1, two, 0, nil},
 		{"S7-usdt-zombie-tgid", "heap-style USDT attach, leader exited, PID=TGID",
-			[]string{"-m", "exit", "-s", "9"}, usdtUprobe, tgid, 1, two},
+			[]string{"-m", "exit", "-s", "9"}, usdtUprobe, tgid, 1, two, 0, nil},
 		{"S8-usdt-zombie-tid", "heap-style USDT attach, leader exited, PID=TID of worker 1",
-			[]string{"-m", "exit", "-s", "9"}, usdtUprobe, worker1, 1, two},
+			[]string{"-m", "exit", "-s", "9"}, usdtUprobe, worker1, 1, two, 0, nil},
 		{"S9-usdt-late-leader-exit", "heap-style USDT attach, PID=TGID, leader exits at t=4",
-			[]string{"-m", "late", "-L", "4", "-s", "9"}, usdtUprobe, tgid, 1, two},
+			[]string{"-m", "late", "-L", "4", "-s", "9"}, usdtUprobe, tgid, 1, two, 0, nil},
 		{"S10-multi-zombie-tgid", "uprobe_multi with PID=TGID, leader exited",
-			[]string{"-m", "exit", "-s", "9", "-q"}, multiUprobe, tgid, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-q"}, multiUprobe, tgid, 1, two, 0, nil},
 		{"S11-multi-zombie-tid", "uprobe_multi with PID=TID of worker 1, leader exited",
-			[]string{"-m", "exit", "-s", "9", "-q"}, multiUprobe, worker1, 1, two},
+			[]string{"-m", "exit", "-s", "9", "-q"}, multiUprobe, worker1, 1, two, 0, nil},
 		{"S12-multi-late-leader-exit", "uprobe_multi with PID=TGID, leader exits at t=4",
-			[]string{"-m", "late", "-L", "4", "-s", "9", "-q"}, multiUprobe, tgid, 1, two},
+			[]string{"-m", "late", "-L", "4", "-s", "9", "-q"}, multiUprobe, tgid, 1, two, 0, nil},
 	}
+	three := [][2]float64{{1.5, 3.5}, {4.5, 5.5}, {6.5, 9.5}}
+	scenarios = append(scenarios,
+		scenario{name: "S13-usdt-reopen-after-leader-exit",
+			desc: "heap-style USDT, PID=TGID, leader exits at t=4, reopen for worker 1 at t=5.8",
+			args: []string{"-m", "late", "-L", "4", "-s", "10"}, kind: usdtUprobe, target: tgid,
+			attachAt: 1, windows: three, reopenAt: 5.8, reopenTarget: worker1},
+		scenario{name: "S14-reopen-after-target-exit",
+			desc: "leader exited, PID=TID of worker 0, worker 0 exits at t=4, reopen for worker 1 at t=5.8",
+			args: []string{"-m", "exit", "-s", "10", "-x", "4"}, kind: symUprobe, target: worker0,
+			attachAt: 1, windows: three, reopenAt: 5.8, reopenTarget: worker1},
+	)
 	re := regexp.MustCompile(*runExpr)
 	for _, s := range scenarios {
 		if re.MatchString(s.name) {

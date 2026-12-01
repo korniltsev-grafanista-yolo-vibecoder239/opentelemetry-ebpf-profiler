@@ -1,0 +1,131 @@
+# e2e run with otelcol-fix2 (2026-12-01T14:32:20Z), produced by e2e/run.sh and e2e/analyze.py
+# events.txt:
+#   SINK 2584234
+#   ZL pre-keep 2584235 1796135538344889679 -m keep -s 170 -D 30
+#   ZL pre-exit 2584245 1796135538350352042 -m exit -s 170 -D 30
+#   ZL pre-exitx 2584250 1796135538356981061 -m exit -s 170 -D 30 -x 70
+#   COLLECTOR 2584711 1796135540433513159
+#   READY 1796135546603943351
+#   ZL live-keep 2587391 1796135551613018434 -m keep -s 60
+#   ZL live-late 2587396 1796135551617459837 -m late -L 20 -s 60
+#   ZL live-exit 2587401 1796135551623964286 -m exit -s 60 -D 5
+#   WORKLOADS_DONE 1796135708453911263
+
+== pre-keep pid=2584235 zl -m keep -s 170 -D 30
+   profiler ready at t=+8.3s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    1         48 S
+    10-20           0        0    1         48 S
+    20-30           0        0    1         48 S
+    30-40         196      196    1      48,cc S
+    40-50         200      200    1         cc S
+    50-60         198      198    1         cc S
+    60-70         200      200    1         cc S
+    70-80         198      198    1         cc S
+    80-90         199      199    1         cc S
+    90-100        199      199    1         cc S
+   100-110        199      199    1         cc S
+   110-120        199      199    1         cc S
+   120-130        199      199    1         cc S
+   130-140        199      199    1         cc S
+   140-150        199      199    1         cc S
+   150-160        199      199    1         cc S
+   160-170        199      199    1         cc S
+   170-180          0        0    1         cc S
+   total: tick=2783 alloc=2783
+   | DLOPEN tid=2584239 t=30.0 ok
+   | SUMMARY pid=2584235 samples=170 sem_max=1 tick_cc=140 fork_cc=0 leader=S ticks=3383 forks=134
+
+== pre-exit pid=2584245 zl -m exit -s 170 -D 30
+   profiler ready at t=+8.3s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 Z
+    10-20           0        0    0         48 Z
+    20-30           0        0    0         48 Z
+    30-40         192      192  0,1      48,cc Z
+    40-50         198      198    1         cc Z
+    50-60         200      200    1         cc Z
+    60-70         198      198    1         cc Z
+    70-80         198      198    1         cc Z
+    80-90         200      200    1         cc Z
+    90-100        198      198    1         cc Z
+   100-110        200      200    1         cc Z
+   110-120        198      198    1         cc Z
+   120-130        200      200    1         cc Z
+   130-140        198      198    1         cc Z
+   140-150        200      200    1         cc Z
+   150-160        198      198    1         cc Z
+   160-170        200      200    1         cc Z
+   170-180          0        0    1         cc Z
+   total: tick=2778 alloc=2778
+   | DLOPEN tid=2584249 t=30.0 ok
+   | SUMMARY pid=2584245 samples=170 sem_max=1 tick_cc=140 fork_cc=0 leader=Z ticks=3384 forks=134
+
+== pre-exitx pid=2584250 zl -m exit -s 170 -D 30 -x 70
+   profiler ready at t=+8.2s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10           0        0    0         48 Z
+    10-20           0        0    0         48 Z
+    20-30           0        0    0         48 Z
+    30-40         189      189  0,1      48,cc Z
+    40-50         199      199    1         cc Z
+    50-60         199      199    1         cc Z
+    60-70         199      199    1         cc Z
+    70-80          68       68  0,1      48,cc Z
+    80-90         100      100    1         cc Z
+    90-100         99       99    1         cc Z
+   100-110        100      100    1         cc Z
+   110-120         99       99    1         cc Z
+   120-130        100      100    1         cc Z
+   130-140         99       99    1         cc Z
+   140-150        100      100    1         cc Z
+   150-160         99       99    1         cc Z
+   160-170        100      100    1         cc Z
+   170-180          0        0    1         cc Z
+   total: tick=1750 alloc=1750
+   | DLOPEN tid=2584254 t=30.0 ok
+   | EXIT tid=2584252 t=70.1
+   | SUMMARY pid=2584250 samples=170 sem_max=1 tick_cc=137 fork_cc=0 leader=Z ticks=2389 forks=94
+
+== live-keep pid=2587391 zl -m keep -s 60
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10         198      198    1         cc S
+    10-20         198      198    1         cc S
+    20-30         200      200    1         cc S
+    30-40         198      198    1         cc S
+    40-50         200      200    1         cc S
+    50-60         198      198    1         cc S
+    60-70           0        0    1         cc S
+   total: tick=1192 alloc=1192
+   | SUMMARY pid=2587391 samples=60 sem_max=1 tick_cc=60 fork_cc=0 leader=S ticks=1194 forks=46
+
+== live-late pid=2587396 zl -m late -L 20 -s 60
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10         198      198    1         cc S
+    10-20         199      199    1         cc S
+    20-30         103      103  0,1      48,cc Z
+    30-40         199      199    1         cc Z
+    40-50         199      199    1         cc Z
+    50-60         198      198    1         cc Z
+    60-70           0        0    1         cc Z
+   total: tick=1096 alloc=1096
+   | LEADER_EXIT t=20.0
+   | SUMMARY pid=2587396 samples=60 sem_max=1 tick_cc=56 fork_cc=0 leader=Z ticks=1194 forks=46
+
+== live-exit pid=2587401 zl -m exit -s 60 -D 5
+   profiler ready at t=-5.0s
+        t(s)  tick ev alloc ev  sem  tick-byte leader
+     0-10          94       94  0,1      48,cc Z
+    10-20         199      199    1         cc Z
+    20-30         199      199    1         cc Z
+    30-40         199      199    1         cc Z
+    40-50         199      199    1         cc Z
+    50-60         198      198    1         cc Z
+    60-70           0        0    1         cc Z
+   total: tick=1088 alloc=1088
+   | DLOPEN tid=2587405 t=5.0 ok
+   | SUMMARY pid=2587401 samples=60 sem_max=1 tick_cc=55 fork_cc=0 leader=Z ticks=1194 forks=46
+
+# collector log lines mentioning zl or a zl PID (first 40):

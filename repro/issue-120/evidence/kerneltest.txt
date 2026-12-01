@@ -1,0 +1,189 @@
+kernel 7.0.0-42-generic; zl /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl; zl_tick uprobe; USDT otel_memory:alloc at file offset 0x1e88, semaphore 0x310c
+
+=== S1-keep-tgid: control: leader alive, PID=TGID
+    zl -m keep -s 9 -q; attach uprobe zl_tick at t=1.0s
+    pid=2713625 workers=[2713627 2713628] reporter=2713629
+    attach PID=2713625 (leader, leader state S): ok
+    t=[1.5,3.5) leader=S hits: w0(2713627)=97 w1(2713628)=97; perf fd poll: HUP
+    t=[5.0,8.0) leader=S hits: w0(2713627)=146 w1(2713628)=146; perf fd poll: HUP
+    | SUMMARY pid=2713625 samples=9 sem_max=0 tick_cc=7 fork_cc=0 leader=S ticks=876 forks=34
+
+=== S2-zombie-tgid: leader exited before attach, PID=TGID (what the profiler does today)
+    zl -m exit -s 9 -q; attach uprobe zl_tick at t=1.0s
+    pid=2716039 workers=[2716041 2716042] reporter=2716043
+    attach PID=2716039 (leader, leader state Z): FAILED errno=ESRCH: creating perf_uprobe PMU: token /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl:0x1300: opening perf event: no such process
+    t=[1.5,3.5) leader=Z hits: none
+    t=[5.0,8.0) leader=Z hits: none
+    | SUMMARY pid=2716039 samples=9 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=879 forks=34
+
+=== S3-zombie-tid: leader exited before attach, PID=TID of worker 1
+    zl -m exit -s 9 -q; attach uprobe zl_tick at t=1.0s
+    pid=2718422 workers=[2718423 2718424] reporter=2718425
+    attach PID=2718424 (w1, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: w0(2718423)=98 w1(2718424)=97; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: w0(2718423)=146 w1(2718424)=147; perf fd poll: HUP
+    | SUMMARY pid=2718422 samples=9 sem_max=0 tick_cc=7 fork_cc=0 leader=Z ticks=878 forks=34
+
+=== S4-zombie-tid-target-exits: leader exited, PID=TID of worker 0, worker 0 exits at t=4
+    zl -m exit -s 9 -x 4; attach uprobe zl_tick at t=1.0s
+    pid=2720746 workers=[2720747 2720748] reporter=2720749
+    attach PID=2720747 (w0, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: w0(2720747)=97 w1(2720748)=97; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: none; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=99 forks=3
+    | T t=2 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=196 forks=6
+    | T t=3 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=294 forks=10
+    | T t=4 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=391 forks=14
+    | EXIT tid=2720747 t=4.0
+    | T t=5 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=439 forks=16
+    | T t=6 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=488 forks=18
+    | T t=7 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=537 forks=20
+    | T t=8 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=586 forks=22
+    | T t=9 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=635 forks=24
+    | SUMMARY pid=2720746 samples=9 sem_max=0 tick_cc=3 fork_cc=0 leader=Z ticks=635 forks=24
+
+=== S5-zombie-tid-other-exits: leader exited, PID=TID of worker 1, worker 0 exits at t=4
+    zl -m exit -s 9 -x 4 -q; attach uprobe zl_tick at t=1.0s
+    pid=2722944 workers=[2722945 2722946] reporter=2722947
+    attach PID=2722946 (w1, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: w0(2722945)=98 w1(2722946)=97; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: w1(2722946)=146; perf fd poll: HUP
+    | EXIT tid=2722945 t=4.0
+    | SUMMARY pid=2722944 samples=9 sem_max=0 tick_cc=7 fork_cc=0 leader=Z ticks=635 forks=24
+
+=== S6-late-leader-exit: leader alive at attach (PID=TGID), leader exits at t=4
+    zl -m late -L 4 -s 9; attach uprobe zl_tick at t=1.0s
+    pid=2725151 workers=[2725152 2725153] reporter=2725154
+    attach PID=2725151 (leader, leader state S): ok
+    t=[1.5,3.5) leader=S hits: w0(2725152)=98 w1(2725153)=98; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: none; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=S ticks=100 forks=4
+    | T t=2 sem=0 tick=cc fork=f3 threads=4 leader=S ticks=197 forks=6
+    | T t=3 sem=0 tick=cc fork=f3 threads=4 leader=S ticks=295 forks=10
+    | LEADER_EXIT t=4.0
+    | T t=4 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=393 forks=14
+    | T t=5 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=491 forks=18
+    | T t=6 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=587 forks=22
+    | T t=7 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=685 forks=26
+    | T t=8 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=783 forks=30
+    | T t=9 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=880 forks=34
+    | SUMMARY pid=2725151 samples=9 sem_max=0 tick_cc=2 fork_cc=0 leader=Z ticks=880 forks=34
+
+=== S7-usdt-zombie-tgid: heap-style USDT attach, leader exited, PID=TGID
+    zl -m exit -s 9; attach usdt otel_memory:alloc (ref_ctr) at t=1.0s
+    pid=2727445 workers=[2727446 2727447] reporter=2727448
+    attach PID=2727445 (leader, leader state Z): FAILED errno=ESRCH: creating perf_uprobe PMU: token /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-120-zombie-leader-attach/repro/issue-120/out/bin/zl:0x1e88(0x310c): opening perf event: no such process
+    t=[1.5,3.5) leader=Z hits: none
+    t=[5.0,8.0) leader=Z hits: none
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=99 forks=3
+    | T t=2 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=197 forks=6
+    | T t=3 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=294 forks=10
+    | T t=4 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=392 forks=14
+    | T t=5 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=490 forks=18
+    | T t=6 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=588 forks=22
+    | T t=7 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=685 forks=26
+    | T t=8 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=783 forks=30
+    | T t=9 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=880 forks=34
+    | SUMMARY pid=2727445 samples=9 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=880 forks=34
+
+=== S8-usdt-zombie-tid: heap-style USDT attach, leader exited, PID=TID of worker 1
+    zl -m exit -s 9; attach usdt otel_memory:alloc (ref_ctr) at t=1.0s
+    pid=2729517 workers=[2729518 2729519] reporter=2729520
+    attach PID=2729519 (w1, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: w0(2729518)=97 w1(2729519)=98; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: w0(2729518)=146 w1(2729519)=147; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=99 forks=3
+    | T t=2 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=196 forks=6
+    | T t=3 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=294 forks=10
+    | T t=4 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=392 forks=14
+    | T t=5 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=490 forks=18
+    | T t=6 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=588 forks=22
+    | T t=7 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=685 forks=26
+    | T t=8 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=783 forks=30
+    | T t=9 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=879 forks=34
+    | SUMMARY pid=2729517 samples=9 sem_max=1 tick_cc=0 fork_cc=0 leader=Z ticks=879 forks=34
+
+=== S9-usdt-late-leader-exit: heap-style USDT attach, PID=TGID, leader exits at t=4
+    zl -m late -L 4 -s 9; attach usdt otel_memory:alloc (ref_ctr) at t=1.0s
+    pid=2731856 workers=[2731857 2731858] reporter=2731859
+    attach PID=2731856 (leader, leader state S): ok
+    t=[1.5,3.5) leader=S hits: w0(2731857)=98 w1(2731858)=98; perf fd poll: HUP
+    t=[5.0,8.0) leader=Z hits: none; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=S ticks=98 forks=2
+    | T t=2 sem=1 tick=48 fork=f3 threads=4 leader=S ticks=196 forks=6
+    | T t=3 sem=1 tick=48 fork=f3 threads=4 leader=S ticks=294 forks=10
+    | T t=4 sem=1 tick=48 fork=f3 threads=4 leader=S ticks=392 forks=14
+    | LEADER_EXIT t=4.0
+    | T t=5 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=490 forks=18
+    | T t=6 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=588 forks=22
+    | T t=7 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=685 forks=26
+    | T t=8 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=783 forks=30
+    | T t=9 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=881 forks=34
+    | SUMMARY pid=2731856 samples=9 sem_max=1 tick_cc=0 fork_cc=0 leader=Z ticks=881 forks=34
+
+=== S10-multi-zombie-tgid: uprobe_multi with PID=TGID, leader exited
+    zl -m exit -s 9 -q; attach uprobe_multi zl_tick at t=1.0s
+    pid=2734283 workers=[2734284 2734285] reporter=2734286
+    attach PID=2734283 (leader, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: none
+    t=[5.0,8.0) leader=Z hits: none
+    | SUMMARY pid=2734283 samples=9 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=883 forks=34
+
+=== S11-multi-zombie-tid: uprobe_multi with PID=TID of worker 1, leader exited
+    zl -m exit -s 9 -q; attach uprobe_multi zl_tick at t=1.0s
+    pid=2736396 workers=[2736398 2736399] reporter=2736400
+    attach PID=2736399 (w1, leader state Z): FAILED errno=-: file does not exist (specified pid not found?)
+    t=[1.5,3.5) leader=Z hits: none
+    t=[5.0,8.0) leader=Z hits: none
+    | SUMMARY pid=2736396 samples=9 sem_max=0 tick_cc=0 fork_cc=0 leader=Z ticks=881 forks=34
+
+=== S12-multi-late-leader-exit: uprobe_multi with PID=TGID, leader exits at t=4
+    zl -m late -L 4 -s 9 -q; attach uprobe_multi zl_tick at t=1.0s
+    pid=2738735 workers=[2738736 2738737] reporter=2738738
+    attach PID=2738735 (leader, leader state S): ok
+    t=[1.5,3.5) leader=S hits: w0(2738736)=97 w1(2738737)=98
+    t=[5.0,8.0) leader=Z hits: w0(2738736)=146 w1(2738737)=147
+    | LEADER_EXIT t=4.0
+    | SUMMARY pid=2738735 samples=9 sem_max=0 tick_cc=7 fork_cc=0 leader=Z ticks=881 forks=34
+
+=== S13-usdt-reopen-after-leader-exit: heap-style USDT, PID=TGID, leader exits at t=4, reopen for worker 1 at t=5.8
+    zl -m late -L 4 -s 10; attach usdt otel_memory:alloc (ref_ctr) at t=1.0s
+    pid=2741010 workers=[2741011 2741012] reporter=2741013
+    attach PID=2741010 (leader, leader state S): ok
+    t=[1.5,3.5) leader=S hits: w0(2741011)=98 w1(2741012)=98; perf fd poll: HUP
+    t=[4.5,5.5) leader=Z hits: none; perf fd poll: HUP
+    reopen at t=5.8 PID=2741012 (w1): ok, old event closed
+    t=[6.5,9.5) leader=Z hits: w0(2741011)=146 w1(2741012)=147; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=S ticks=100 forks=4
+    | T t=2 sem=1 tick=48 fork=f3 threads=4 leader=S ticks=197 forks=6
+    | T t=3 sem=1 tick=48 fork=f3 threads=4 leader=R ticks=295 forks=10
+    | T t=4 sem=1 tick=48 fork=f3 threads=4 leader=S ticks=393 forks=14
+    | LEADER_EXIT t=4.0
+    | T t=5 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=491 forks=18
+    | T t=6 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=588 forks=22
+    | T t=7 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=686 forks=26
+    | T t=8 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=784 forks=30
+    | T t=9 sem=1 tick=48 fork=f3 threads=4 leader=Z ticks=882 forks=34
+    | T t=10 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=979 forks=38
+    | SUMMARY pid=2741010 samples=10 sem_max=1 tick_cc=0 fork_cc=0 leader=Z ticks=979 forks=38
+
+=== S14-reopen-after-target-exit: leader exited, PID=TID of worker 0, worker 0 exits at t=4, reopen for worker 1 at t=5.8
+    zl -m exit -s 10 -x 4; attach uprobe zl_tick at t=1.0s
+    pid=2743401 workers=[2743403 2743404] reporter=2743406
+    attach PID=2743403 (w0, leader state Z): ok
+    t=[1.5,3.5) leader=Z hits: w0(2743403)=98 w1(2743404)=98; perf fd poll: HUP
+    t=[4.5,5.5) leader=Z hits: none; perf fd poll: HUP
+    reopen at t=5.8 PID=2743404 (w1): ok, old event closed
+    t=[6.5,9.5) leader=Z hits: w1(2743404)=146; perf fd poll: HUP
+    | T t=1 sem=0 tick=48 fork=f3 threads=4 leader=Z ticks=100 forks=4
+    | T t=2 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=196 forks=6
+    | T t=3 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=294 forks=10
+    | T t=4 sem=0 tick=cc fork=f3 threads=4 leader=Z ticks=392 forks=14
+    | EXIT tid=2743403 t=4.0
+    | T t=5 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=441 forks=16
+    | T t=6 sem=0 tick=cc fork=f3 threads=3 leader=Z ticks=490 forks=18
+    | T t=7 sem=0 tick=cc fork=f3 threads=3 leader=Z ticks=539 forks=20
+    | T t=8 sem=0 tick=cc fork=f3 threads=3 leader=Z ticks=588 forks=22
+    | T t=9 sem=0 tick=cc fork=f3 threads=3 leader=Z ticks=637 forks=24
+    | T t=10 sem=0 tick=48 fork=f3 threads=3 leader=Z ticks=685 forks=26
+    | SUMMARY pid=2743401 samples=10 sem_max=0 tick_cc=7 fork_cc=0 leader=Z ticks=685 forks=26
