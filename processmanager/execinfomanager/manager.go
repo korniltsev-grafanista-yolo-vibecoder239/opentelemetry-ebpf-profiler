@@ -250,6 +250,13 @@ func (mgr *ExecutableInfoManager) CleanupUnused(age time.Duration) error {
 
 		if info.Data != nil {
 			info.Data.Unload(state.ebpf)
+			// The interpreter loaders register the interpreter loop of the
+			// file in interpreter_offsets when the file is loaded. Remove it
+			// again, otherwise the map fills up over time.
+			if err := state.ebpf.DeleteInterpreterOffsets(fileID); err != nil {
+				log.Warnf("Failed to remove interpreter offsets of fileID 0x%x: %v",
+					fileID, err)
+			}
 		}
 
 		delete(state.executables, fileID)
@@ -291,6 +298,7 @@ type executableInfoManagerState struct {
 	//
 	// - exe_id_to_stackdelta_meta
 	// - exe_id_to_%d_stack_deltas
+	// - interpreter_offsets (entries are added by the interpreter loaders)
 	executables map[host.FileID]*entry
 
 	// unusedExecutables is an additional mapping from file ID to the time when their reference

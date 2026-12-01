@@ -21,6 +21,10 @@ type EbpfHandler interface {
 	// Embed interpreter.EbpfHandler as subset of this interface.
 	interpreter.EbpfHandler
 
+	// DeleteInterpreterOffsets removes the entry for fileID from the eBPF map
+	// interpreter_offsets. A missing entry is not an error.
+	DeleteInterpreterOffsets(fileID host.FileID) error
+
 	// RemoveReportedPID removes a PID from the reported_pids eBPF map.
 	RemoveReportedPID(pid libpf.PID)
 

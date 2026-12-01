@@ -750,11 +750,16 @@ func loadAllMaps(coll *cebpf.CollectionSpec, cfg *Config,
 		// 1 million executable pages / 4GB of executable address space
 		pidPageMappingInfoSize = 20
 		exeIDToStackDeltasSize = 16
+		// Distinct interpreter files (Python, Perl, PHP, Ruby, V8 builds) in use,
+		// or unused for less than ExecutableUnloadDelay, at the same time.
+		interpreterOffsetsSize = 8
 	)
 
 	adaption["pid_page_to_mapping_info"] = 1 << uint32(pidPageMappingInfoSize+cfg.MapScaleFactor)
 
 	adaption["exe_id_to_stackdelta_meta"] = 1 << uint32(exeIDToStackDeltasSize+cfg.MapScaleFactor)
+
+	adaption["interpreter_offsets"] = 1 << uint32(interpreterOffsetsSize+cfg.MapScaleFactor)
 
 	// Allow for 1s of 'burst' trace data (sizing by Trace length worst-case).
 	// As CPU hot-plugging during runtime is currently not supported use the number of online CPUs

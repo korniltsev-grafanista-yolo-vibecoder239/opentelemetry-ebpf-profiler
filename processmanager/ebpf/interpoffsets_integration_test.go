@@ -90,6 +90,14 @@ func TestInterpreterOffsetsMapCapacity(t *testing.T) {
 		host.FileID(0x1000+capacity), ranges)
 	t.Logf("interpreter file #%d: %v", capacity+1, err)
 	require.ErrorContains(t, err, "key too big for map")
+
+	// Once an entry is deleted, the new file fits.
+	require.NoError(t, impl.DeleteInterpreterOffsets(host.FileID(0x1000)))
+	require.NoError(t, impl.UpdateInterpreterOffsets(support.ProgUnwindPython,
+		host.FileID(0x1000+capacity), ranges))
+	require.Equal(t, capacity, countEntries(t, m))
+	// Deleting a key that is not in the map is not an error.
+	require.NoError(t, impl.DeleteInterpreterOffsets(host.FileID(0x1000)))
 }
 
 // stackDeltaStubs keeps the real interpreter_offsets handling of ebpfMapsImpl
