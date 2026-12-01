@@ -1,0 +1,23 @@
+// Shows where concurrent closes of perf uprobe links serialise.
+// $1 = comm of the closing threads. Usage: sudo bpftrace scripts/close-contention.bt bench
+// @mutex_wait_ms[stack]: time spent sleeping in __mutex_lock_slowpath, by caller.
+// @srcu_us[do_norm]: SRCU grace-period waits split into normal (1) and expedited (0).
+// @us[f]: duration of the two halves of a link close (bpf_link fd, perf event fd).
+kprobe:__mutex_lock_slowpath /comm == str($1)/ { @m[tid] = nsecs; @mk[tid] = kstack(7); }
+kretprobe:__mutex_lock_slowpath /@m[tid]/ {
+  @mutex_wait_ms[@mk[tid]] = sum((nsecs - @m[tid]) / 1000000);
+  @mutex_waits = count();
+  delete(@m, tid); delete(@mk, tid);
+}
+kprobe:__synchronize_srcu /comm == str($1)/ { @s[tid] = nsecs; @sn[tid] = arg1; }
+kretprobe:__synchronize_srcu /@s[tid]/ {
+  @srcu_us[@sn[tid]] = stats((nsecs - @s[tid]) / 1000);
+  delete(@s, tid); delete(@sn, tid);
+}
+kprobe:synchronize_rcu /comm == str($1)/ { @r[tid] = nsecs; }
+kretprobe:synchronize_rcu /@r[tid]/ { @us["synchronize_rcu"] = stats((nsecs - @r[tid]) / 1000); delete(@r, tid); }
+kprobe:bpf_perf_link_release /comm == str($1)/ { @b[tid] = nsecs; }
+kretprobe:bpf_perf_link_release /@b[tid]/ { @us["bpf_perf_link_release"] = stats((nsecs - @b[tid]) / 1000); delete(@b, tid); }
+kprobe:perf_release /comm == str($1)/ { @p[tid] = nsecs; }
+kretprobe:perf_release /@p[tid]/ { @us["perf_release"] = stats((nsecs - @p[tid]) / 1000); delete(@p, tid); }
+END { clear(@m); clear(@mk); clear(@s); clear(@sn); clear(@r); clear(@b); clear(@p); }

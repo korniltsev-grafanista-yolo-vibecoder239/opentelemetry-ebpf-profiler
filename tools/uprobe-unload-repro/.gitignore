@@ -1,0 +1,3 @@
+# Scratch output and local binaries; curated evidence lives in evidence/.
+out/
+bin/

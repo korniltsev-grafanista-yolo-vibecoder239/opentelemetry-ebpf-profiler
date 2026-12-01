@@ -1,0 +1,20 @@
+// Per-5s view of uprobe link attach/close activity of one process (by comm, $1).
+// attach = uprobe_register calls, close = uprobe_unregister_nosync calls (perf uprobes and
+// uprobe_multi both go through these), close_ms = time spent in the two halves of a perf
+// link close (bpf_link fd + perf event fd). Counters are approximate (non-atomic).
+// Usage: sudo bpftrace scripts/link-churn.bt otelcol-base
+kprobe:uprobe_register /comm == str($1)/ { @attach += 1; @attach_total += 1; }
+kprobe:uprobe_unregister_nosync /comm == str($1)/ { @close += 1; @close_total += 1; }
+kprobe:bpf_perf_link_release,kprobe:perf_release /comm == str($1)/ { @t[tid] = nsecs; }
+kretprobe:bpf_perf_link_release,kretprobe:perf_release /@t[tid]/ {
+  $d = (nsecs - @t[tid]) / 1000000;
+  @close_ms += $d; @close_ms_total += $d;
+  delete(@t, tid);
+}
+interval:s:5 {
+  time("%H:%M:%S ");
+  printf("attach=%d close=%d close_ms=%d | totals attach=%d close=%d close_ms=%d\n",
+    @attach, @close, @close_ms, @attach_total, @close_total, @close_ms_total);
+  @attach = 0; @close = 0; @close_ms = 0;
+}
+END { clear(@t); }

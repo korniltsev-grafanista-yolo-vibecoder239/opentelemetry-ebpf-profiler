@@ -1,0 +1,32 @@
+# Collector config for the issue 114 reproducer: only the uprobe probe on libc _Fork,
+# which attaches one PID-filtered uprobe link to every process that maps libc.
+# Own bpf_fs_root and localhost ports so it can run next to other profilers.
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    bpf_fs_root: /sys/fs/bpf/kk-issue-114/
+    probes: [uprobe/fork]
+extensions:
+  pprof/kk114:
+    endpoint: 127.0.0.1:48114
+    block_profile_fraction: 1
+    mutex_profile_fraction: 1
+  uprobe/fork:
+    target: /usr/lib/x86_64-linux-gnu/libc.so.6
+    symbol: _Fork
+exporters:
+  debug/kk114:
+    verbosity: basic
+service:
+  extensions: [pprof/kk114, uprobe/fork]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: none
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug/kk114]
