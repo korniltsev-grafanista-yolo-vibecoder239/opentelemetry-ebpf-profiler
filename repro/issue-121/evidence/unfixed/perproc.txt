@@ -1,0 +1,4 @@
+perproc cpu=1 procs=30 race_procs=26 fail_procs=26
+perproc cpu=2 procs=30 race_procs=22 fail_procs=22
+perproc cpu=4 procs=30 race_procs=19 fail_procs=19
+perproc cpu=16 procs=30 race_procs=19 fail_procs=19

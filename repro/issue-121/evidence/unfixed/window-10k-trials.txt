@@ -1,0 +1,13 @@
+=== RUN   TestIssue121ConcurrentSendersBlockAfterCancel
+    asyncupdate_issue121_test.go:142: senders=9 returned=8 stuck_in_send=1 stranded_in_queue=8
+    asyncupdate_issue121_test.go:154: 1 EnqueueUpdate call(s) blocked forever after cancel
+    asyncupdate_issue121_test.go:157: 8 request(s) stranded in the queue of an exited worker; their inner maps are never closed by the pool
+--- FAIL: TestIssue121ConcurrentSendersBlockAfterCancel (2.01s)
+=== RUN   TestIssue121SerializedSenderStrandsRequest
+    asyncupdate_issue121_test.go:203: first_err=<nil> second_err=context canceled stranded_in_queue=1
+    asyncupdate_issue121_test.go:205: request accepted after cancel (nil error) but stranded in the queue of an exited worker; its inner map is never closed by the pool
+--- FAIL: TestIssue121SerializedSenderStrandsRequest (0.01s)
+=== RUN   TestIssue121UngatedShutdownWindow
+    asyncupdate_issue121_test.go:272: trials=10000 trials_with_stranded_request=13 stranded_requests=13
+--- PASS: TestIssue121UngatedShutdownWindow (49.23s)
+FAIL

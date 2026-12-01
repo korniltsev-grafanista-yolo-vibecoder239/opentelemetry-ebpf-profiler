@@ -1,0 +1,5 @@
+kernel: 7.0.0-42-generic x86_64, preempt: full (lazy) 
+go: go version go1.27.4 linux/amd64
+cilium/ebpf: github.com/cilium/ebpf v0.22.0
+base: 36fadc88 (open-telemetry main)
+machine: shared 16 cores; 1-min load average 17-25 during the runs (other agents), test scopes capped at CPUQuota=300%

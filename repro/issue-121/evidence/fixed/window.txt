@@ -1,0 +1,24 @@
+=== RUN   TestIssue121FixedGatedWindow
+=== RUN   TestIssue121FixedGatedWindow/ConcurrentCancel
+    asyncupdate_issue121_fixed_test.go:116: rounds=200 senders=9 stuck_in_send=0 stranded_in_queue=0 accepted_in_window=904 rejected=896
+=== RUN   TestIssue121FixedGatedWindow/ConcurrentClose
+    asyncupdate_issue121_fixed_test.go:116: rounds=200 senders=9 stuck_in_send=0 stranded_in_queue=0 accepted_in_window=925 rejected=875
+=== RUN   TestIssue121FixedGatedWindow/SerializedCancel
+    asyncupdate_issue121_fixed_test.go:116: rounds=200 senders=9 stuck_in_send=0 stranded_in_queue=0 accepted_in_window=104 rejected=1696
+=== RUN   TestIssue121FixedGatedWindow/SerializedClose
+    asyncupdate_issue121_fixed_test.go:116: rounds=200 senders=9 stuck_in_send=0 stranded_in_queue=0 accepted_in_window=97 rejected=1703
+--- PASS: TestIssue121FixedGatedWindow (0.07s)
+    --- PASS: TestIssue121FixedGatedWindow/ConcurrentCancel (0.02s)
+    --- PASS: TestIssue121FixedGatedWindow/ConcurrentClose (0.02s)
+    --- PASS: TestIssue121FixedGatedWindow/SerializedCancel (0.02s)
+    --- PASS: TestIssue121FixedGatedWindow/SerializedClose (0.02s)
+=== RUN   TestIssue121ConcurrentSendersBlockAfterCancel
+    asyncupdate_issue121_test.go:108: fixed pool detected; run the overlay-fixed variant
+--- SKIP: TestIssue121ConcurrentSendersBlockAfterCancel (0.00s)
+=== RUN   TestIssue121SerializedSenderStrandsRequest
+    asyncupdate_issue121_test.go:168: fixed pool detected; run the overlay-fixed variant
+--- SKIP: TestIssue121SerializedSenderStrandsRequest (0.00s)
+=== RUN   TestIssue121UngatedShutdownWindow
+    asyncupdate_issue121_test.go:272: trials=2000 trials_with_stranded_request=0 stranded_requests=0
+--- PASS: TestIssue121UngatedShutdownWindow (6.50s)
+PASS

@@ -1,0 +1,53 @@
+WARNING: DATA RACE
+Write at 0x00c0003b80c0 by goroutine 17:
+  github.com/cilium/ebpf/internal/sys.(*FD).Disown()
+      <gomodcache>/github.com/cilium/ebpf@v0.22.0/internal/sys/fd.go:55 +0x8e
+  github.com/cilium/ebpf/internal/sys.(*FD).Close()
+      <gomodcache>/github.com/cilium/ebpf@v0.22.0/internal/sys/fd_other.go:43 +0x47
+  github.com/cilium/ebpf.(*Map).Close()
+      <gomodcache>/github.com/cilium/ebpf@v0.22.0/map.go:1525 +0x45
+  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.TestUpdateExeIDToStackDeltas.deferwrap1()
+      <worktree>/processmanager/ebpf/ebpf_integration_test.go:116 +0xe
+  runtime.deferreturn()
+      <goroot>/src/runtime/panic.go:668 +0x53
+  testing.tRunner()
+      <goroot>/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      <goroot>/src/testing/testing.go:2260 +0x38
+
+Previous read at 0x00c0003b80c0 by goroutine 18:
+  github.com/cilium/ebpf/internal/sys.(*FD).Uint()
+      <gomodcache>/github.com/cilium/ebpf@v0.22.0/internal/sys/fd.go:41 +0x191
+  github.com/cilium/ebpf.(*Map).Delete()
+      <gomodcache>/github.com/cilium/ebpf@v0.22.0/map.go:1089 +0x167
+  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.(*asyncUpdateWorker).serve()
+      <worktree>/processmanager/ebpf/asyncupdate.go:116 +0x416
+  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.newAsyncMapUpdaterPool.gowrap1()
+      <worktree>/processmanager/ebpf/asyncupdate.go:57 +0x2e
+
+Goroutine 17 (running) created at:
+  testing.(*T).Run()
+      <goroot>/src/testing/testing.go:2260 +0xb12
+  testing.runTests.func1()
+      <goroot>/src/testing/testing.go:2744 +0x84
+  testing.tRunner()
+      <goroot>/src/testing/testing.go:2195 +0x21c
+  testing.runTests()
+      <goroot>/src/testing/testing.go:2742 +0x9e9
+  testing.(*M).Run()
+      <goroot>/src/testing/testing.go:2602 +0xf44
+  main.main()
+      _testmain.go:54 +0x164
+
+Goroutine 18 (running) created at:
+  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.newAsyncMapUpdaterPool()
+      <worktree>/processmanager/ebpf/asyncupdate.go:57 +0x1b9
+  go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.TestUpdateExeIDToStackDeltas()
+      <worktree>/processmanager/ebpf/ebpf_integration_test.go:136 +0x519
+  testing.tRunner()
+      <goroot>/src/testing/testing.go:2195 +0x21c
+  testing.(*T).Run.gowrap1()
+      <goroot>/src/testing/testing.go:2260 +0x38
+==================
+    testing.go:1867: race detected during execution of test
+--- FAIL: TestUpdateExeIDToStackDeltas (0.01s)

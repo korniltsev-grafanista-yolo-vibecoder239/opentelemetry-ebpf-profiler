@@ -1,0 +1,4 @@
+count50 cpu=1 races=1 pass=49 fail=1
+count50 cpu=2 races=1 pass=49 fail=1
+count50 cpu=4 races=1 pass=49 fail=1
+count50 cpu=16 races=1 pass=49 fail=1

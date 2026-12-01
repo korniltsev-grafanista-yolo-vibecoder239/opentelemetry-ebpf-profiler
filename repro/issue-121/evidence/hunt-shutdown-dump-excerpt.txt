@@ -1,0 +1,51 @@
+# Excerpt from the profiler race hunt goroutine dumps, taken 30 s after SIGINT
+# (source: <hunt>/.racehunt/profiler/cycle/dumps/, read-only; paths stripped).
+# Pool workers alive per dump (asyncUpdateWorker.serve) and EnqueueUpdate frames:
+#   hang-05-c6-uprobes-no-offcpu-30s.txt: serve=16 EnqueueUpdate=0
+#   hang-06-c7-offcpu-fork-no-heap-30s.txt: serve=16 EnqueueUpdate=0
+#   hang-12-c5-repro-uprobe-offcpu-30s.txt: serve=0 EnqueueUpdate=0
+#   hang-13-c6-uprobes-no-offcpu-30s.txt: serve=16 EnqueueUpdate=0
+#   hang-14-c7-offcpu-fork-no-heap-30s.txt: serve=16 EnqueueUpdate=0
+# hang-12 has no profiler goroutines left (the receiver had already died; FINDINGS A0).
+
+## hang-05-c6-uprobes-no-offcpu-30s.txt: goroutine 1 (receiver Shutdown, before stopProfiler/cancel) and the PID goroutine still synchronizing
+goroutine 1 [syscall]:
+syscall.Syscall(0x3, 0x390, 0x0, 0x0)
+golang.org/x/sys/unix.Close(0x390)
+github.com/cilium/ebpf/internal/unix.Close(...)
+github.com/cilium/ebpf/internal/sys.(*FD).Close(0xc001f362b8)
+github.com/cilium/ebpf/link.(*perfEvent).Close(0xc001466570)
+github.com/cilium/ebpf/link.(*perfEventLink).Close(0xc00377a000)
+go.opentelemetry.io/ebpf-profiler/probes/uprobe.(*probe).Unload(0xc000687a00)
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).Shutdown(0xc0001efda0, {0xc0006142c0?, 0xc0031996c0?})
+go.opentelemetry.io/collector/service/internal/graph.(*Graph).ShutdownAll(0xc000326070, {0x3d0daf0, 0x3eddc40}, {0x3cfd720, 0xc00037c120})
+go.opentelemetry.io/collector/service.(*Service).Shutdown(0xc0001dd680, {0x3d0daf0, 0x3eddc40})
+go.opentelemetry.io/collector/otelcol.(*Collector).shutdown(0xc0001ecc00, {0x3d0daf0, 0x3eddc40})
+go.opentelemetry.io/collector/otelcol.(*Collector).Run(0xc0001ecc00, {0x3d0daf0, 0x3eddc40})
+go.opentelemetry.io/collector/otelcol.NewCommand.func1(0xc0002be008, {0x254ca3a?, 0x7?, 0x2548006?})
+github.com/spf13/cobra.(*Command).execute(0xc0002be008, {0xc000140050, 0x3, 0x3})
+github.com/spf13/cobra.(*Command).ExecuteC(0xc0002be008)
+github.com/spf13/cobra.(*Command).Execute(0xc0002be008)
+main.runInteractive({0x3d18af8, {{0x25664eb, 0x15}, {0x25a66b0, 0x33}, {0x254751e, 0x3}, {}}, 0x0, {{{0x0, ...}, ...}, ...}, ...})
+main.run(...)
+main.main()
+goroutine 125 [sync.Mutex.Lock]:
+internal/sync.runtime_SemacquireMutex(0xc002ae4ea0?, 0x49?, 0xc002ae4d98?)
+internal/sync.(*Mutex).lockSlow(0xc000687a28)
+internal/sync.(*Mutex).Lock(0xc000687a28)
+sync.(*Mutex).Lock(0xc00371ae70?)
+go.opentelemetry.io/ebpf-profiler/probes/uprobe.(*probe).Attach(0xc000687a00, {0x3d151c0, 0xc0026233c0}, 0xc000e4a880, {{0xc002ae5048?, 0x79708c361460?}}, 0xc00371ae10?)
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping(0xc0003aa000, {0x3d151c0, 0xc0026233c0}, 0xc000e4a880, {{0xc00371ae10?, 0xc00371ad80?}}, 0xc00371ae10)
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping(0xc0003aa000, {0x3d151c0, 0xc0026233c0}, 0xc000e4a880, 0x1)
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1({0x797434727000, 0x189000, 0x5, 0x28000, 0x65, 0xe677aa, {0xc000981844, 0x23}})
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1({0x797434727000, 0x189000, 0x5, 0x28000, 0x65, 0xe677aa, {0xc000981844, 0x23}})
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings({0x3cf32b0, 0xc003982128}, 0xc002ae5a10)
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings(0xc0026233c0, 0xc0010a5260)
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess(0xc0003aa000, {0x3d151c0, 0xc0026233c0})
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents(0xc0022f2000, {0x3d0dc40, 0xc000384eb0})
+created by go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).StartPIDEventProcessor in goroutine 1
+
+## one of the 16 pool workers in the same dump (still in its select: the pool context is not cancelled yet)
+goroutine 77 [select]:
+go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.(*asyncUpdateWorker).serve(0xc0003fa168)
+created by go.opentelemetry.io/ebpf-profiler/processmanager/ebpf.newAsyncMapUpdaterPool in goroutine 1
