@@ -17,9 +17,12 @@ import (
 	"io"
 	"sort"
 	"strings"
+	"sync/atomic"
 	"unsafe"
 
+	"go.opentelemetry.io/ebpf-profiler/internal/log"
 	"go.opentelemetry.io/ebpf-profiler/libpf"
+	"go.opentelemetry.io/ebpf-profiler/libpf/memfault"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfbufio"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfunsafe"
@@ -344,7 +347,7 @@ func extractGoPclntab(ef *pfelf.File) (data []byte, offset int64, err error) {
 			if start >= end {
 				return nil, 0, fmt.Errorf("invalid .gopclntab symbols: %v-%v", start, end)
 			}
-			data, err = ef.VirtualMemory(int64(start), int(end-start), maxBytesGoPclntab)
+			data, err = ef.VirtualMemoryView(int64(start), int(end-start), maxBytesGoPclntab)
 			if err != nil {
 				return nil, 0, fmt.Errorf("failed to load .gopclntab via symbols: %v", err)
 			}
@@ -383,14 +386,32 @@ type Gopclntab struct {
 
 	// These are read-only byte slices to various areas within .gopclntab
 	// (subslices of data []byte). Since 'data' a slice returned by pfelf.File
-	// it can be allocated or mmapped read-only data. To keep memory usage
-	// and GC stress minimal the returned strings (symbol and file names) refer
-	// to this data directly (via unsafe.String).
+	// it can be allocated or mmapped read-only data. Internally, strings
+	// (symbol and file names) refer to this data directly (via unsafe.String),
+	// and Symbolize interns them before returning. All accesses must be
+	// guarded with memfault, as the mapped file can be truncated.
 	functab, funcnametab, filetab, pctab, cutab []byte
+
+	// faulted is set once an access to the data faulted, typically because
+	// the mapped file was truncated. The data is not used after that.
+	faulted atomic.Bool
 }
 
 // LookupSymbol searches for a given symbol in .gopclntab.
-func (g *Gopclntab) LookupSymbol(symbol libpf.SymbolName) (*libpf.Symbol, error) {
+func (g *Gopclntab) LookupSymbol(symbol libpf.SymbolName) (sym *libpf.Symbol, err error) {
+	if g.faulted.Load() {
+		return nil, memfault.ErrFault
+	}
+	defer func() {
+		if errors.Is(err, memfault.ErrFault) {
+			g.setFaulted(err)
+		}
+	}()
+	defer memfault.Recover(memfault.Enable(), &err)
+	return g.lookupSymbol(symbol)
+}
+
+func (g *Gopclntab) lookupSymbol(symbol libpf.SymbolName) (*libpf.Symbol, error) {
 	symString := string(symbol)
 	for i := 0; i < g.numFuncs; i++ {
 		_, funcOff := g.getFuncMapEntry(i)
@@ -415,7 +436,19 @@ func (g *Gopclntab) LookupSymbol(symbol libpf.SymbolName) (*libpf.Symbol, error)
 
 // NewGopclntab parses and returns the parsed data for further operations.
 // Returns ErrNoPclntab when the file contains no gopclntab data.
-func NewGopclntab(ef *pfelf.File) (*Gopclntab, error) {
+//
+// The Gopclntab reads the .gopclntab through a view of the memory mapped
+// file, which it keeps alive past the File's Close. Other processes can
+// truncate that file at any time (e.g. a user truncating or rewriting their
+// copy of a Go binary that has exited, while another copy with the same
+// FileID still runs), so every access to the view is guarded against memory
+// faults. After a fault the Gopclntab stops symbolizing.
+func NewGopclntab(ef *pfelf.File) (g *Gopclntab, err error) {
+	defer memfault.Recover(memfault.Enable(), &err)
+	return newGopclntab(ef)
+}
+
+func newGopclntab(ef *pfelf.File) (*Gopclntab, error) {
 	data, headerOffset, err := extractGoPclntab(ef)
 	if err != nil {
 		return nil, err
@@ -617,8 +650,40 @@ func (g *Gopclntab) mapPcval(offs int32, startPc, pc uint) (int32, bool) {
 	return p.val, true
 }
 
-// Symbolize returns the file, line and function information for given PC
-func (g *Gopclntab) Symbolize(pc uintptr) (sourceFile string, line uint, funcName string) {
+// setFaulted disables further use of the pclntab data after a memory fault.
+func (g *Gopclntab) setFaulted(err error) {
+	if !g.faulted.Swap(true) {
+		log.Warnf("Disabling Go symbolization from .gopclntab: %v", err)
+	}
+}
+
+// Symbolize returns the file, line and function information for given PC.
+// The names are interned while the access to the mapped file is guarded, so
+// the returned values do not refer to the mapping. Returns empty values if the
+// PC is not found or the backing file faulted.
+func (g *Gopclntab) Symbolize(pc uintptr) (sourceFile libpf.String, line uint,
+	funcName libpf.String) {
+	if g.faulted.Load() {
+		return libpf.NullString, 0, libpf.NullString
+	}
+	var err error
+	defer func() {
+		if err != nil {
+			g.setFaulted(err)
+			sourceFile, line, funcName = libpf.NullString, 0, libpf.NullString
+		}
+	}()
+	defer memfault.Recover(memfault.Enable(), &err)
+	file, line, fn := g.symbolize(pc)
+	if fn == "" {
+		return libpf.NullString, 0, libpf.NullString
+	}
+	return libpf.Intern(file), line, libpf.Intern(fn)
+}
+
+// symbolize returns strings that refer to the mapped pclntab data, and must be
+// called with memory faults guarded.
+func (g *Gopclntab) symbolize(pc uintptr) (sourceFile string, line uint, funcName string) {
 	// Binary search for the matching go function maps entry. The search
 	// lambda makes 'sort.Search' return the first entry that is larger
 	// than the pc. Thus -1 is needed to get index for the first entry
@@ -854,8 +919,14 @@ func resolveFunctionUnwindInfo(r libpf.ViewAtReader, g *Gopclntab, arch elf.Mach
 }
 
 // Parse Golang .gopclntab spdelta tables and try to produce minified intervals
-// by using large frame pointer ranges when possible
-func (ee *elfExtractor) parseGoPclntab() error {
+// by using large frame pointer ranges when possible. The pclntab is read from
+// the memory mapped file, so faults from a concurrent truncation are guarded.
+func (ee *elfExtractor) parseGoPclntab() (err error) {
+	defer memfault.Recover(memfault.Enable(), &err)
+	return ee.parseGoPclntabUnguarded()
+}
+
+func (ee *elfExtractor) parseGoPclntabUnguarded() error {
 	g, err := NewGopclntab(ee.file)
 	if errors.Is(err, errNoPclntab) {
 		return nil

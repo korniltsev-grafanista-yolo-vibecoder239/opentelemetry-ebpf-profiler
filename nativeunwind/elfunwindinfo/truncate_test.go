@@ -14,6 +14,7 @@ import (
 
 	"github.com/stretchr/testify/require"
 
+	"go.opentelemetry.io/ebpf-profiler/libpf"
 	"go.opentelemetry.io/ebpf-profiler/libpf/pfelf"
 )
 
@@ -85,15 +86,15 @@ func TestGopclntabSymbolizeAfterTruncate(t *testing.T) {
 	require.NoError(t, err)
 	pc := uintptr(sym.Address) + 1
 	file, line, fn := g.Symbolize(pc)
-	require.Equal(t, "runtime.main", fn)
+	require.Equal(t, "runtime.main", fn.String())
 	t.Logf("before truncate: %s %s:%d", fn, file, line)
 
 	require.NoError(t, os.Truncate(path, 0))
 	file, line, fn = g.Symbolize(pc)
 	t.Logf("after truncate: %q %q:%d", fn, file, line)
-	require.Empty(t, fn)
+	require.Equal(t, libpf.NullString, fn)
 	_, _, fn = g.Symbolize(pc)
-	require.Empty(t, fn)
+	require.Equal(t, libpf.NullString, fn)
 }
 
 // TestParseAfterTruncate shrinks the file after pfelf.Open (which creates
@@ -104,11 +105,13 @@ func TestParseAfterTruncate(t *testing.T) {
 	exe, err := os.Executable()
 	require.NoError(t, err)
 	cases := map[string]struct {
-		file  string
-		parse func(ef *pfelf.File) error
+		file    string
+		parse   func(ef *pfelf.File) error
+		wantErr bool
 	}{
 		"NewGopclntab": {
-			file: exe,
+			file:    exe,
+			wantErr: true,
 			parse: func(ef *pfelf.File) error {
 				g, err := NewGopclntab(ef)
 				if err == nil {
@@ -118,9 +121,12 @@ func TestParseAfterTruncate(t *testing.T) {
 			},
 		},
 		"ExtractELF/go": {
-			file:  exe,
-			parse: extractOpened,
+			file:    exe,
+			parse:   extractOpened,
+			wantErr: true,
 		},
+		// Without a fault this ends with empty stack deltas and no error,
+		// as for any unreadable .eh_frame. Only the crash matters here.
 		"ExtractELF/libc": {
 			file:  "/usr/lib/x86_64-linux-gnu/libc.so.6",
 			parse: extractOpened,
@@ -143,13 +149,15 @@ func TestParseAfterTruncate(t *testing.T) {
 			require.NoError(t, os.Truncate(path, 0))
 			err = tc.parse(ef)
 			t.Logf("parse after truncate: %v", err)
-			require.Error(t, err)
+			if tc.wantErr {
+				require.Error(t, err)
+			}
 		})
 	}
 }
 
 func extractOpened(ef *pfelf.File) error {
-	ref := pfelf.NewReferenceWithOpenFunc("/x", nil, func() (*pfelf.File, error) {
+	ref := pfelf.NewReferenceWithOpenFunc("/nonexistent/x", os.DirFS("/"), func() (*pfelf.File, error) {
 		return ef, nil
 	})
 	_, err := ExtractELF(ref)

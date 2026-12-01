@@ -11,6 +11,7 @@ import (
 	"syscall"
 
 	"go.opentelemetry.io/ebpf-profiler/libpf"
+	"go.opentelemetry.io/ebpf-profiler/libpf/memfault"
 )
 
 // ReaderAt reads a memory-mapped file.
@@ -55,7 +56,12 @@ func (r *ReaderAt) ReadAt(p []byte, off int64) (int, error) {
 	if off < 0 || int64(len(r.data)) < off {
 		return 0, fmt.Errorf("mmap: invalid ReadAt offset %d", off)
 	}
-	n := copy(p, r.data[off:])
+	// The file may have been truncated by someone else since it was mapped,
+	// so a fault reading the mapping is turned into an error.
+	n, err := memfault.Copy(p, r.data[off:])
+	if err != nil {
+		return 0, err
+	}
 	if n < len(p) {
 		return n, io.EOF
 	}
@@ -63,7 +69,10 @@ func (r *ReaderAt) ReadAt(p []byte, off int64) (int, error) {
 }
 
 // ViewAt implements the libpf.ViewAtReader interface. The returned view
-// extends up to the end of the mapping.
+// extends up to the end of the mapping. Views point into a shared mapping of
+// a file that other processes may truncate: reading them faults (SIGBUS) in
+// that case, so they must only be accessed with faults guarded, see package
+// memfault.
 func (r *ReaderAt) ViewAt(offs int64, minLen int) ([]byte, error) {
 	if offs < 0 {
 		return nil, fmt.Errorf("mmap: negative ViewAt offset %d", offs)
@@ -90,7 +99,8 @@ func (r *ReaderAt) Unpin(h libpf.PinHandle) {}
 var _ libpf.StableViewer = &ReaderAt{}
 
 // StableViewAt returns a zero-copy view of length bytes starting at offs,
-// or nil if the range is out of bounds.
+// or nil if the range is out of bounds. The view must only be accessed with
+// faults guarded, see ViewAt.
 func (r *ReaderAt) StableViewAt(offs int64, length int) []byte {
 	if offs < 0 || length <= 0 || offs >= int64(r.Len()) ||
 		int64(r.Len())-offs < int64(length) {
