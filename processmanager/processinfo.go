@@ -486,6 +486,21 @@ func compareMapping(a, b Mapping) int {
 	return 0
 }
 
+// releaseUnpublishedMappings drops the executable references that
+// newFrameMapping took for mappings of a SynchronizeProcess pass that is
+// abandoned before the mappings are published in processInfo.mappings.
+// Only published mappings are released by processRemovedMapping and
+// processPIDExit, so without this the references would never reach zero
+// and the executables would stay loaded in eBPF for the profiler lifetime.
+func (pm *ProcessManager) releaseUnpublishedMappings(mpAdd []*Mapping) {
+	for _, m := range mpAdd {
+		fileID := host.FileIDFromLibpf(m.FrameMapping.Value().File.Value().FileID)
+		if err := pm.eim.DecRef(fileID); err != nil {
+			log.Errorf("Failed to release executable %s: %v", fileID.StringNoQuotes(), err)
+		}
+	}
+}
+
 // processPIDExit informs the ProcessManager that a process exited and no longer will be scheduled.
 // exitKTime is stored for later processing in ProcessedUntil, when traces up to this time have been
 // processed. There can be a race condition if we can not clean up the references for this process
@@ -757,12 +772,14 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 			// inspect it. Exiting here keeps the PID in the eBPF maps so
 			// we avoid a notification flood to resynchronize.
 			pm.mappingStats.errProcPerm.Add(1)
+			pm.releaseUnpublishedMappings(mpAdd)
 			return
 		case errors.Is(err, process.ErrNoMappings):
 			// When no mappings can be extracted but the process is still alive,
 			// do not trigger a process exit to avoid unloading process metadata.
 			// As it's likely that a future iteration can extract mappings from a
 			// different thread in the process, notify eBPF to enable further notifications.
+			pm.releaseUnpublishedMappings(mpAdd)
 			pm.ebpf.RemoveReportedPID(pid)
 			return
 		case os.IsNotExist(err):
@@ -770,6 +787,7 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 			// we expect to lose the race sometimes and thus expect to hit os.IsNotExist.
 			pm.mappingStats.errProcNotExist.Add(1)
 			log.Debugf("removing pid due to mappings read error: %v", err)
+			pm.releaseUnpublishedMappings(mpAdd)
 			pm.processPIDExit(pid)
 			return
 		default:
@@ -779,6 +797,7 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 				pm.mappingStats.errProcESRCH.Add(1)
 			}
 			log.Debugf("removing pid due to mappings read error: %v", err)
+			pm.releaseUnpublishedMappings(mpAdd)
 			pm.processPIDExit(pid)
 			return
 		}
