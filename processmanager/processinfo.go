@@ -22,6 +22,7 @@ import (
 	"syscall"
 	"time"
 
+	cebpf "github.com/cilium/ebpf"
 	"go.opentelemetry.io/otel/attribute"
 	"golang.org/x/sys/unix"
 
@@ -318,32 +319,51 @@ func (pm *ProcessManager) getELFInfo(pr process.Process, mapping *process.RawMap
 	return info
 }
 
-func (pm *ProcessManager) processNewMapping(pid libpf.PID, m *Mapping) uint64 {
+// processNewMapping inserts the pid_page_to_mapping_info prefixes of m. It
+// returns the number of prefixes inserted and the resulting state, which the
+// caller stores in the mapping so that a failed insert is retried at the next
+// synchronization and not deleted when the mapping goes away.
+func (pm *ProcessManager) processNewMapping(pid libpf.PID, m *Mapping) (uint64, lpmState) {
 	mf := m.FrameMapping.Value()
 
 	// Update the eBPF maps with information about this mapping.
 	prefixes, err := lpm.CalculatePrefixList(uint64(m.Vaddr), uint64(m.Vaddr+mf.End-mf.Start))
 	if err != nil {
 		log.Errorf("Failed to create LPM entries for PID %d: %v", pid, err)
-		return 0
+		return 0, lpmNone
+	}
+
+	bias := uint64(m.Vaddr - mf.Start)
+	if _, err = support.EncodeBiasAndUnwindProgram(bias, support.ProgUnwindNative); err != nil {
+		// The same for every prefix and every retry.
+		log.Errorf("Failed to update pid_page_to_mapping_info (pid: %d, mapping: 0x%x): %v",
+			pid, uint64(m.Vaddr), err)
+		return 0, lpmNone
 	}
 
 	added := uint64(0)
-	bias := uint64(m.Vaddr - mf.Start)
 	fileID := uint64(host.FileIDFromLibpf(mf.File.Value().FileID))
 	for _, prefix := range prefixes {
 		if err = pm.ebpf.UpdatePidPageMappingInfo(pid, prefix, fileID, bias); err != nil {
 			log.Errorf("Failed to update pid_page_to_mapping_info (pid: %d, page: 0x%x/%d): %v",
 				pid, prefix.Key, prefix.Length, err)
-			break
+			return added, lpmIncomplete
 		}
 		added++
 	}
-	return added
+	return added, lpmComplete
 }
 
 func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint64 {
 	mf := m.FrameMapping.Value()
+	fileID := host.FileIDFromLibpf(mf.File.Value().FileID)
+	defer pm.eim.DecRef(fileID)
+
+	if m.lpm == lpmNone {
+		// Nothing was inserted for this mapping.
+		return 0
+	}
+
 	prefixes, err := lpm.CalculatePrefixList(uint64(m.Vaddr), uint64(m.Vaddr+mf.End-mf.Start))
 	if err != nil {
 		log.Errorf("Failed to create LPM entries for PID %d: %v", pid, err)
@@ -352,11 +372,14 @@ func (pm *ProcessManager) processRemovedMapping(pid libpf.PID, m *Mapping) uint6
 
 	deleted, err := pm.ebpf.DeletePidPageMappingInfo(pid, prefixes)
 	if err != nil {
-		log.Errorf("Failed to delete mappings for PID %d: %v", pid, err)
+		if m.lpm == lpmIncomplete && errors.Is(err, cebpf.ErrKeyNotExist) {
+			// Expected: some prefixes were never inserted.
+			log.Debugf("Deleted %d of %d prefixes of an incomplete mapping for PID %d",
+				deleted, len(prefixes), pid)
+		} else {
+			log.Errorf("Failed to delete mappings for PID %d: %v", pid, err)
+		}
 	}
-
-	fileID := host.FileIDFromLibpf(mf.File.Value().FileID)
-	pm.eim.DecRef(fileID)
 	return deleted
 }
 
@@ -666,7 +689,8 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 	interpretersValid := make(libpf.Set[util.OnDiskFileIdentifier], numInterpreters)
 	capHint := max(32, min(len(oldMappings), 256))
 	mappings := make([]Mapping, 0, capHint)
-	mpAdd := make([]*Mapping, 0, capHint)
+	// Indices into mappings: the slice may still grow while it is filled.
+	mpAdd := make([]int, 0, capHint)
 
 	pm.mappingStats.numProcAttempts.Add(1)
 	start := time.Now()
@@ -703,10 +727,12 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 
 		if mappingNeeded {
 			var fm libpf.FrameMapping
+			state := lpmComplete
 			if oldm, ok := mpRemove[m.Vaddr]; ok {
 				if oldm.Length == m.Length && oldm.Device == m.Device && oldm.Inode == m.Inode {
 					delete(mpRemove, m.Vaddr)
 					fm = oldm.FrameMapping
+					state = oldm.lpm
 				}
 			}
 			newMapping := false
@@ -731,9 +757,11 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 					Device:       m.Device,
 					Inode:        m.Inode,
 					FrameMapping: fm,
+					lpm:          state,
 				})
-				if newMapping {
-					mpAdd = append(mpAdd, &mappings[len(mappings)-1])
+				// Retry the prefixes of a mapping whose insert failed earlier.
+				if newMapping || state == lpmIncomplete {
+					mpAdd = append(mpAdd, len(mappings)-1)
 				}
 			}
 		}
@@ -804,8 +832,11 @@ func (pm *ProcessManager) SynchronizeProcess(pr process.Process) {
 
 	// Add new mappings
 	numChanges = 0
-	for _, m := range mpAdd {
-		numChanges += pm.processNewMapping(pid, m)
+	for _, idx := range mpAdd {
+		m := &mappings[idx]
+		added, state := pm.processNewMapping(pid, m)
+		m.lpm = state
+		numChanges += added
 	}
 
 	pm.mu.Lock()

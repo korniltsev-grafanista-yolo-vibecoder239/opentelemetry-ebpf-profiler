@@ -159,7 +159,25 @@ type Mapping struct {
 
 	// FrameMapping data for this mapping.
 	FrameMapping libpf.FrameMapping
+
+	// lpm records whether the pid_page_to_mapping_info prefixes of this
+	// mapping are in place.
+	lpm lpmState
 }
+
+// lpmState is the state of a native mapping's pid_page_to_mapping_info prefixes.
+type lpmState uint8
+
+const (
+	// lpmComplete: all prefixes were inserted.
+	lpmComplete lpmState = iota
+	// lpmIncomplete: an insert failed (e.g. the map was full); the missing
+	// prefixes are retried at the next synchronization.
+	lpmIncomplete
+	// lpmNone: the mapping cannot be represented (e.g. its bias does not fit);
+	// nothing was inserted and there is nothing to delete.
+	lpmNone
+)
 
 // GetOnDiskFileIdentifier returns the OnDiskFileIdentifier for the mapping
 func (m *Mapping) GetOnDiskFileIdentifier() util.OnDiskFileIdentifier {
