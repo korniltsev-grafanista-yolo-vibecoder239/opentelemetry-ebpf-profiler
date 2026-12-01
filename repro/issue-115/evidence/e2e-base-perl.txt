@@ -1,0 +1,14 @@
+== py-exec-perl: PID 717667, split at EXEC
+  A: samples=141 comm={'python3.12': 141} exe={'python3.12': 136, 'perl': 5} exe!=comm=5
+     interpreter samples with the wrong executable: {'python3.12 frames on exe perl': 5}
+     frame types (samples containing): {'cpython': 140, 'native': 140, 'abort-marker': 1, 'kernel': 4}
+     leaf frames: {'cpython:a_leaf': 140}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1}
+  B: samples=367 comm={'perl': 367} exe={'perl': 367} exe!=comm=0
+     frame types (samples containing): {'native': 364, 'perl': 364, 'kernel': 6, 'abort-marker': 3}
+     leaf frames: {}
+     error frames: {'ERR_NATIVE_NO_PID_PAGE_MAPPING': 1, 'ERR_NATIVE_UNSUPPORTED_MAPPING': 2}
+py-exec-perl: proc data entry present in 38 of 39 polls before the exec; after it: never present, first absent at +0.05 s (204 polls)
+metric deltas per scenario:
+  py-exec-perl: {'python_frames': 796, 'python_errors_no_proc_info': 1, 'perl_frames': 3289}
+'Failed to unload interpreter' lines: {'other PIDs': 26}

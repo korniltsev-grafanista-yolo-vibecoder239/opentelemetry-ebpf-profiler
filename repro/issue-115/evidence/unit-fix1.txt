@@ -1,69 +1,78 @@
 === RUN   TestIssue115Helper
 --- PASS: TestIssue115Helper (0.00s)
 === RUN   TestIssue115ExecSameTypeKeepsProcData
-=== RUN   TestIssue115ExecSameTypeKeepsProcData/go
-    interpswap_test.go:498: go proc data operations: UpdateProcData(go, 2511371), DeleteProcData(go, 2511371), UpdateProcData(go, 2511371), DeleteProcData(go, 2511371)
 === RUN   TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12
-    interpswap_test.go:498: cpython proc data operations: UpdateProcData(cpython, 2511425), DeleteProcData(cpython, 2511425), UpdateProcData(cpython, 2511425), DeleteProcData(cpython, 2511425)
+    interpswap_test.go:592: cpython proc data operations: UpdateProcData(cpython, 814164), DeleteProcData(cpython, 814164), UpdateProcData(cpython, 814164), DeleteProcData(cpython, 814164)
 === RUN   TestIssue115ExecSameTypeKeepsProcData/node-copy
-time=2026-12-01T11:37:44.858Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
-    interpswap_test.go:498: v8js proc data operations: UpdateProcData(v8js, 2511701), DeleteProcData(v8js, 2511701), UpdateProcData(v8js, 2511701), DeleteProcData(v8js, 2511701)
+time=2026-12-01T12:07:08.243Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:592: v8js proc data operations: UpdateProcData(v8js, 814223), DeleteProcData(v8js, 814223), UpdateProcData(v8js, 814223), DeleteProcData(v8js, 814223)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/threadcontext-exe-to-lib
+    interpswap_test.go:592: thread-context proc data operations: UpdateProcData(thread-context, 814465), DeleteProcData(thread-context, 814465), UpdateProcData(thread-context, 814465), DeleteProcData(thread-context, 814465)
 === RUN   TestIssue115ExecSameTypeKeepsProcData/perl-copy
-    interpswap_test.go:498: perl proc data operations: UpdateProcData(perl, 2512258), DeleteProcData(perl, 2512258), UpdateProcData(perl, 2512258), DeleteProcData(perl, 2512258)
---- PASS: TestIssue115ExecSameTypeKeepsProcData (0.62s)
-    --- PASS: TestIssue115ExecSameTypeKeepsProcData/go (0.05s)
-    --- PASS: TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12 (0.12s)
-    --- PASS: TestIssue115ExecSameTypeKeepsProcData/node-copy (0.42s)
+    interpswap_test.go:592: perl proc data operations: UpdateProcData(perl, 814469), DeleteProcData(perl, 814469), UpdateProcData(perl, 814469), DeleteProcData(perl, 814469)
+=== RUN   TestIssue115ExecSameTypeKeepsProcData/go
+    interpswap_test.go:592: go proc data operations: UpdateProcData(go, 814481), DeleteProcData(go, 814481), UpdateProcData(go, 814481), DeleteProcData(go, 814481)
+--- PASS: TestIssue115ExecSameTypeKeepsProcData (0.72s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/node-copy (0.40s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/threadcontext-exe-to-lib (0.15s)
     --- PASS: TestIssue115ExecSameTypeKeepsProcData/perl-copy (0.02s)
+    --- PASS: TestIssue115ExecSameTypeKeepsProcData/go (0.04s)
 === RUN   TestIssue115PIDReuseSameTypeKeepsProcData
-=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/go
-    interpswap_test.go:528: go proc data operations: UpdateProcData(go, 2512329), DeleteProcData(go, 2512329), UpdateProcData(go, 2512329), DeleteProcData(go, 2512329)
-=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
-    interpswap_test.go:528: cpython proc data operations: UpdateProcData(cpython, 2512373), DeleteProcData(cpython, 2512373), UpdateProcData(cpython, 2512373), DeleteProcData(cpython, 2512373)
-=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
-time=2026-12-01T11:37:45.568Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
-    interpswap_test.go:528: v8js proc data operations: UpdateProcData(v8js, 2512613), DeleteProcData(v8js, 2512613), UpdateProcData(v8js, 2512613), DeleteProcData(v8js, 2512613)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/threadcontext-exe-to-lib
+    interpswap_test.go:621: thread-context proc data operations: UpdateProcData(thread-context, 814570), DeleteProcData(thread-context, 814570), UpdateProcData(thread-context, 814570), DeleteProcData(thread-context, 814570)
 === RUN   TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy
-    interpswap_test.go:528: perl proc data operations: UpdateProcData(perl, 2513158), DeleteProcData(perl, 2513158), UpdateProcData(perl, 2513158), DeleteProcData(perl, 2513158)
---- PASS: TestIssue115PIDReuseSameTypeKeepsProcData (0.62s)
-    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/go (0.04s)
-    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12 (0.12s)
-    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/node-copy (0.44s)
+    interpswap_test.go:621: perl proc data operations: UpdateProcData(perl, 814580), DeleteProcData(perl, 814580), UpdateProcData(perl, 814580), DeleteProcData(perl, 814580)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/go
+    interpswap_test.go:621: go proc data operations: UpdateProcData(go, 814600), DeleteProcData(go, 814600), UpdateProcData(go, 814600), DeleteProcData(go, 814600)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12
+    interpswap_test.go:621: cpython proc data operations: UpdateProcData(cpython, 814622), DeleteProcData(cpython, 814622), UpdateProcData(cpython, 814622), DeleteProcData(cpython, 814622)
+=== RUN   TestIssue115PIDReuseSameTypeKeepsProcData/node-copy
+time=2026-12-01T12:07:09.267Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:621: v8js proc data operations: UpdateProcData(v8js, 814691), DeleteProcData(v8js, 814691), UpdateProcData(v8js, 814691), DeleteProcData(v8js, 814691)
+--- PASS: TestIssue115PIDReuseSameTypeKeepsProcData (0.72s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/threadcontext-exe-to-lib (0.14s)
     --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/perl-copy (0.02s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/go (0.05s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/python3.11-to-3.12 (0.11s)
+    --- PASS: TestIssue115PIDReuseSameTypeKeepsProcData/node-copy (0.39s)
 === RUN   TestIssue115PIDReuseAfterHandledExit
 === RUN   TestIssue115PIDReuseAfterHandledExit/go
-    interpswap_test.go:555: go proc data operations: UpdateProcData(go, 2513204), DeleteProcData(go, 2513204), UpdateProcData(go, 2513204), DeleteProcData(go, 2513204)
+    interpswap_test.go:649: go proc data operations: UpdateProcData(go, 814891), DeleteProcData(go, 814891), UpdateProcData(go, 814891), DeleteProcData(go, 814891)
 === RUN   TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12
-    interpswap_test.go:555: cpython proc data operations: UpdateProcData(cpython, 2513317), DeleteProcData(cpython, 2513317), UpdateProcData(cpython, 2513317), DeleteProcData(cpython, 2513317)
+    interpswap_test.go:649: cpython proc data operations: UpdateProcData(cpython, 814912), DeleteProcData(cpython, 814912), UpdateProcData(cpython, 814912), DeleteProcData(cpython, 814912)
 === RUN   TestIssue115PIDReuseAfterHandledExit/node-copy
-time=2026-12-01T11:37:46.201Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
-    interpswap_test.go:555: v8js proc data operations: UpdateProcData(v8js, 2513559), DeleteProcData(v8js, 2513559), UpdateProcData(v8js, 2513559), DeleteProcData(v8js, 2513559)
+time=2026-12-01T12:07:09.861Z level=WARN msg="Failed to load /usr/bin/node (0x906cd1cff3bbd990): unable to read '_ZN2v88internal7Version6major_E': symbol not found"
+    interpswap_test.go:649: v8js proc data operations: UpdateProcData(v8js, 815013), DeleteProcData(v8js, 815013), UpdateProcData(v8js, 815013), DeleteProcData(v8js, 815013)
+=== RUN   TestIssue115PIDReuseAfterHandledExit/threadcontext-exe-to-lib
+    interpswap_test.go:649: thread-context proc data operations: UpdateProcData(thread-context, 815342), DeleteProcData(thread-context, 815342), UpdateProcData(thread-context, 815342), DeleteProcData(thread-context, 815342)
 === RUN   TestIssue115PIDReuseAfterHandledExit/perl-copy
-    interpswap_test.go:555: perl proc data operations: UpdateProcData(perl, 2514071), DeleteProcData(perl, 2514071), UpdateProcData(perl, 2514071), DeleteProcData(perl, 2514071)
---- PASS: TestIssue115PIDReuseAfterHandledExit (0.61s)
-    --- PASS: TestIssue115PIDReuseAfterHandledExit/go (0.06s)
+    interpswap_test.go:649: perl proc data operations: UpdateProcData(perl, 815352), DeleteProcData(perl, 815352), UpdateProcData(perl, 815352), DeleteProcData(perl, 815352)
+--- PASS: TestIssue115PIDReuseAfterHandledExit (0.78s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/go (0.05s)
     --- PASS: TestIssue115PIDReuseAfterHandledExit/python3.11-to-3.12 (0.12s)
-    --- PASS: TestIssue115PIDReuseAfterHandledExit/node-copy (0.42s)
-    --- PASS: TestIssue115PIDReuseAfterHandledExit/perl-copy (0.02s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/node-copy (0.43s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/threadcontext-exe-to-lib (0.16s)
+    --- PASS: TestIssue115PIDReuseAfterHandledExit/perl-copy (0.03s)
 === RUN   TestIssue115SameBinaryRefreshesProcData
 === RUN   TestIssue115SameBinaryRefreshesProcData/exec
-    interpswap_test.go:625: AutoTLSKeyAddr before exec 0x5de5ef40e3ec, after 0x5de5ef40e3ec, new image [0x598164900000, 0x598167daa000)
-    interpswap_test.go:627: 
-        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:627
+    interpswap_test.go:719: AutoTLSKeyAddr before exec 0x5d95cea033ec, after 0x5d95cea033ec, new image [0x63962f2db000, 0x639632785000)
+    interpswap_test.go:721: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:721
         	Error:      	Should be true
         	Test:       	TestIssue115SameBinaryRefreshesProcData/exec
-        	Messages:   	AutoTLSKeyAddr 0x5de5ef40e3ec is outside the new image [0x598164900000, 0x598167daa000): stale proc data
+        	Messages:   	AutoTLSKeyAddr 0x5d95cea033ec is outside the new image [0x63962f2db000, 0x639632785000): stale proc data
 === RUN   TestIssue115SameBinaryRefreshesProcData/pid-reuse
-    interpswap_test.go:625: AutoTLSKeyAddr before pid-reuse 0x56d25d2123ec, after 0x56d25d2123ec, new image [0x60f6e65ed000, 0x60f6e9a97000)
-    interpswap_test.go:627: 
-        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:627
+    interpswap_test.go:719: AutoTLSKeyAddr before pid-reuse 0x5f09bd8863ec, after 0x5f09bd8863ec, new image [0x633ad52c0000, 0x633ad876a000)
+    interpswap_test.go:721: 
+        	Error Trace:	~/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-115-interp-swap-repro/processmanager/interpswap_test.go:721
         	Error:      	Should be true
         	Test:       	TestIssue115SameBinaryRefreshesProcData/pid-reuse
-        	Messages:   	AutoTLSKeyAddr 0x56d25d2123ec is outside the new image [0x60f6e65ed000, 0x60f6e9a97000): stale proc data
+        	Messages:   	AutoTLSKeyAddr 0x5f09bd8863ec is outside the new image [0x633ad52c0000, 0x633ad876a000): stale proc data
 --- FAIL: TestIssue115SameBinaryRefreshesProcData (0.13s)
-    --- FAIL: TestIssue115SameBinaryRefreshesProcData/exec (0.06s)
+    --- FAIL: TestIssue115SameBinaryRefreshesProcData/exec (0.07s)
     --- FAIL: TestIssue115SameBinaryRefreshesProcData/pid-reuse (0.06s)
 === RUN   TestIssue115CoexistingSameTypeInstances
-    interpswap_test.go:656: documents a known remaining gap; set ISSUE115_KNOWN_GAPS=1
+    interpswap_test.go:750: documents a known remaining gap; set ISSUE115_KNOWN_GAPS=1
 --- SKIP: TestIssue115CoexistingSameTypeInstances (0.00s)
 FAIL
