@@ -1,0 +1,33 @@
+# Profiler config for the issue 122 end-to-end check. Only CPU 13 is sampled;
+# the scenario pins the workloads to it with taskset. Samples go to the local
+# sink (sink/), metrics to 127.0.0.1:48922.
+receivers:
+  profiling:
+    samples_per_second: 97
+    reporter_interval: 2s
+    monitor_interval: 2s
+    send_error_frames: true
+    pin_cpu_ids: "13"
+    bpf_fs_root: /sys/fs/bpf/kk-issue-122/
+exporters:
+  otlp_grpc:
+    endpoint: 127.0.0.1:48923
+    compression: none
+    tls:
+      insecure: true
+service:
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: detailed
+      readers:
+        - pull:
+            exporter:
+              prometheus:
+                host: 127.0.0.1
+                port: 48922
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [otlp_grpc]

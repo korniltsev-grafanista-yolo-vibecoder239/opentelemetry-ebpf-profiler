@@ -1,0 +1,40 @@
+/* Template for the issue 122 native "release" binaries. build-c.sh replaces RELN
+ * with the release number and emits PADN padding functions in front of the hot
+ * functions, so each release has its hot code at different addresses and with
+ * different stack frames. Built without frame pointers, so unwinding relies on
+ * the stack deltas the profiler extracted from .eh_frame. */
+#include <stdio.h>
+#include <stdlib.h>
+#include <time.h>
+#include <unistd.h>
+
+#include "pad.h"
+
+__attribute__((noinline)) unsigned long releaseRELN_inner(unsigned long x)
+{
+	volatile unsigned long buf[STACKN];
+	for (int i = 0; i < 1000; i++) {
+		x = x * 6364136223846793005UL + 1442695040888963407UL;
+		buf[i % STACKN] = x;
+	}
+	return x + buf[x % STACKN];
+}
+
+__attribute__((noinline)) unsigned long releaseRELN_hot(time_t until)
+{
+	unsigned long x = RELN;
+	while (time(NULL) < until)
+		x = releaseRELN_inner(x);
+	return x;
+}
+
+int main(int argc, char **argv)
+{
+	int secs = argc > 1 ? atoi(argv[1]) : 10;
+	if (argc > 100)
+		printf("%d\n", pad(argc));
+	printf("release RELN pid %d burning %ds\n", getpid(), secs);
+	fflush(stdout);
+	printf("%lu\n", releaseRELN_hot(time(NULL) + secs));
+	return 0;
+}

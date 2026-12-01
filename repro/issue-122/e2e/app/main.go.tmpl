@@ -1,0 +1,42 @@
+// Template for the issue 122 "release" binaries. build.sh replaces RELN with the
+// release number and PADN with the number of padding functions emitted in front
+// of the hot functions, so every release has differently named hot functions at
+// different addresses.
+package main
+
+import (
+	"fmt"
+	"os"
+	"strconv"
+	"time"
+)
+
+//go:noinline
+func releaseRELNInner(x uint64) uint64 {
+	for i := 0; i < 1000; i++ {
+		x = x*6364136223846793005 + 1442695040888963407
+	}
+	return x
+}
+
+//go:noinline
+func releaseRELNHot(until time.Time) uint64 {
+	var x uint64 = RELN
+	for time.Now().Before(until) {
+		x = releaseRELNInner(x)
+	}
+	return x
+}
+
+func main() {
+	secs, _ := strconv.Atoi(os.Args[1])
+	if len(os.Args) > 100 {
+		fmt.Println(pad(len(os.Args)))
+	}
+	fmt.Printf("release RELN pid %d burning %ds\n", os.Getpid(), secs)
+	fmt.Println(releaseRELNHot(time.Now().Add(time.Duration(secs) * time.Second)))
+	if len(os.Args) > 2 { // optional idle time after burning, for the keeper instance
+		idle, _ := strconv.Atoi(os.Args[2])
+		time.Sleep(time.Duration(idle) * time.Second)
+	}
+}
