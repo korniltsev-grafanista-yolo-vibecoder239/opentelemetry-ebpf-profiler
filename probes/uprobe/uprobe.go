@@ -1,8 +1,10 @@
 // Copyright The OpenTelemetry Authors
 // SPDX-License-Identifier: Apache-2.0
 
-// Package uprobe implements a per-process probe that attaches a PID-filtered uprobe
-// to every process that maps a given target executable or shared library.
+// Package uprobe implements a probe that attaches a uprobe to every process that
+// maps a given target executable or shared library. The process manager reports
+// each matching mapping; the probe opens one system-wide uprobe per distinct file
+// and keeps it while at least one known process maps that file.
 //
 // An OTel config using this approach could look like this:
 //
@@ -53,11 +55,10 @@ func (c *Config) Validate() error {
 	return nil
 }
 
-// numClosers is the number of goroutines that close uprobe links. Closing a
-// PID-filtered perf uprobe link waits for several RCU and SRCU grace periods in
-// the kernel (about 50 to 100 ms per link on recent kernels), and part of that is
-// serialised on the kernel's global event_mutex, so a few closers are enough.
-const numClosers = 8
+type fileLink struct {
+	lnk  link.Link
+	pids libpf.Set[libpf.PID]
+}
 
 type probe struct {
 	target string
@@ -68,22 +69,22 @@ type probe struct {
 
 	mu       sync.Mutex
 	unloaded bool
-	// links holds one uprobe link per PID and target file. A perf event opened for
-	// a PID survives execve, and its uprobe keeps firing for the new image if it
-	// maps the same file, so a second link for the same file would count every
-	// event twice.
-	links map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link
-
-	// Links are closed by background workers so that Detach, which runs with the
-	// ProcessManager lock held, does not block on the kernel.
-	closeQueue chan link.Link
-	closers    sync.WaitGroup
-	// senders counts Detach calls that are about to queue links; Unload waits for
-	// them before closing closeQueue.
-	senders sync.WaitGroup
-
-	errMu     sync.Mutex
-	closeErrs error
+	// files holds one system-wide uprobe link per target file, shared by all PIDs
+	// that map the file. Uprobes are keyed by inode, so the key is the on-disk
+	// identity (device and inode) of the mapping, not its content hash: identical
+	// copies of a library in different container layers need separate links.
+	//
+	// A link per PID would have to be closed for every exiting process, and on
+	// current kernels each close of a PID-filtered perf uprobe waits for several
+	// RCU and SRCU grace periods (50 to 100 ms), partly under the global
+	// event_mutex. With thousands of processes that stalls Detach, which runs
+	// under the ProcessManager lock, and makes Unload take minutes.
+	files map[util.OnDiskFileIdentifier]*fileLink
+	// pidFiles records the files each PID was attached to, for Detach.
+	pidFiles map[libpf.PID][]util.OnDiskFileIdentifier
+	// closing tracks links whose last PID went away and that are being closed in
+	// the background.
+	closing sync.WaitGroup
 }
 
 func (p *probe) String() string {
@@ -95,15 +96,15 @@ func New(cfg Config) (tracer.Probe, error) {
 		return nil, err
 	}
 	return &probe{
-		target: cfg.Target,
-		symbol: cfg.Symbol,
-		links:  make(map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link),
+		target:   cfg.Target,
+		symbol:   cfg.Symbol,
+		files:    make(map[util.OnDiskFileIdentifier]*fileLink),
+		pidFiles: make(map[libpf.PID][]util.OnDiskFileIdentifier),
 	}, nil
 }
 
 // Load implements tracer.Probe. It loads the shared eBPF program once and registers
-// the probe as a per-process attacher so that SynchronizeProcess drives per-PID
-// attachment rather than a single system-wide link.
+// the probe as a per-process attacher so that SynchronizeProcess drives attachment.
 func (p *probe) Load(_ context.Context, reg tracer.ProbeRegistrar, probeCtx *tracer.ProbeContext) error {
 	originID, err := reg.Register(&tracer.OriginEntry{
 		Meta: &samples.TypeMetadata{
@@ -153,19 +154,6 @@ func (p *probe) Load(_ context.Context, reg tracer.ProbeRegistrar, probeCtx *tra
 	}
 	p.prog = prog
 
-	p.closeQueue = make(chan link.Link, 1024)
-	for range numClosers {
-		p.closers.Go(func() {
-			for lnk := range p.closeQueue {
-				if err := lnk.Close(); err != nil {
-					p.errMu.Lock()
-					p.closeErrs = errors.Join(p.closeErrs, err)
-					p.errMu.Unlock()
-				}
-			}
-		})
-	}
-
 	// Register for per-process callbacks instead of a global link.
 	if err := probeCtx.AddAttacher(p); err != nil {
 		_ = p.prog.Close()
@@ -181,21 +169,14 @@ func (p *probe) Match(_ process.Process, mapping *process.RawMapping) bool {
 		filepath.Base(mapping.Path) == filepath.Base(p.target)
 }
 
-// Attach implements processmanager.ProbeAttacher. Opens a PID-restricted uprobe
-// for the given process and file, unless one is already open, and stores the link
-// for later cleanup.
+// Attach implements processmanager.ProbeAttacher. Records the PID as a user of
+// the mapped file and opens a system-wide uprobe for the file if there is none yet.
 func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 	_ libpf.FileID, _ *pfelf.Reference,
 ) error {
 	pid := pr.PID()
 	fileID := mapping.GetOnDiskFileIdentifier()
-	p.mu.Lock()
-	_, attached := p.links[pid][fileID]
-	unloaded := p.unloaded
-	p.mu.Unlock()
-	if attached || unloaded {
-		// Already attached to this file for this PID, typically after a fork+exec:
-		// the link opened for the pre-exec image still fires for the new one.
+	if p.addPID(pid, fileID, nil) {
 		return nil
 	}
 
@@ -216,49 +197,69 @@ func (p *probe) Attach(pr process.Process, mapping *process.RawMapping,
 		return fmt.Errorf("%s: open mapping %s: %w", p, mapping.Path, err)
 	}
 
-	lnk, err := ex.Uprobe(p.symbol, p.prog, &link.UprobeOptions{PID: int(pid)})
+	lnk, err := ex.Uprobe(p.symbol, p.prog, nil)
 	if err != nil {
-		return fmt.Errorf("%s: attach to PID %d: %w", p, pid, err)
+		return fmt.Errorf("%s: attach to %s (PID %d): %w", p, mapping.Path, pid, err)
 	}
-
-	p.mu.Lock()
-	if _, attached := p.links[pid][fileID]; p.unloaded || attached {
-		p.mu.Unlock()
+	if !p.addPID(pid, fileID, lnk) {
+		// Unloaded in the meantime.
 		return lnk.Close()
 	}
-	if p.links[pid] == nil {
-		p.links[pid] = make(map[util.OnDiskFileIdentifier]link.Link, 1)
-	}
-	p.links[pid][fileID] = lnk
-	p.mu.Unlock()
 	return nil
 }
 
-// Detach implements processmanager.ProbeAttacher. Hands all uprobe links of the
-// exiting process to the background closers.
-func (p *probe) Detach(pid libpf.PID) {
+// addPID records pid as a user of fileID. If no link exists for the file yet,
+// lnk (if not nil) becomes the file's link. It reports whether the PID is now
+// covered by a link; a lnk that was not stored must be closed by the caller,
+// which addPID does itself when another link won the race.
+func (p *probe) addPID(pid libpf.PID, fileID util.OnDiskFileIdentifier, lnk link.Link) bool {
 	p.mu.Lock()
-	links := p.links[pid]
-	delete(p.links, pid)
-	if len(links) == 0 || p.unloaded {
-		p.mu.Unlock()
-		for _, lnk := range links {
-			_ = lnk.Close()
+	defer p.mu.Unlock()
+	if p.unloaded {
+		return false
+	}
+	fl := p.files[fileID]
+	if fl == nil {
+		if lnk == nil {
+			return false
 		}
-		return
+		fl = &fileLink{lnk: lnk, pids: make(libpf.Set[libpf.PID])}
+		p.files[fileID] = fl
+	} else if lnk != nil {
+		p.closeInBackground(lnk)
 	}
-	p.senders.Add(1)
-	p.mu.Unlock()
-	defer p.senders.Done()
-
-	for _, lnk := range links {
-		p.closeQueue <- lnk
+	if _, ok := fl.pids[pid]; !ok {
+		fl.pids[pid] = libpf.Void{}
+		p.pidFiles[pid] = append(p.pidFiles[pid], fileID)
 	}
+	return true
 }
 
-// Unload implements tracer.Probe. It takes all links out under the lock and
-// closes them in parallel outside of it, so that Attach and Detach calls that
-// race with Unload do not wait for the kernel.
+// closeInBackground closes lnk without blocking the caller. The caller must hold p.mu.
+func (p *probe) closeInBackground(lnk link.Link) {
+	p.closing.Go(func() { _ = lnk.Close() })
+}
+
+// Detach implements processmanager.ProbeAttacher. Drops the PID from the files
+// it mapped and closes the links of files no known process maps any more.
+func (p *probe) Detach(pid libpf.PID) {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	for _, fileID := range p.pidFiles[pid] {
+		fl := p.files[fileID]
+		if fl == nil {
+			continue
+		}
+		delete(fl.pids, pid)
+		if len(fl.pids) == 0 {
+			delete(p.files, fileID)
+			p.closeInBackground(fl.lnk)
+		}
+	}
+	delete(p.pidFiles, pid)
+}
+
+// Unload implements tracer.Probe.
 func (p *probe) Unload() error {
 	p.mu.Lock()
 	if p.unloaded {
@@ -266,34 +267,16 @@ func (p *probe) Unload() error {
 		return nil
 	}
 	p.unloaded = true
-	links := p.links
-	p.links = make(map[libpf.PID]map[util.OnDiskFileIdentifier]link.Link)
+	files := p.files
+	p.files = make(map[util.OnDiskFileIdentifier]*fileLink)
+	p.pidFiles = make(map[libpf.PID][]util.OnDiskFileIdentifier)
 	p.mu.Unlock()
 
-	if p.closeQueue == nil {
-		// Load did not get far enough to start the closers.
-		var errs error
-		for _, pidLinks := range links {
-			for _, lnk := range pidLinks {
-				errs = errors.Join(errs, lnk.Close())
-			}
-		}
-		return errs
+	var errs error
+	for _, fl := range files {
+		errs = errors.Join(errs, fl.lnk.Close())
 	}
-
-	// No new senders can start once unloaded is set.
-	p.senders.Wait()
-	for _, pidLinks := range links {
-		for _, lnk := range pidLinks {
-			p.closeQueue <- lnk
-		}
-	}
-	close(p.closeQueue)
-	p.closers.Wait()
-
-	p.errMu.Lock()
-	errs := p.closeErrs
-	p.errMu.Unlock()
+	p.closing.Wait()
 	if p.prog != nil {
 		errs = errors.Join(errs, p.prog.Close())
 	}
