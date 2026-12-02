@@ -10,6 +10,7 @@ import (
 	"fmt"
 	"os"
 	"runtime"
+	"strings"
 	"sync"
 	"time"
 	"unsafe"
@@ -20,6 +21,7 @@ import (
 	"go.opentelemetry.io/ebpf-profiler/process"
 	pm "go.opentelemetry.io/ebpf-profiler/processmanager"
 	"go.opentelemetry.io/ebpf-profiler/reporter/samples"
+	"go.opentelemetry.io/ebpf-profiler/times"
 )
 
 // #include <stdlib.h>
@@ -210,5 +212,20 @@ func ExtractTraces(ctx context.Context, pr process.Process, debug bool,
 		})
 	}
 
+	manager.SynchronizeProcess(exitedProcess{pr})
+	manager.ProcessedUntil(times.GetKTime())
+	if leftovers := ebpfCtx.leftoverPIDState(pid); len(leftovers) > 0 {
+		return nil, fmt.Errorf("per-PID eBPF map entries not cleaned up after process exit:\n%s",
+			strings.Join(leftovers, "\n"))
+	}
+
 	return info, nil
+}
+
+type exitedProcess struct {
+	process.Process
+}
+
+func (exitedProcess) IterateMappings(func(m process.RawMapping) bool) (uint32, error) {
+	return 0, os.ErrNotExist
 }
