@@ -1,0 +1,23 @@
+// Issue 113: scheduler view of one CPU ($1), independent of the profiler's own
+// instrumentation. Only the sched_switch tracepoint is used (no kprobes), so
+// nothing here adds a preemption point to the traced tasks. nsecs is
+// bpf_ktime_get_ns(), the same clock as the T113 events, so both logs merge by
+// timestamp.
+//
+//  SW       every sched_switch on the CPU
+//  PREEMPT  a switch of a non-idle task that was not going to sleep (prev_state 0:
+//           runnable, or 256 = TASK_REPORT_MAX: preempted in kernel mode), with
+//           the kernel stack of the task being switched out. The
+//           tracepoint runs in the prev task's context, so kstack is where
+//           that task lost the CPU: a bpf_prog_* frame on it means it was
+//           preempted inside a BPF program.
+
+tracepoint:sched:sched_switch /cpu == $1/
+{
+  printf("SW ts=%llu cpu=%d prev=%s/%d prev_state=%d next=%s/%d\n", nsecs, cpu,
+         args.prev_comm, args.prev_pid, args.prev_state, args.next_comm, args.next_pid);
+  if (args.prev_state != 1 && args.prev_state != 2 && args.prev_pid != 0) {
+    printf("PREEMPT ts=%llu cpu=%d tid=%d comm=%s next=%s/%d stack:%s\n", nsecs, cpu,
+           args.prev_pid, args.prev_comm, args.next_comm, args.next_pid, kstack);
+  }
+}
