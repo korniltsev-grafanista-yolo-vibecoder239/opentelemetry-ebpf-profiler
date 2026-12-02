@@ -1,0 +1,423 @@
+# Kernel source excerpts, torvalds/linux tag v7.0 (raw.githubusercontent.com/torvalds/linux/v7.0/<path>).
+# The test box ran Ubuntu 7.0.0-42-generic, then 7.0.0-44-generic after a reboot; both preempt=full (lazy).
+# bpf_prog_run_array_uprobe() in /usr/src/linux-headers-7.0.0-44/include/linux/bpf.h is identical to v7.0.
+# The other paths are confirmed at run time by the kernel stacks in runs/*/preempt-in-bpf.txt.
+
+=== include/linux/bpf.h:2493-2529 (uprobe programs: migrate_disable + rcu_read_lock only, no bpf_prog_active, no preempt_disable)
+ 2493  static __always_inline u32
+ 2494  bpf_prog_run_array_uprobe(const struct bpf_prog_array *array,
+ 2495  			  const void *ctx, bpf_prog_run_fn run_prog)
+ 2496  {
+ 2497  	const struct bpf_prog_array_item *item;
+ 2498  	const struct bpf_prog *prog;
+ 2499  	struct bpf_run_ctx *old_run_ctx;
+ 2500  	struct bpf_trace_run_ctx run_ctx;
+ 2501  	u32 ret = 1;
+ 2502  
+ 2503  	might_fault();
+ 2504  	RCU_LOCKDEP_WARN(!rcu_read_lock_trace_held(), "no rcu lock held");
+ 2505  
+ 2506  	if (unlikely(!array))
+ 2507  		return ret;
+ 2508  
+ 2509  	migrate_disable();
+ 2510  
+ 2511  	run_ctx.is_uprobe = true;
+ 2512  
+ 2513  	old_run_ctx = bpf_set_run_ctx(&run_ctx.run_ctx);
+ 2514  	item = &array->items[0];
+ 2515  	while ((prog = READ_ONCE(item->prog))) {
+ 2516  		if (!prog->sleepable)
+ 2517  			rcu_read_lock();
+ 2518  
+ 2519  		run_ctx.bpf_cookie = item->bpf_cookie;
+ 2520  		ret &= run_prog(prog, ctx);
+ 2521  		item++;
+ 2522  
+ 2523  		if (!prog->sleepable)
+ 2524  			rcu_read_unlock();
+ 2525  	}
+ 2526  	bpf_reset_run_ctx(old_run_ctx);
+ 2527  	migrate_enable();
+ 2528  	return ret;
+ 2529  }
+
+=== kernel/trace/trace_uprobe.c:1386-1409 (uprobe perf event -> BPF run)
+ 1386  static void __uprobe_perf_func(struct trace_uprobe *tu,
+ 1387  			       unsigned long func, struct pt_regs *regs,
+ 1388  			       struct uprobe_cpu_buffer **ucbp)
+ 1389  {
+ 1390  	struct trace_event_call *call = trace_probe_event_call(&tu->tp);
+ 1391  	struct uprobe_trace_entry_head *entry;
+ 1392  	struct uprobe_cpu_buffer *ucb;
+ 1393  	struct hlist_head *head;
+ 1394  	void *data;
+ 1395  	int size, esize;
+ 1396  	int rctx;
+ 1397  
+ 1398  #ifdef CONFIG_BPF_EVENTS
+ 1399  	if (bpf_prog_array_valid(call)) {
+ 1400  		const struct bpf_prog_array *array;
+ 1401  		u32 ret;
+ 1402  
+ 1403  		rcu_read_lock_trace();
+ 1404  		array = rcu_dereference_check(call->prog_array, rcu_read_lock_trace_held());
+ 1405  		ret = bpf_prog_run_array_uprobe(array, regs, bpf_prog_run);
+ 1406  		rcu_read_unlock_trace();
+ 1407  		if (!ret)
+ 1408  			return;
+ 1409  	}
+
+=== kernel/trace/trace_uprobe.c:1526-1556 (uprobe_dispatcher)
+ 1526  static int uprobe_dispatcher(struct uprobe_consumer *con, struct pt_regs *regs,
+ 1527  			     __u64 *data)
+ 1528  {
+ 1529  	struct trace_uprobe *tu;
+ 1530  	struct uprobe_dispatch_data udd;
+ 1531  	struct uprobe_cpu_buffer *ucb = NULL;
+ 1532  	unsigned int flags;
+ 1533  	int ret = 0;
+ 1534  
+ 1535  	tu = container_of(con, struct trace_uprobe, consumer);
+ 1536  
+ 1537  	this_cpu_inc(*tu->nhits);
+ 1538  
+ 1539  	udd.tu = tu;
+ 1540  	udd.bp_addr = instruction_pointer(regs);
+ 1541  
+ 1542  	current->utask->vaddr = (unsigned long) &udd;
+ 1543  
+ 1544  	if (WARN_ON_ONCE(!uprobe_cpu_buffer))
+ 1545  		return 0;
+ 1546  
+ 1547  	flags = trace_probe_load_flag(&tu->tp);
+ 1548  	if (flags & TP_FLAG_TRACE)
+ 1549  		ret |= uprobe_trace_func(tu, regs, &ucb);
+ 1550  
+ 1551  #ifdef CONFIG_PERF_EVENTS
+ 1552  	if (flags & TP_FLAG_PROFILE)
+ 1553  		ret |= uprobe_perf_func(tu, regs, &ucb);
+ 1554  #endif
+ 1555  	uprobe_buffer_put(ucb);
+ 1556  	return ret;
+
+=== kernel/events/uprobes.c:2549-2575 (handler_chain)
+ 2549  static void handler_chain(struct uprobe *uprobe, struct pt_regs *regs)
+ 2550  {
+ 2551  	struct uprobe_consumer *uc;
+ 2552  	bool has_consumers = false, remove = true;
+ 2553  	struct return_instance *ri = NULL;
+ 2554  	struct uprobe_task *utask = current->utask;
+ 2555  
+ 2556  	utask->auprobe = &uprobe->arch;
+ 2557  
+ 2558  	list_for_each_entry_rcu(uc, &uprobe->consumers, cons_node, rcu_read_lock_trace_held()) {
+ 2559  		bool session = uc->handler && uc->ret_handler;
+ 2560  		__u64 cookie = 0;
+ 2561  		int rc = 0;
+ 2562  
+ 2563  		if (uc->handler) {
+ 2564  			rc = uc->handler(uc, regs, &cookie);
+ 2565  			WARN(rc < 0 || rc > 2,
+ 2566  				"bad rc=0x%x from %ps()\n", rc, uc->handler);
+ 2567  		}
+ 2568  
+ 2569  		remove &= rc == UPROBE_HANDLER_REMOVE;
+ 2570  		has_consumers = true;
+ 2571  
+ 2572  		if (!uc->ret_handler || ignore_ret_handler(rc))
+ 2573  			continue;
+ 2574  
+ 2575  		if (!ri)
+
+=== kernel/events/uprobes.c:2840-2865 (uprobe handlers run from exit_to_user_mode (task context, preemptible))
+ 2840  	}
+ 2841  }
+ 2842  
+ 2843  /*
+ 2844   * On breakpoint hit, breakpoint notifier sets the TIF_UPROBE flag and
+ 2845   * allows the thread to return from interrupt. After that handle_swbp()
+ 2846   * sets utask->active_uprobe.
+ 2847   *
+ 2848   * On singlestep exception, singlestep notifier sets the TIF_UPROBE flag
+ 2849   * and allows the thread to return from interrupt.
+ 2850   *
+ 2851   * While returning to userspace, thread notices the TIF_UPROBE flag and calls
+ 2852   * uprobe_notify_resume().
+ 2853   */
+ 2854  void uprobe_notify_resume(struct pt_regs *regs)
+ 2855  {
+ 2856  	struct uprobe_task *utask;
+ 2857  
+ 2858  	clear_thread_flag(TIF_UPROBE);
+ 2859  
+ 2860  	utask = current->utask;
+ 2861  	if (utask && utask->active_uprobe)
+ 2862  		handle_singlestep(utask, regs);
+ 2863  	else
+ 2864  		handle_swbp(regs);
+ 2865  }
+
+=== kernel/trace/bpf_trace.c:109-153 (kprobe programs: trace_call_bpf, bpf_prog_active, cant_sleep)
+  109  unsigned int trace_call_bpf(struct trace_event_call *call, void *ctx)
+  110  {
+  111  	unsigned int ret;
+  112  
+  113  	cant_sleep();
+  114  
+  115  	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1)) {
+  116  		/*
+  117  		 * since some bpf program is already running on this cpu,
+  118  		 * don't call into another bpf program (same or different)
+  119  		 * and don't send kprobe event into ring-buffer,
+  120  		 * so return zero here
+  121  		 */
+  122  		rcu_read_lock();
+  123  		bpf_prog_inc_misses_counters(rcu_dereference(call->prog_array));
+  124  		rcu_read_unlock();
+  125  		ret = 0;
+  126  		goto out;
+  127  	}
+  128  
+  129  	/*
+  130  	 * Instead of moving rcu_read_lock/rcu_dereference/rcu_read_unlock
+  131  	 * to all call sites, we did a bpf_prog_array_valid() there to check
+  132  	 * whether call->prog_array is empty or not, which is
+  133  	 * a heuristic to speed up execution.
+  134  	 *
+  135  	 * If bpf_prog_array_valid() fetched prog_array was
+  136  	 * non-NULL, we go into trace_call_bpf() and do the actual
+  137  	 * proper rcu_dereference() under RCU lock.
+  138  	 * If it turns out that prog_array is NULL then, we bail out.
+  139  	 * For the opposite, if the bpf_prog_array_valid() fetched pointer
+  140  	 * was NULL, you'll skip the prog_array with the risk of missing
+  141  	 * out of events when it was updated in between this and the
+  142  	 * rcu_dereference() which is accepted risk.
+  143  	 */
+  144  	rcu_read_lock();
+  145  	ret = bpf_prog_run_array(rcu_dereference(call->prog_array),
+  146  				 ctx, bpf_prog_run);
+  147  	rcu_read_unlock();
+  148  
+  149   out:
+  150  	__this_cpu_dec(bpf_prog_active);
+  151  
+  152  	return ret;
+  153  }
+
+=== kernel/trace/trace_kprobe.c:1673-1690 (kprobe_perf_func -> trace_call_bpf)
+ 1673  static int
+ 1674  kprobe_perf_func(struct trace_kprobe *tk, struct pt_regs *regs)
+ 1675  {
+ 1676  	struct trace_event_call *call = trace_probe_event_call(&tk->tp);
+ 1677  	struct kprobe_trace_entry_head *entry;
+ 1678  	struct hlist_head *head;
+ 1679  	int size, __size, dsize;
+ 1680  	int rctx;
+ 1681  
+ 1682  	if (bpf_prog_array_valid(call)) {
+ 1683  		unsigned long orig_ip = instruction_pointer(regs);
+ 1684  		int ret;
+ 1685  
+ 1686  		ret = trace_call_bpf(call, regs);
+ 1687  
+ 1688  		/*
+ 1689  		 * We need to check and see if we modified the pc of the
+ 1690  		 * pt_regs, and if so return 1 so that we don't do the
+
+=== kernel/events/core.c:10584-10609 (perf_event (sampler) programs: bpf_prog_active)
+10584  static int bpf_overflow_handler(struct perf_event *event,
+10585  				struct perf_sample_data *data,
+10586  				struct pt_regs *regs)
+10587  {
+10588  	struct bpf_perf_event_data_kern ctx = {
+10589  		.data = data,
+10590  		.event = event,
+10591  	};
+10592  	struct bpf_prog *prog;
+10593  	int ret = 0;
+10594  
+10595  	ctx.regs = perf_arch_bpf_user_pt_regs(regs);
+10596  	if (unlikely(__this_cpu_inc_return(bpf_prog_active) != 1))
+10597  		goto out;
+10598  	rcu_read_lock();
+10599  	prog = READ_ONCE(event->prog);
+10600  	if (prog) {
+10601  		perf_prepare_sample(data, event, regs);
+10602  		ret = bpf_prog_run(prog, &ctx);
+10603  	}
+10604  	rcu_read_unlock();
+10605  out:
+10606  	__this_cpu_dec(bpf_prog_active);
+10607  
+10608  	return ret;
+10609  }
+
+=== kernel/trace/bpf_trace.c:3078-3118 (uprobe_multi (not used by the profiler, same model: migrate_disable only))
+ 3078  static int uprobe_prog_run(struct bpf_uprobe *uprobe,
+ 3079  			   unsigned long entry_ip,
+ 3080  			   struct pt_regs *regs,
+ 3081  			   bool is_return, void *data)
+ 3082  {
+ 3083  	struct bpf_uprobe_multi_link *link = uprobe->link;
+ 3084  	struct bpf_uprobe_multi_run_ctx run_ctx = {
+ 3085  		.session_ctx = {
+ 3086  			.is_return = is_return,
+ 3087  			.data = data,
+ 3088  		},
+ 3089  		.entry_ip = entry_ip,
+ 3090  		.uprobe = uprobe,
+ 3091  	};
+ 3092  	struct bpf_prog *prog = link->link.prog;
+ 3093  	bool sleepable = prog->sleepable;
+ 3094  	struct bpf_run_ctx *old_run_ctx;
+ 3095  	int err;
+ 3096  
+ 3097  	if (link->task && !same_thread_group(current, link->task))
+ 3098  		return 0;
+ 3099  
+ 3100  	if (sleepable)
+ 3101  		rcu_read_lock_trace();
+ 3102  	else
+ 3103  		rcu_read_lock();
+ 3104  
+ 3105  	migrate_disable();
+ 3106  
+ 3107  	old_run_ctx = bpf_set_run_ctx(&run_ctx.session_ctx.run_ctx);
+ 3108  	err = bpf_prog_run(link->link.prog, regs);
+ 3109  	bpf_reset_run_ctx(old_run_ctx);
+ 3110  
+ 3111  	migrate_enable();
+ 3112  
+ 3113  	if (sleepable)
+ 3114  		rcu_read_unlock_trace();
+ 3115  	else
+ 3116  		rcu_read_unlock();
+ 3117  	return err;
+ 3118  }
+
+=== kernel/entry/common.c:185-199 (IRQ exit preempts whenever preempt_count() == 0)
+  185  static inline bool arch_irqentry_exit_need_resched(void) { return true; }
+  186  #endif
+  187  
+  188  void raw_irqentry_exit_cond_resched(void)
+  189  {
+  190  	if (!preempt_count()) {
+  191  		/* Sanity check RCU and thread stack */
+  192  		rcu_irq_exit_check_preempt();
+  193  		if (IS_ENABLED(CONFIG_DEBUG_ENTRY))
+  194  			WARN_ON_ONCE(!on_thread_stack());
+  195  		if (need_resched() && arch_irqentry_exit_need_resched())
+  196  			preempt_schedule_irq();
+  197  	}
+  198  }
+  199  #ifdef CONFIG_PREEMPT_DYNAMIC
+
+=== kernel/bpf/ringbuf.c:463-500 (ringbuf reserve: spinlock unlock is a preempt_enable point)
+  463  static void *__bpf_ringbuf_reserve(struct bpf_ringbuf *rb, u64 size)
+  464  {
+  465  	unsigned long cons_pos, prod_pos, new_prod_pos, pend_pos, over_pos, flags;
+  466  	struct bpf_ringbuf_hdr *hdr;
+  467  	u32 len, pg_off, hdr_len;
+  468  
+  469  	if (unlikely(size > RINGBUF_MAX_RECORD_SZ))
+  470  		return NULL;
+  471  
+  472  	len = round_up(size + BPF_RINGBUF_HDR_SZ, 8);
+  473  	if (len > ringbuf_total_data_sz(rb))
+  474  		return NULL;
+  475  
+  476  	cons_pos = smp_load_acquire(&rb->consumer_pos);
+  477  
+  478  	if (raw_res_spin_lock_irqsave(&rb->spinlock, flags))
+  479  		return NULL;
+  480  
+  481  	pend_pos = rb->pending_pos;
+  482  	prod_pos = rb->producer_pos;
+  483  	new_prod_pos = prod_pos + len;
+  484  
+  485  	while (pend_pos < prod_pos) {
+  486  		hdr = (void *)rb->data + (pend_pos & rb->mask);
+  487  		hdr_len = READ_ONCE(hdr->len);
+  488  		if (hdr_len & BPF_RINGBUF_BUSY_BIT)
+  489  			break;
+  490  		pend_pos += bpf_ringbuf_round_up_hdr_len(hdr_len);
+  491  	}
+  492  	rb->pending_pos = pend_pos;
+  493  
+  494  	if (!bpf_ringbuf_has_space(rb, new_prod_pos, cons_pos, pend_pos)) {
+  495  		raw_res_spin_unlock_irqrestore(&rb->spinlock, flags);
+  496  		return NULL;
+  497  	}
+  498  
+  499  	/*
+  500  	 * In overwrite mode, advance overwrite_pos when the ring buffer is full.
+
+=== kernel/bpf/ringbuf.c:613-630 (bpf_ringbuf_output: memcpy after reserve, preemptible in between)
+  613  BPF_CALL_4(bpf_ringbuf_output, struct bpf_map *, map, void *, data, u64, size,
+  614  	   u64, flags)
+  615  {
+  616  	struct bpf_ringbuf_map *rb_map;
+  617  	void *rec;
+  618  
+  619  	if (unlikely(flags & ~(BPF_RB_NO_WAKEUP | BPF_RB_FORCE_WAKEUP)))
+  620  		return -EINVAL;
+  621  
+  622  	rb_map = container_of(map, struct bpf_ringbuf_map, map);
+  623  	rec = __bpf_ringbuf_reserve(rb_map->rb, size);
+  624  	if (!rec)
+  625  		return -EAGAIN;
+  626  
+  627  	memcpy(rec, data, size);
+  628  	bpf_ringbuf_commit(rec, flags, false /* discard */);
+  629  	return 0;
+  630  }
+
+=== kernel/bpf/stackmap.c:466-512 (__bpf_get_stack: memcpy/memset into the caller buffer after the callchain walk)
+  466  	if (trace_in) {
+  467  		trace = trace_in;
+  468  		trace->nr = min_t(u32, trace->nr, max_depth);
+  469  	} else if (kernel && task) {
+  470  		trace = get_callchain_entry_for_task(task, max_depth);
+  471  	} else {
+  472  		trace = get_perf_callchain(regs, kernel, user, max_depth,
+  473  					   crosstask, false, 0);
+  474  	}
+  475  
+  476  	if (unlikely(!trace) || trace->nr < skip) {
+  477  		if (may_fault)
+  478  			rcu_read_unlock();
+  479  		goto err_fault;
+  480  	}
+  481  
+  482  	trace_nr = trace->nr - skip;
+  483  	copy_len = trace_nr * elem_size;
+  484  
+  485  	ips = trace->ip + skip;
+  486  	if (user_build_id) {
+  487  		struct bpf_stack_build_id *id_offs = buf;
+  488  		u32 i;
+  489  
+  490  		for (i = 0; i < trace_nr; i++)
+  491  			id_offs[i].ip = ips[i];
+  492  	} else {
+  493  		memcpy(buf, ips, copy_len);
+  494  	}
+  495  
+  496  	/* trace/ips should not be dereferenced after this point */
+  497  	if (may_fault)
+  498  		rcu_read_unlock();
+  499  
+  500  	if (user_build_id)
+  501  		stack_map_get_build_id_offset(buf, trace_nr, user, may_fault);
+  502  
+  503  	if (size > copy_len)
+  504  		memset(buf + copy_len, 0, size - copy_len);
+  505  	return copy_len;
+  506  
+  507  err_fault:
+  508  	err = -EFAULT;
+  509  clear:
+  510  	memset(buf, 0, size);
+  511  	return err;
+  512  }

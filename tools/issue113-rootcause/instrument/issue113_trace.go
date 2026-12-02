@@ -95,11 +95,9 @@ func (t *Tracer) startT113Monitor(ctx context.Context) {
 	log.Infof("T113: logging issue 113 trace events to %s (skip malformed: %v)", out, t113SkipMalformed)
 	w := bufio.NewWriterSize(f, 1<<20)
 	go func() {
-		<-ctx.Done()
-		rd.Close()
-	}()
-	go func() {
 		defer f.Close()
+		defer rd.Close()
+		draining := false
 		flushTicker := time.NewTicker(time.Second)
 		defer flushTicker.Stop()
 		ctrTicker := time.NewTicker(5 * time.Second)
@@ -112,10 +110,16 @@ func (t *Tracer) startT113Monitor(ctx context.Context) {
 				w.Flush()
 			case <-ctrTicker.C:
 				t.t113DumpCounters(w)
+			case <-ctx.Done():
+				// Drain what is left in the ring buffer, then stop.
+				if !draining {
+					draining = true
+					rd.SetDeadline(time.Unix(1, 0))
+				}
 			default:
 			}
 			if err := rd.ReadInto(&rec); err != nil {
-				if errors.Is(err, os.ErrDeadlineExceeded) {
+				if errors.Is(err, os.ErrDeadlineExceeded) && !draining {
 					rd.SetDeadline(time.Now().Add(200 * time.Millisecond))
 					continue
 				}
@@ -137,6 +141,9 @@ func (t *Tracer) startT113Monitor(ctx context.Context) {
 				ev.CurTid, ev.CurOrigin, ev.CurUserCtx, ev.CurIP, ev.CurTs,
 				ev.RecPid, ev.RecTid, ev.RecOrigin, ev.RecKtime, ev.CtxEnd, ev.KernEnd, ev.FrameEnd,
 				ev.GolangEnd, ev.ThreadEnd, ev.VarEnd, ev.NumFrames)
+			if ev.Flags&(1|4) != 0 { // TAKEOVER or TID_MISMATCH: keep it even if we crash next
+				w.Flush()
+			}
 		}
 	}()
 }

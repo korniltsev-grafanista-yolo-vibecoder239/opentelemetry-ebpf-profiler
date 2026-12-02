@@ -1,0 +1,44 @@
+2026-12-02T07:43:58.173Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:43:58.173Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:43:58.173Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:43:58.174Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:43:58.174Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:43:58.175Z	info	service@v0.166.0/service.go:234	Starting otelcol-ebpf-profiler...
+2026-12-02T07:43:58.175Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:43:58.175Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:43:58.175Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:43:58.175Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:43:58.175Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:43:58.355Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:43:58.941Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:43:58.941Z	info	eBPF tracer loaded
+2026-12-02T07:43:58.957Z	warn	Failed to attach kprobe to finish_task_switch.isra.0.cold: creating tracefs event (arch-specific fallback for "finish_task_switch.isra.0.cold"): creating probe entry on tracefs: token __x64_finish_task_switch.isra.0.cold: writing 'p:ebpf_f6ad4e9e207aba93/_x64_finish_task_switch_isra_0_cold __x64_finish_task_switch.isra.0.cold': write /sys/kernel/tracing/kprobe_events: invalid argument
+2026-12-02T07:43:58.958Z	info	Enabled probe from extension "offcpu"
+2026-12-02T07:43:58.981Z	info	Enabled probe from extension "heap"
+2026-12-02T07:43:58.982Z	info	Attached tracer program
+2026-12-02T07:43:58.983Z	info	Attached sched monitor
+2026-12-02T07:43:58.985Z	info	Attached prctl monitor
+2026-12-02T07:43:58.988Z	info	T113: logging issue 113 trace events to ../../.scratch/runs/t113-offcpu-heap-go-1/t113.log (skip malformed: false)
+2026-12-02T07:43:58.994Z	info	service@v0.166.0/service.go:258	Everything is ready. Begin running and processing data.
+2026-12-02T07:43:59.996Z	error	T113 malformed record: len=304 pid=318558 tid=318558 origin=2 ktime=4675562286029 cpu=13 ctx=8 kern=96 frame=224 golang=208 thread=0 vend=224 nframes=8: golang label end 208: not in range [224, 224]: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.t113LogBadRecord
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:327
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:227
+2026-12-02T07:43:59.996Z	error	Stop receiving traces: golang label end 208: not in range [224, 224]: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:231
+2026-12-02T07:43:59.997Z	error	Shutting down receiver due to unrecoverable tracer error
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/collector/receiver_linux.go:216
+2026-12-02T07:43:59.997Z	info	Stop processing ...
+2026-12-02T07:44:01.163Z	info	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-02T07:44:01.163Z	info	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-02T07:44:01.410Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:44:01.410Z	info	service@v0.166.0/service.go:310	Shutdown complete.

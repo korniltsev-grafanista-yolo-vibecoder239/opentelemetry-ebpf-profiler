@@ -1,0 +1,22 @@
+SW ts=4691865056811 cpu=13 prev=heapusdt/318780 prev_state=256 next=goclobber/318777
+PREEMPT ts=4691865057592 cpu=13 tid=318780 comm=heapusdt next=goclobber/318777 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        bpf_prog_3f27276f01f3695b_unwind_native+4304
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=4691865085976 cpu=13 prev=goclobber/318777 prev_state=1 next=goclobber/318774
+SW ts=4691865392216 cpu=13 prev=goclobber/318774 prev_state=1 next=heapusdt/318780

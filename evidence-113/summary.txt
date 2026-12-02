@@ -1,0 +1,21 @@
+run                            outcome     t    sends takeover tidmism  go_rej inbpf_pre  first_error
+alloy-offcpu1-uprobe-go        panic     24s        -        -       -       0       28  panic: runtime error: index out of range [0] with length 0
+alloy-offcpu-uprobe-go-1       clean     60s        -        -       -       0       70  
+alloy-offcpu-uprobe-go-2       clean     60s        -        -       -       0       56  
+alloy-offcpu-uprobe-go-3       clean     90s        -        -       -       0      103  
+base-offcpu-heap-go-1          fatal     19s        -        -       -       0       11  golang label end 208: not in range [216, 216]
+base-offcpu-heap-go-2          fatal     41s        -        -       -       0       31  golang label end 168: not in range [192, 192]
+t113-heap-heap                 clean     60s   558076        3       3       0        3  
+t113-heap-kprobe-go            fatal     10s   154250        5       5       1        8  216 < 272
+t113-heap-kprobe-go-2          fatal      2s     7457        1       1       1        1  golang label end 152: not in range [168, 168]
+t113-heap-kprobe-go-3          fatal      1s     2457        2       2       1        5  golang label end 152: not in range [160, 160]
+t113-heap-kprobe-go-4          fatal      3s    10388        1       1       1        0  golang label end 152: not in range [160, 160]
+t113-offcpu1-heap-c-1          clean     60s  1086550       48       0       0       45  
+t113-offcpu1-heap-c-2          panic      4s        -        -       -       0        6  panic: runtime error: slice bounds out of range [:9] with capacity 1
+t113-offcpu-heap-c-1           fatal     10s    72138        2       2       1      110  216 < 328
+t113-offcpu-heap-c-2           clean     60s   494411        5       1       0       40  
+t113-offcpu-heap-go-1          fatal      1s     2309        2       1       1       12  golang label end 208: not in range [224, 224]
+t113-offcpu-heap-go-2          fatal     14s   107014        1       1       1       14  golang label end 168: not in range [176, 176]
+t113-skip-offcpu1-heap-go      clean     90s  2654133       95       0       5      141  
+t113-skip-offcpu1-uprobe-c-1   panic     63s  1094308       34       0       0       37  panic: runtime error: index out of range [0] with length 0
+t113-skip-offcpu1-uprobe-c-2   clean     90s  2419441       72       0       0        65  

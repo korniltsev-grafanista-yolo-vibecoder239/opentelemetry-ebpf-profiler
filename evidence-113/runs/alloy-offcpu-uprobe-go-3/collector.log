@@ -1,0 +1,62 @@
+2026-12-02T07:53:25.304Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:53:25.304Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:53:25.305Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:53:25.305Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:53:25.305Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:53:25.311Z	info	service@v0.162.0/service.go:233	Starting otelcol-ebpf-profiler...
+2026-12-02T07:53:25.311Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:53:25.311Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:53:25.311Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:53:25.311Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:53:25.311Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:53:25.736Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:53:29.340Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:53:29.340Z	warn	No policy specified, using AlwaysOnPolicy
+2026-12-02T07:53:29.341Z	info	eBPF tracer loaded
+2026-12-02T07:53:29.344Z	info	Attached tracer program
+2026-12-02T07:53:29.345Z	info	Attached sched monitor
+2026-12-02T07:53:29.348Z	info	Attached prctl monitor
+2026-12-02T07:53:29.436Z	warn	Failed to attach kprobe to finish_task_switch.isra.0.cold: creating tracefs event (arch-specific fallback for "finish_task_switch.isra.0.cold"): creating probe entry on tracefs: token __x64_finish_task_switch.isra.0.cold: writing 'p:ebpf_05b78b1c4b815a23/_x64_finish_task_switch_isra_0_cold __x64_finish_task_switch.isra.0.cold': write /sys/kernel/tracing/kprobe_events: invalid argument
+2026-12-02T07:53:29.437Z	info	Enabled probe from extension "offcpu"
+2026-12-02T07:53:29.468Z	info	Enabled probe from extension "uprobe/alloc"
+2026-12-02T07:53:29.468Z	info	service@v0.162.0/service.go:256	Everything is ready. Begin running and processing data.
+2026-12-02T07:53:30.321Z	info	Profiles
+2026-12-02T07:53:33.167Z	warn	Lost 5 perf mmap events
+2026-12-02T07:53:33.167Z	warn	Lost 359 perf mmap events
+2026-12-02T07:53:33.168Z	warn	Lost 1 perf mmap events
+2026-12-02T07:53:33.168Z	warn	Lost 282 perf mmap events
+2026-12-02T07:53:33.169Z	warn	Lost 3 perf mmap events
+2026-12-02T07:53:33.169Z	warn	Lost 118 perf mmap events
+2026-12-02T07:53:33.194Z	warn	Lost 454 perf mmap events
+2026-12-02T07:53:33.498Z	warn	Lost 24 perf mmap events
+2026-12-02T07:53:33.498Z	warn	Lost 265 perf mmap events
+2026-12-02T07:53:33.500Z	warn	Lost 392 perf mmap events
+2026-12-02T07:53:33.501Z	warn	Lost 15 perf mmap events
+2026-12-02T07:53:33.501Z	warn	Lost 628 perf mmap events
+2026-12-02T07:53:33.501Z	warn	Lost 254 perf mmap events
+2026-12-02T07:53:33.518Z	warn	Lost 116 perf mmap events
+2026-12-02T07:53:33.613Z	warn	Lost 75 perf mmap events
+2026-12-02T07:53:34.731Z	info	Profiles
+2026-12-02T07:53:39.433Z	info	Profiles
+2026-12-02T07:53:44.431Z	info	Profiles
+2026-12-02T07:53:48.610Z	info	Profiles
+2026-12-02T07:53:54.225Z	info	Profiles
+2026-12-02T07:53:59.785Z	info	Profiles
+2026-12-02T07:54:04.183Z	info	Profiles
+2026-12-02T07:54:08.227Z	info	Profiles
+2026-12-02T07:54:13.005Z	info	Profiles
+2026-12-02T07:54:17.433Z	info	Profiles
+2026-12-02T07:54:22.671Z	info	Profiles
+2026-12-02T07:54:26.723Z	info	Profiles
+2026-12-02T07:54:31.993Z	info	Profiles
+2026-12-02T07:54:33.616Z	warn	Failed to extract TLS offset: could not extract TLS offset from _PyThreadState_GetCurrent: could not find FS-relative MOV instruction with valid TLS offset
+2026-12-02T07:54:37.267Z	info	Profiles
+2026-12-02T07:54:41.875Z	info	Profiles
+2026-12-02T07:54:47.182Z	info	Profiles
+2026-12-02T07:54:52.216Z	info	Profiles
+2026-12-02T07:54:58.049Z	info	Profiles
+2026-12-02T07:55:00.894Z	info	otelcol@v0.162.0/collector.go:476	Received signal from OS
+2026-12-02T07:55:00.894Z	info	service@v0.162.0/service.go:294	Starting shutdown...
+2026-12-02T07:55:01.071Z	info	Stop processing ...
+2026-12-02T07:55:01.260Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:55:01.261Z	info	service@v0.162.0/service.go:308	Shutdown complete.

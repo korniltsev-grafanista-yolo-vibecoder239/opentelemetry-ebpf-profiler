@@ -1,0 +1,1 @@
+RESULT probes=offcpu,heap clobber=c outcome=fatal t=10s first="Stop receiving traces: 216 < 328: unexpected record size" out=../../.scratch/runs/t113-offcpu-heap-c-1

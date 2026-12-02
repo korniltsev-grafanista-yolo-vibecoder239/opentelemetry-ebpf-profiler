@@ -1,0 +1,1 @@
+RESULT probes=heap,kprobe/epoll clobber=go outcome=fatal t=10s first="Stop receiving traces: 216 < 272: unexpected record size" out=../../.scratch/runs/t113-heap-kprobe-go

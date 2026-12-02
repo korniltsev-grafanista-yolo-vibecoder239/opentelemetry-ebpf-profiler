@@ -1,0 +1,81 @@
+2026-12-02T07:42:25.264Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:42:25.264Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:42:25.265Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:42:25.266Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:42:25.266Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:42:25.267Z	info	service@v0.166.0/service.go:234	Starting otelcol-ebpf-profiler...
+2026-12-02T07:42:25.267Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:42:25.267Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:42:25.267Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:42:25.267Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:42:25.267Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:42:25.427Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:42:26.009Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:42:26.010Z	info	eBPF tracer loaded
+2026-12-02T07:42:26.025Z	warn	Failed to attach kprobe to finish_task_switch.isra.0.cold: creating tracefs event (arch-specific fallback for "finish_task_switch.isra.0.cold"): creating probe entry on tracefs: token __x64_finish_task_switch.isra.0.cold: writing 'p:ebpf_12b6402f71f3a9f7/_x64_finish_task_switch_isra_0_cold __x64_finish_task_switch.isra.0.cold': write /sys/kernel/tracing/kprobe_events: invalid argument
+2026-12-02T07:42:26.026Z	info	Enabled probe from extension "offcpu"
+2026-12-02T07:42:26.049Z	info	Enabled probe from extension "heap"
+2026-12-02T07:42:26.050Z	info	Attached tracer program
+2026-12-02T07:42:26.051Z	info	Attached sched monitor
+2026-12-02T07:42:26.052Z	info	Attached prctl monitor
+2026-12-02T07:42:26.058Z	info	service@v0.166.0/service.go:258	Everything is ready. Begin running and processing data.
+2026-12-02T07:42:31.053Z	info	Profiles
+2026-12-02T07:42:31.065Z	error	Failed to attach probe for PID 24019, mapping /home/user/.local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/tracer/events.go:53
+2026-12-02T07:42:34.827Z	error	Failed to attach probe for PID 314922, mapping /home/user/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/libLLVM.so.23.1-rust-1.100.0-stable: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/tracer/events.go:53
+2026-12-02T07:42:36.584Z	info	Profiles
+2026-12-02T07:42:41.604Z	info	Profiles
+2026-12-02T07:42:46.460Z	info	Profiles
+2026-12-02T07:42:51.705Z	info	Profiles
+2026-12-02T07:42:57.535Z	info	Profiles
+2026-12-02T07:43:03.067Z	info	Profiles
+2026-12-02T07:43:06.815Z	error	Stop receiving traces: golang label end 168: not in range [192, 192]: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/tracer/events.go:227
+2026-12-02T07:43:06.815Z	error	Shutting down receiver due to unrecoverable tracer error
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/collector/receiver_linux.go:216
+2026-12-02T07:43:06.815Z	info	Stop processing ...
+2026-12-02T07:43:08.056Z	info	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-02T07:43:08.056Z	info	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-02T07:43:08.297Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:43:08.297Z	info	service@v0.166.0/service.go:310	Shutdown complete.

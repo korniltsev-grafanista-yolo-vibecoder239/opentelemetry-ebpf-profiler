@@ -1,0 +1,1 @@
+RESULT probes=offcpu,uprobe/alloc clobber=c outcome=panic t=63s first="panic: runtime error: index out of range [0] with length 0" out=../../.scratch/runs/t113-skip-offcpu1-uprobe-c-1

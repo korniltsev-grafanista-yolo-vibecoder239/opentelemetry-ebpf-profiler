@@ -1,0 +1,13 @@
+prog 1328 uprobe_heap_alloc: base 0xffffffffc03e1e38, target 0xffffffffc03e26a9 (+2161), 414 line infos
+    jit+2016  ././tracemgmt.h:1206    trace->ktime  = trace_timestamp;
+    jit+2027  ././tracemgmt.h:1205    trace->tid    = tid;
+    jit+2038  ././tracemgmt.h:1204    trace->pid    = pid;
+    jit+2042  ././tracemgmt.h:1207    if (bpf_get_current_comm(&(trace->comm), sizeof(trace->comm)) < 0) {
+    jit+2049  ././tracemgmt.h:1207    if (bpf_get_current_comm(&(trace->comm), sizeof(trace->comm)) < 0) {
+    jit+2067  ././tracemgmt.h:1207    if (bpf_get_current_comm(&(trace->comm), sizeof(trace->comm)) < 0) {
+    jit+2087  ././tracemgmt.h:0  
+    jit+2094  ././tracemgmt.h:218    u64 *count = bpf_map_lookup_elem(&metrics, &metricID);
+    jit+2144  ././tracemgmt.h:220      ++*count;
+    jit+2156  ././tracemgmt.h:617    u16 index = trace->variable_data_end;
+>>> jit+2161  ././tracemgmt.h:658    if (!pos) {
+    jit+2174  ././tracemgmt.h:620    if (index > sizeof(trace->variable_data)) {

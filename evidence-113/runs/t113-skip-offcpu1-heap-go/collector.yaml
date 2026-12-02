@@ -1,0 +1,27 @@
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    send_error_frames: true
+    bpf_fs_root: /sys/fs/bpf/kk-issue-113-root-cause/
+    probes: [offcpu, heap]
+extensions:
+  offcpu:
+    threshold: 1.0
+  heap: {}
+
+exporters:
+  debug:
+    verbosity: basic
+service:
+  extensions: [offcpu, heap]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: none
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

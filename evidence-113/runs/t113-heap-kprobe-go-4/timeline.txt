@@ -1,0 +1,20 @@
+run .scratch/runs/t113-heap-kprobe-go-4: 8219 SEND events, 1 takeovers
+
+=== takeover 1: cpu 13, sender tid 769824 (uprobe/origin2), gen 7844 -> record gen 7847
+       +0.0us  PREP  tid=769824 uprobe/origin2 gen=7844 (record reset; previous owner tid=769824)
+      +30.5us  SWITCH heapusdt/769824 -> goclobber/769826 prev_state=256 (preempted in kernel mode)
+      +30.5us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_map_lookup_elem < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +48.6us  SWITCH goclobber/769826 -> goclobber/769817 prev_state=1 (sleeping)
+     +352.6us  PREP  tid=769817 kprobe/origin3 gen=7845 ip=0xffffffffbab76271  <-- resets the shared record
+     +358.3us  SEND  tid=769817 kprobe/origin3 gen=7845 flags=PREV_INFLIGHT rec_tid=769817 ends ctx=0 kern=40 frame=152 golang=152 vend=152
+     +361.4us  SWITCH goclobber/769817 -> heapusdt/768249 prev_state=1 (sleeping)
+    +1518.5us  SWITCH heapusdt/768249 -> goclobber/769817 prev_state=0 (runnable)
+    +1835.1us  PREP  tid=769817 kprobe/origin3 gen=7846 ip=0xffffffffbab76271  <-- resets the shared record
+    +1840.7us  SEND  tid=769817 kprobe/origin3 gen=7846 flags=- rec_tid=769817 ends ctx=0 kern=40 frame=152 golang=152 vend=152
+    +1844.8us  SWITCH goclobber/769817 -> heapusdt/768249 prev_state=1 (sleeping)
+    +3025.7us  SWITCH heapusdt/768249 -> goclobber/769817 prev_state=0 (runnable)
+    +3341.6us  PREP  tid=769817 kprobe/origin3 gen=7847 ip=0xffffffffbab76271  <-- resets the shared record
+    +3347.3us  SEND  tid=769817 kprobe/origin3 gen=7847 flags=- rec_tid=769817 ends ctx=0 kern=40 frame=152 golang=152 vend=152
+    +3351.4us  SWITCH goclobber/769817 -> heapusdt/769824 prev_state=1 (sleeping)
+    +3364.5us  SEND  tid=769824 uprobe/origin2 gen=7844 but record gen=7847 flags=TAKEOVER|TID_MISMATCH: sends record of tid=769817 origin=origin3 ktime=5814747361414 ends ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 nframes=8
+  Go: 2026-12-02T08:02:59.192Z	error	T113 malformed record: len=240 pid=769817 tid=769817 origin=3 ktime=5814747361414 cpu=13 ctx=0 kern=40 frame=160 golang=152 thread=0 vend=160 nframes=8: golang label end 152: not in range [160, 160]: unexpected record size

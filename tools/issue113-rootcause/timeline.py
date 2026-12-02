@@ -47,7 +47,9 @@ def main():
     sends = []
     for line in open(f"{run}/t113.log", errors="replace"):
         if line.startswith("T113 SEND"):
-            sends.append(parse_kv(line))
+            e = parse_kv(line)
+            if "nframes" in e:  # skip a line cut short by a crash
+                sends.append(e)
     sched = []  # (ts, text, stack)
     try:
         lines = open(f"{run}/sched.log", errors="replace").read().split("\n")
@@ -82,8 +84,14 @@ def main():
     print(f"run {run}: {len(sends)} SEND events, {len(takeovers)} takeovers")
     for n, t in enumerate(takeovers[:max_n]):
         cpu = t["cpu"]
-        t0 = int(t["prep_ts"])
         t1 = int(t["ts"])
+        # NO_OWN sends have no prepare time: show the 1 ms before the send.
+        t0 = int(t["prep_ts"]) or t1 - 1000000
+        if not 0 <= t1 - t0 < 1000000000:
+            # One event in t113-skip-offcpu1-uprobe-c-1 has a garbage send
+            # time; fall back to the time its record was reset.
+            print(f"(send ts {t1} unusable, window ends at the record's cur_ts)")
+            t1 = max(int(t["cur_ts"]), t0) + 1000
         rel = lambda ts: f"{(int(ts) - t0) / 1000:+9.1f}us"
         print()
         print(f"=== takeover {n + 1}: cpu {cpu}, sender tid {t['tid']} ({prog(t)}), gen {t['gen_mine']} -> record gen {t['gen_cur']}")
@@ -94,9 +102,13 @@ def main():
             if s is t or s["cpu"] != cpu:
                 continue
             ps, ss = int(s.get("prep_ts", 0) or 0), int(s["ts"])
-            if ss < t0 or ps > t1:
+            # Keep unwinds on this CPU that overlap [t0, t1]. A SEND without a
+            # prepare time (no own slot) only counts if it lies inside it.
+            overlaps = ss >= t0 and (ps <= t1 if ps else ss <= t1)
+            if not overlaps:
                 continue
-            ev.append((ps, f"PREP  tid={s['tid']} {prog(s)} gen={s['gen_mine']} "
+            if ps:
+                ev.append((ps, f"PREP  tid={s['tid']} {prog(s)} gen={s['gen_mine']} "
                            f"ip={s['ip']}  <-- resets the shared record"))
             ev.append((ss, f"SEND  tid={s['tid']} {prog(s)} gen={s['gen_mine']} "
                            f"flags={s['flags']} rec_tid={s['rec_tid']} ends ctx={s['ctx']} "

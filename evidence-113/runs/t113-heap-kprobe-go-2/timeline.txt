@@ -1,0 +1,15 @@
+run .scratch/runs/t113-heap-kprobe-go-2: 5932 SEND events, 1 takeovers
+
+=== takeover 1: cpu 13, sender tid 769036 (uprobe/origin2), gen 4910 -> record gen 4912
+       +0.0us  PREP  tid=769036 uprobe/origin2 gen=4910 (record reset; previous owner tid=769036)
+      +29.0us  SWITCH heapusdt/769036 -> goclobber/769032 prev_state=256 (preempted in kernel mode)
+      +29.0us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+     +348.8us  PREP  tid=769032 kprobe/origin3 gen=4911 ip=0xffffffffbab76271  <-- resets the shared record
+     +355.2us  SEND  tid=769032 kprobe/origin3 gen=4911 flags=PREV_INFLIGHT rec_tid=769032 ends ctx=0 kern=40 frame=152 golang=152 vend=152
+     +360.3us  SWITCH goclobber/769032 -> heapusdt/768249 prev_state=1 (sleeping)
+    +1571.3us  SWITCH heapusdt/768249 -> goclobber/769032 prev_state=0 (runnable)
+    +1888.3us  PREP  tid=769032 kprobe/origin3 gen=4912 ip=0xffffffffbab76271  <-- resets the shared record
+    +1894.2us  SEND  tid=769032 kprobe/origin3 gen=4912 flags=- rec_tid=769032 ends ctx=0 kern=40 frame=152 golang=152 vend=152
+    +1898.3us  SWITCH goclobber/769032 -> heapusdt/769036 prev_state=1 (sleeping)
+    +1911.0us  SEND  tid=769036 uprobe/origin2 gen=4910 but record gen=4912 flags=TAKEOVER|TID_MISMATCH: sends record of tid=769032 origin=origin3 ktime=5805540260950 ends ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 nframes=8
+  Go: 2026-12-02T08:02:50.129Z	error	T113 malformed record: len=248 pid=769032 tid=769032 origin=3 ktime=5805540260950 cpu=13 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 nframes=8: golang label end 152: not in range [168, 168]: unexpected record size

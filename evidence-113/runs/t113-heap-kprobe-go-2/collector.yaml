@@ -1,0 +1,28 @@
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    send_error_frames: true
+    bpf_fs_root: /sys/fs/bpf/kk-issue-113-root-cause/
+    probes: [heap, kprobe/epoll]
+extensions:
+  heap: {}
+  kprobe/epoll:
+    mode: kprobe
+    symbol: do_epoll_wait
+
+exporters:
+  debug:
+    verbosity: basic
+service:
+  extensions: [heap, kprobe/epoll]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: none
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

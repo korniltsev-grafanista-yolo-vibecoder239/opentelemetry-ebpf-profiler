@@ -1,0 +1,102 @@
+# Evidence from runs on kernel 7.0.0-42-generic, before the test box rebooted
+# (2026-12-02 ~06:25 UTC). The raw run directories were under /tmp and were lost
+# with the reboot. The lines below are copied verbatim from the terminal output
+# of the investigation session (only long fields cut with "..."). All the
+# mechanisms shown here were reproduced again on 7.0.0-44 (see runs/); the
+# "kernel_frame end" decoder message came up again in
+# runs/t113-skip-offcpu1-heap-go/collector.log.
+
+## r5: heap + kprobe/do_epoll_wait, goclobber, instrumented build v2 (stamp taken
+## AFTER the reset, which is why the in-kernel counter did not flag it)
+
+RESULT probes=heap,kprobe/epoll clobber=go outcome=fatal t=2s first="Stop receiving traces: kernel_frame end 40: not in range [176, 184]: unexpected record size"
+
+Go side (rejected record header):
+T113 malformed record: len=264 pid=739304 tid=739304 origin=3 ktime=1830796364354143 cpu=13 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 nframes=8: kernel_frame end 40: not in range [176, 184]: unexpected record size
+
+In this probe set origin 2 = heap (uprobe), origin 3 = kprobe/epoll.
+Kernel SEND events on CPU 13 around it:
+T113 SEND ts=1830796363916263 cpu=13 tid=739309 user=1 ip=0x621d74c592b1 prep_ts=1830796363913377 gen_mine=3432 gen_cur=3432 my_origin=2 flags=- ... rec_tid=739309 rec_origin=2 ctx=24 kern=0 frame=136 golang=0 vend=136 nframes=7
+T113 SEND ts=1830796364359493 cpu=13 tid=739304 user=0 ip=0xffffffffadf74421 prep_ts=1830796364354353 gen_mine=3433 gen_cur=3433 my_origin=3 flags=- ... rec_tid=739304 rec_origin=3 rec_ktime=1830796364354143 ctx=0 kern=40 frame=152 golang=152 vend=152 nframes=7
+T113 SEND ts=1830796364377948 cpu=13 tid=739309 user=1 ip=0x621d74c592b1 prep_ts=1830796364374822 gen_mine=3434 gen_cur=3434 my_origin=2 flags=TID_MISMATCH prev_tid=739304 ... rec_pid=739304 rec_tid=739304 rec_origin=3 rec_ktime=1830796364354143 ctx=176 kern=40 frame=184 golang=152 thread=0 vend=184 nframes=8
+
+sched_switch on CPU 13:
+SW ts=1830796364034687 cpu=13 prev=heapusdt/739309 prev_state=256 next=goclobber/739304
+PREEMPT ts=1830796364035399 cpu=13 tid=739309 comm=heapusdt next=goclobber/739304 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        bpf_prog_a97f84a59b7984a0_uprobe_heap_alloc+1562
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+SW ts=1830796364363571 cpu=13 prev=goclobber/739304 prev_state=1 next=heapusdt/739309
+
+JIT line info of the same program (same tag a97f84a59b7984a0, loaded again, jitline -off 1562):
+prog 10239495 uprobe_heap_alloc: base 0xffffffffc040d424, target 0xffffffffc040da3e (+1562), 413 line infos
+    jit+1432  ././tracemgmt.h:1202    if (bpf_get_current_comm(&(trace->comm), sizeof(trace->comm)) < 0) {
+    jit+1477  ././tracemgmt.h:218    u64 *count = bpf_map_lookup_elem(&metrics, &metricID);
+    jit+1527  ././tracemgmt.h:220      ++*count;
+    jit+1539  ././issue113_trace.h:177    if (!ctx || origin == T113_ORIGIN_SAMPLING)
+    jit+1554  ././issue113_trace.h:180    u64 pid_tgid = bpf_get_current_pid_tgid();
+>>> jit+1562  ././issue113_trace.h:181    u64 now      = bpf_ktime_get_ns();
+
+Reading: heapusdt (739309) entered prepare_trace(), which reset the record and
+filled the header (tracemgmt.h lines up to the comm/metric, i.e. after
+get_pristine_per_cpu_record()), and was preempted by the timer IRQ at
+jit+1562, before the debug stamp. goclobber's do_epoll_wait kprobe (739304)
+then reset the record, unwound (ctx=0 kern=40 frame=152 golang=152 vend=152)
+and sent it. heapusdt resumed 330 us later, took its stamp (gen 3434, so the
+v2 check saw no takeover), pushed its three context values at offset 152
+(context_value_end 176) and one more frame (vend 184) on top of the kprobe's
+record, and sent it with the kprobe's header. The decoder then sees
+context_value_end 176 > kernel_frame_end 40. This blind spot is why the
+instrumentation takes its stamp before the reset from v3 on.
+
+## r1 (v1 instrumentation, base run on 7.0.0-42), first fatal record
+
+RESULT probes=offcpu,heap clobber=go outcome=fatal t=1s first="Stop receiving traces: kernel_frame end 48: not in range [296, 304]: unexpected record size"
+T113 malformed record: len=384 pid=729374 tid=729374 origin=2 ktime=1830471398269353 cpu=13 ctx=296 kern=48 frame=304 golang=272 thread=0 vend=304 nframes=7
+T113 SEND ts=1830471398358832 cpu=13 tid=729378 pid=729373 user=1 ... gen_mine=325 gen_cur=326 other_tid=729374 my_origin=3 flags=TAKEOVER|TID_MISMATCH rec_pid=729374 rec_tid=729374 rec_origin=2 rec_ktime=1830471398269353 ctx=296 kern=48 frame=304 golang=272 thread=0 vend=304 nframes=7
+T113 PREP ts=1830471398016183 cpu=13 tid=729378 pid=729373 user=1 ... gen_mine=325 my_origin=3
+T113 PREP ts=1830471398269583 cpu=13 tid=729374 pid=729374 user=0 ip=0xffffffffadaa07d1 ... gen_mine=326 gen_cur=325 other_tid=729378 my_origin=2 flags=PREV_INFLIGHT
+(v1 logged a PREP event with a ring buffer wakeup, which itself added a
+preemption point: in that run all 8 in-BPF preemptions were at
+bpf_ringbuf_output -> bpf_ringbuf_commit -> irq_work_queue -> preempt_schedule.
+That is why v2/v3 log no PREP events and use BPF_RB_NO_WAKEUP. The record
+mix-up itself does not depend on it: see runs/ for v3 and for unmodified
+builds.)
+
+## r2 / r3 (v2, 7.0.0-42), offcpu 0.05 + heap, goclobber: the issue's exact message
+
+RESULT probes=offcpu,heap clobber=go outcome=fatal t=3s first="Stop receiving traces: golang label end 168: not in range [176, 176]: unexpected record size"
+=== takeover 1: cpu 13, sender tid 736555 (heap, user ctx=1), gen 10421 -> record gen 10422
+       +0.0us  PREP  tid=736555 heap gen=10421 (record reset; previous owner tid=736555)
+      +33.8us  SWITCH heapusdt/736555 -> goclobber/736553 prev_state=256 (preempted in kernel mode)
+      +36.4us  PREP  tid=736553 offcpu gen=10422 user ctx=0 ip=0xffffffffadaa07d1  <-- resets the shared record
+      +42.7us  SEND  tid=736553 offcpu gen=10422 flags=PREV_INFLIGHT rec_tid=736553 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+      +59.0us  SWITCH goclobber/736553 -> goclobber/736549 prev_state=1 (sleeping)
+     +367.2us  SWITCH goclobber/736549 -> heapusdt/736555 prev_state=1 (sleeping)
+     +381.7us  SEND  tid=736555 heap gen=10421 but record gen=10422 flags=TAKEOVER|TID_MISMATCH: sends record of tid=736553 origin=offcpu ktime=1830665033028456 ends ctx=8 kern=72 frame=176 golang=168 thread=0 vend=176 nframes=7
+  Go: T113 malformed record: len=256 pid=736549 tid=736553 origin=2 ktime=1830665033028456 cpu=13 ctx=8 kern=72 frame=176 golang=168 thread=0 vend=176 nframes=7: golang label end 168: not in range [176, 176]: unexpected record size
+
+r3 takeover 4 (the fatal one), sender kernel stack at the switch:
+      +29.5us  SWITCH heapusdt/737307 -> goclobber/737305 prev_state=256 (preempted in kernel mode)
+      +29.5us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < __check_object_size < copy_from_user_nofault < bpf_probe_read_user < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < ...
+
+r3 histogram of in-BPF preemption stacks (20 in 16 s, all timer IRQ at irqentry_exit):
+      8  ... asm_sysvec_apic_timer_interrupt < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < ...
+      3  ... asm_sysvec_apic_timer_interrupt < trie_lookup_elem < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < ...
+      2  ... asm_sysvec_apic_timer_interrupt < array_map_lookup_elem < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < ...
+      2  ... asm_sysvec_apic_timer_interrupt < __check_object_size < copy_from_user_nofault < bpf_probe_read_user < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < ...
+      1  ... asm_sysvec_apic_timer_interrupt < __pi_memcpy < bpf_prog_7648c59cf2e39983_unwind_stop < __uprobe_perf_func < ...

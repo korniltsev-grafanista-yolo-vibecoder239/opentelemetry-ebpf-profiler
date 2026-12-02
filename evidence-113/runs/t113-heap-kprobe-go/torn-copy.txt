@@ -1,0 +1,63 @@
+# Run t113-heap-kprobe-go (heap USDT uprobe = origin 2, kprobe/do_epoll_wait = origin 3, CPU 13).
+# The fatal "216 < 272: unexpected record size" record, rebuilt by hand from the raw
+# t113.log / sched.log / collector.log lines below (timeline.py only follows sends whose
+# generation check failed; here the check passed because send_trace() had already run
+# t113_on_send() when the task was preempted inside bpf_ringbuf_output()).
+#
+# Reading:
+#  1. heapusdt 320624 (heap uprobe) reaches send_trace() at ts ...207123 with its own
+#     record (vend=136), so send_size = header 80 + 136 = 216 (tracemgmt.h:760).
+#  2. At ...240095 it is switched out while runnable, inside __bpf_ringbuf_reserve called
+#     from bpf_ringbuf_output (tracemgmt.h:772): it already holds a 216-byte ring buffer
+#     slot but has not copied the record into it yet.
+#  3. Three kprobe/do_epoll_wait runs (bpftrace 320564, goclobber 320620, bpftrace 320564)
+#     reset and refill the same per-CPU record on CPU 13 and send it. The last one has
+#     ktime 4714863668947 and vend 192 (272-byte record).
+#  4. heapusdt resumes at ...680058, 440 us later, and memcpys the first 216 bytes of the
+#     record, which is now the kprobe's, into its slot. The decoder sees a header that
+#     says vend=192 in a 216-byte sample and stops the tracer:
+#     "216 < 272: unexpected record size", record pid/tid 320564, ktime 4714863668947.
+
+## t113.log (SEND events on CPU 13, ts 4714863200000..4714863700000)
+T113 SEND ts=4714863207123 cpu=13 tid=320624 pid=320619 user=1 ip=0x60df084e72b1 sp=0x71ef2a1fee10 prep_ts=4714863202895 gen_mine=128547 gen_cur=128547 my_origin=2 flags=- prev_tid=320624 prev_ts=4714863097365 cur_tid=320624 cur_origin=2 cur_user=1 cur_ip=0x60df084e72b1 cur_ts=4714863202895 rec_pid=320619 rec_tid=320624 rec_origin=2 rec_ktime=4714863202834 ctx=24 kern=0 frame=136 golang=0 thread=0 vend=136 nframes=7
+T113 SEND ts=4714863328072 cpu=13 tid=320564 pid=320564 user=0 ip=0xffffffffbab76271 sp=0xffffd3b943943eb0 prep_ts=4714863317872 gen_mine=128548 gen_cur=128548 my_origin=3 flags=- prev_tid=320624 prev_ts=4714863202895 cur_tid=320564 cur_origin=3 cur_user=0 cur_ip=0xffffffffbab76271 cur_ts=4714863317872 rec_pid=320564 rec_tid=320564 rec_origin=3 rec_ktime=4714863317792 ctx=0 kern=32 frame=192 golang=0 thread=0 vend=192 nframes=10
+T113 SEND ts=4714863650171 cpu=13 tid=320620 pid=320620 user=0 ip=0xffffffffbab76271 sp=0xffffd3b945857aa8 prep_ts=4714863643980 gen_mine=128549 gen_cur=128549 my_origin=3 flags=- prev_tid=320564 prev_ts=4714863317872 cur_tid=320620 cur_origin=3 cur_user=0 cur_ip=0xffffffffbab76271 cur_ts=4714863643980 rec_pid=320620 rec_tid=320620 rec_origin=3 rec_ktime=4714863643920 ctx=0 kern=40 frame=152 golang=152 thread=0 vend=152 nframes=7
+T113 SEND ts=4714863676942 cpu=13 tid=320564 pid=320564 user=0 ip=0xffffffffbab76271 sp=0xffffd3b943943b60 prep_ts=4714863669017 gen_mine=128550 gen_cur=128550 my_origin=3 flags=- prev_tid=320620 prev_ts=4714863643980 cur_tid=320564 cur_origin=3 cur_user=0 cur_ip=0xffffffffbab76271 cur_ts=4714863669017 rec_pid=320564 rec_tid=320564 rec_origin=3 rec_ktime=4714863668947 ctx=0 kern=32 frame=192 golang=0 thread=0 vend=192 nframes=10
+
+## sched.log
+SW ts=4714863240095 cpu=13 prev=heapusdt/320624 prev_state=256 next=goclobber/320629
+PREEMPT ts=4714863240556 cpu=13 tid=320624 comm=heapusdt next=goclobber/320629 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule+76
+        preempt_schedule_thunk+22
+        __bpf_ringbuf_reserve+723
+        bpf_ringbuf_output+39
+        bpf_prog_7648c59cf2e39983_unwind_stop+7163
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=4714863254172 cpu=13 prev=goclobber/320629 prev_state=1 next=bpftrace/320564
+SW ts=4714863332360 cpu=13 prev=bpftrace/320564 prev_state=1 next=goclobber/320620
+SW ts=4714863654159 cpu=13 prev=goclobber/320620 prev_state=1 next=bpftrace/320564
+SW ts=4714863680058 cpu=13 prev=bpftrace/320564 prev_state=1 next=heapusdt/320624
+SW ts=4714863689406 cpu=13 prev=heapusdt/320624 prev_state=0 next=bpftrace/320564
+PREEMPT ts=4714863689646 cpu=13 tid=320624 comm=heapusdt next=bpftrace/320564 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        schedule+39
+        exit_to_user_mode_loop+104
+        exc_int3+553
+        asm_exc_int3+58
+
+## collector.log
+2026-12-02T07:44:40.149Z	error	T113 malformed record: len=216 pid=320564 tid=320564 origin=3 ktime=4714863668947 cpu=13 ctx=0 kern=32 frame=192 golang=0 thread=0 vend=192 nframes=10: 216 < 272: unexpected record size
+2026-12-02T07:44:40.149Z	error	Stop receiving traces: 216 < 272: unexpected record size

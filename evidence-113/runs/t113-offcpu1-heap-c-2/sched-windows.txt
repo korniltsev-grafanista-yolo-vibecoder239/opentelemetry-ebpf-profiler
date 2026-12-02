@@ -1,0 +1,91 @@
+SW ts=5757371039699 cpu=13 prev=heapusdt/765202 prev_state=256 next=heapusdt/765200
+PREEMPT ts=5757371040460 cpu=13 tid=765202 comm=heapusdt next=heapusdt/765200 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        bpf_prog_9aa9e9a2a9a88f1e_uprobe_heap_alloc+2161
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=5757371364313 cpu=13 prev=heapusdt/765200 prev_state=1 next=heapusdt/765202
+SW ts=5758357046313 cpu=13 prev=heapusdt/765202 prev_state=256 next=heapusdt/765200
+PREEMPT ts=5758357047124 cpu=13 tid=765202 comm=heapusdt next=heapusdt/765200 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        copy_from_user_nofault+58
+        bpf_probe_read_user+27
+        bpf_prog_3f27276f01f3695b_unwind_native+2275
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=5758357371358 cpu=13 prev=heapusdt/765200 prev_state=1 next=heapusdt/765202
+SW ts=5758448060298 cpu=13 prev=heapusdt/765202 prev_state=256 next=heapusdt/765200
+PREEMPT ts=5758448061099 cpu=13 tid=765202 comm=heapusdt next=heapusdt/765200 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        check_heap_object+63
+        __check_object_size+134
+        copy_from_user_nofault+91
+        bpf_probe_read_user+27
+        bpf_prog_3f27276f01f3695b_unwind_native+2275
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=5758448385774 cpu=13 prev=heapusdt/765200 prev_state=1 next=heapusdt/765202
+SW ts=5758454056561 cpu=13 prev=heapusdt/765202 prev_state=256 next=heapusdt/765200
+PREEMPT ts=5758454057313 cpu=13 tid=765202 comm=heapusdt next=heapusdt/765200 stack:
+        perf_trace_sched_switch+20
+        __traceiter_sched_switch+71
+        __schedule+1124
+        preempt_schedule_irq+56
+        raw_irqentry_exit_cond_resched+49
+        irqentry_exit+46
+        sysvec_apic_timer_interrupt+84
+        asm_sysvec_apic_timer_interrupt+27
+        __htab_map_lookup_elem+21
+        bpf_prog_9aa9e9a2a9a88f1e_uprobe_heap_alloc+2280
+        __uprobe_perf_func+337
+        uprobe_dispatcher+192
+        handler_chain+126
+        handle_swbp+235
+        uprobe_notify_resume+173
+        exit_to_user_mode_loop+117
+        exc_int3+553
+        asm_exc_int3+58
+
+SW ts=5758454381276 cpu=13 prev=heapusdt/765200 prev_state=1 next=heapusdt/765202

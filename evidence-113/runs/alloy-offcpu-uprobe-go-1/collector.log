@@ -1,0 +1,80 @@
+2026-12-02T07:50:54.314Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:50:54.314Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:50:54.314Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:50:54.316Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:50:54.316Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:50:54.317Z	info	service@v0.162.0/service.go:233	Starting otelcol-ebpf-profiler...
+2026-12-02T07:50:54.317Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:50:54.317Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:50:54.317Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:50:54.317Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:50:54.317Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:50:54.530Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:50:57.102Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:50:57.102Z	warn	No policy specified, using AlwaysOnPolicy
+2026-12-02T07:50:57.104Z	info	eBPF tracer loaded
+2026-12-02T07:50:57.104Z	info	Attached tracer program
+2026-12-02T07:50:57.106Z	info	Attached sched monitor
+2026-12-02T07:50:57.107Z	info	Attached prctl monitor
+2026-12-02T07:50:57.142Z	warn	Failed to attach kprobe to finish_task_switch.isra.0.cold: creating tracefs event (arch-specific fallback for "finish_task_switch.isra.0.cold"): creating probe entry on tracefs: token __x64_finish_task_switch.isra.0.cold: writing 'p:ebpf_a036e6eb31a86a43/_x64_finish_task_switch_isra_0_cold __x64_finish_task_switch.isra.0.cold': write /sys/kernel/tracing/kprobe_events: invalid argument
+2026-12-02T07:50:57.143Z	info	Enabled probe from extension "offcpu"
+2026-12-02T07:50:57.155Z	info	Enabled probe from extension "uprobe/alloc"
+2026-12-02T07:50:57.155Z	info	service@v0.162.0/service.go:256	Everything is ready. Begin running and processing data.
+2026-12-02T07:50:59.320Z	info	Profiles
+2026-12-02T07:51:05.142Z	info	Profiles
+2026-12-02T07:51:10.898Z	info	Profiles
+2026-12-02T07:51:15.821Z	info	Profiles
+2026-12-02T07:51:20.214Z	info	Profiles
+2026-12-02T07:51:25.368Z	info	Profiles
+2026-12-02T07:51:30.144Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:30.144Z	warn	Lost 5 perf mmap events
+2026-12-02T07:51:30.144Z	warn	Lost 7 perf mmap events
+2026-12-02T07:51:30.144Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:30.156Z	warn	Lost 4 perf mmap events
+2026-12-02T07:51:30.156Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.166Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.166Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.166Z	warn	Lost 4 perf mmap events
+2026-12-02T07:51:30.168Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.169Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.169Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.170Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.173Z	warn	Lost 6 perf mmap events
+2026-12-02T07:51:30.188Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:30.248Z	warn	Lost 3 perf mmap events
+2026-12-02T07:51:30.249Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:30.251Z	warn	Lost 18 perf mmap events
+2026-12-02T07:51:30.253Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:30.253Z	warn	Lost 7 perf mmap events
+2026-12-02T07:51:30.258Z	warn	Lost 7 perf mmap events
+2026-12-02T07:51:30.258Z	warn	Lost 4 perf mmap events
+2026-12-02T07:51:30.259Z	warn	Lost 17 perf mmap events
+2026-12-02T07:51:30.262Z	warn	Lost 21 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 6 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 11 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 10 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 7 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 4 perf mmap events
+2026-12-02T07:51:30.265Z	warn	Lost 9 perf mmap events
+2026-12-02T07:51:30.267Z	warn	Lost 8 perf mmap events
+2026-12-02T07:51:30.274Z	warn	Lost 9 perf mmap events
+2026-12-02T07:51:30.274Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:30.406Z	info	Profiles
+2026-12-02T07:51:34.643Z	info	Profiles
+2026-12-02T07:51:40.347Z	info	Profiles
+2026-12-02T07:51:45.135Z	info	Profiles
+2026-12-02T07:51:49.344Z	info	Profiles
+2026-12-02T07:51:52.153Z	warn	Failed to extract TLS offset: could not extract TLS offset from _PyThreadState_GetCurrent: could not find FS-relative MOV instruction with valid TLS offset
+2026-12-02T07:51:54.422Z	info	Profiles
+2026-12-02T07:51:58.215Z	info	otelcol@v0.162.0/collector.go:476	Received signal from OS
+2026-12-02T07:51:58.215Z	info	service@v0.162.0/service.go:294	Starting shutdown...
+2026-12-02T07:51:58.674Z	info	Profiles
+2026-12-02T07:51:58.883Z	warn	Lost 2136 perf mmap events
+2026-12-02T07:51:58.884Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:58.884Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:58.884Z	warn	Lost 2 perf mmap events
+2026-12-02T07:51:58.884Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:58.886Z	warn	Lost 1 perf mmap events
+2026-12-02T07:51:58.930Z	info	Stop processing ...
+2026-12-02T07:52:00.588Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:52:00.588Z	info	service@v0.162.0/service.go:308	Shutdown complete.

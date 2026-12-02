@@ -1,0 +1,43 @@
+2026-12-02T08:02:46.576Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T08:02:46.576Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T08:02:46.576Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T08:02:46.577Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T08:02:46.577Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T08:02:46.578Z	info	service@v0.166.0/service.go:234	Starting otelcol-ebpf-profiler...
+2026-12-02T08:02:46.578Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T08:02:46.578Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T08:02:46.578Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T08:02:46.578Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T08:02:46.578Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T08:02:46.769Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T08:02:47.337Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T08:02:47.338Z	info	eBPF tracer loaded
+2026-12-02T08:02:47.352Z	info	Enabled probe from extension "heap"
+2026-12-02T08:02:47.364Z	info	Enabled probe from extension "kprobe/epoll"
+2026-12-02T08:02:47.365Z	info	Attached tracer program
+2026-12-02T08:02:47.365Z	info	Attached sched monitor
+2026-12-02T08:02:47.365Z	info	Attached prctl monitor
+2026-12-02T08:02:47.369Z	info	T113: logging issue 113 trace events to ../../.scratch/runs/t113-heap-kprobe-go-2/t113.log (skip malformed: false)
+2026-12-02T08:02:47.377Z	info	service@v0.166.0/service.go:258	Everything is ready. Begin running and processing data.
+2026-12-02T08:02:50.129Z	error	T113 malformed record: len=248 pid=769032 tid=769032 origin=3 ktime=5805540260950 cpu=13 ctx=0 kern=40 frame=168 golang=152 thread=0 vend=168 nframes=8: golang label end 152: not in range [168, 168]: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.t113LogBadRecord
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:327
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:227
+2026-12-02T08:02:50.129Z	error	Stop receiving traces: golang label end 152: not in range [168, 168]: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:231
+2026-12-02T08:02:50.129Z	error	Shutting down receiver due to unrecoverable tracer error
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/collector/receiver_linux.go:216
+2026-12-02T08:02:50.129Z	info	Stop processing ...
+2026-12-02T08:02:51.178Z	info	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-02T08:02:51.178Z	info	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-02T08:02:51.339Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T08:02:51.339Z	info	service@v0.166.0/service.go:310	Shutdown complete.

@@ -1,0 +1,1 @@
+# kernel stacks of tasks switched out on the pinned CPU inside a bpf_prog_* frame (sched_switch, prev_state != sleeping): 0 total

@@ -1,5 +1,5 @@
 // Issue 113 root-cause tracing. Debug builds only, never ship this.
-// Copied into support/ebpf/ by tools/issue113-rootcause/instrument/apply.sh.
+// Copied into support/ebpf/ by tools/issue113-rootcause/instrument/apply.py.
 //
 // Generation stamp: every probe-path prepare_trace() takes a new per-CPU
 // generation number right before it resets the record, and stamps it, with

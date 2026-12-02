@@ -1,0 +1,16 @@
+T113 SEND ts=4722733767782 cpu=13 tid=324808 pid=324802 user=1 ip=0x6220f11452b1 sp=0x7d43b07fee10 prep_ts=4722729985992 gen_mine=20113 gen_cur=20149 my_origin=2 flags=TAKEOVER|TID_MISMATCH prev_tid=324808 prev_ts=4722729881494 cur_tid=324810 cur_origin=2 cur_user=1 cur_ip=0x5f60e10112b1 cur_ts=4722733686168 rec_pid=324803 rec_tid=324810 rec_origin=2 rec_ktime=4722733686128 ctx=24 kern=0 frame=136 golang=0 thread=0 vend=136 nframes=7
+T113 COUNTERS prep=31189 send=31189 takeover=1 takeover_tid_mismatch=1 no_own=0 prev_inflight=1 migrated=0 rb_full=0 ts=1796197488290709470
+T113 SEND ts=4724777769195 cpu=13 tid=324808 pid=324802 user=1 ip=0x6220f11452b1 sp=0x7d43b07fee10 prep_ts=4724773987996 gen_mine=39650 gen_cur=39686 my_origin=2 flags=TAKEOVER|TID_MISMATCH prev_tid=324808 prev_ts=4724773883458 cur_tid=324810 cur_origin=2 cur_user=1 cur_ip=0x5f60e10112b1 cur_ts=4724777691638 rec_pid=324803 rec_tid=324810 rec_origin=2 rec_ktime=4724777691588 ctx=24 kern=0 frame=152 golang=0 thread=0 vend=152 nframes=8
+T113 COUNTERS prep=79762 send=79762 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197493374076231
+T113 COUNTERS prep=126617 send=126617 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197498245158877
+T113 COUNTERS prep=175455 send=175455 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197503319350070
+T113 COUNTERS prep=224254 send=224254 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197508393652264
+T113 COUNTERS prep=271156 send=271156 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197513267007000
+T113 COUNTERS prep=316399 send=316399 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197518352665460
+T113 COUNTERS prep=362302 send=362302 takeover=2 takeover_tid_mismatch=2 no_own=0 prev_inflight=2 migrated=0 rb_full=0 ts=1796197523243526539
+T113 SEND ts=4762852966043 cpu=13 tid=324810 pid=324803 user=1 ip=0x5f60e10112b1 sp=0x7c0980bfee10 prep_ts=4762848063551 gen_mine=400446 gen_cur=400488 my_origin=2 flags=TAKEOVER|TID_MISMATCH prev_tid=324810 prev_ts=4762847958953 cur_tid=324808 cur_origin=2 cur_user=1 cur_ip=0x6220f11452b1 cur_ts=4762852798816 rec_pid=324802 rec_tid=324808 rec_origin=2 rec_ktime=4762852798766 ctx=24 kern=0 frame=144 golang=0 thread=0 vend=144 nframes=8
+T113 COUNTERS prep=408247 send=408248 takeover=3 takeover_tid_mismatch=3 no_own=0 prev_inflight=3 migrated=0 rb_full=0 ts=1796197528322453395
+T113 COUNTERS prep=454987 send=454987 takeover=3 takeover_tid_mismatch=3 no_own=0 prev_inflight=3 migrated=0 rb_full=0 ts=1796197533415931205
+T113 COUNTERS prep=499382 send=499383 takeover=3 takeover_tid_mismatch=3 no_own=0 prev_inflight=3 migrated=0 rb_full=0 ts=1796197538298100918
+T113 COUNTERS prep=545632 send=545632 takeover=3 takeover_tid_mismatch=3 no_own=0 prev_inflight=3 migrated=0 rb_full=0 ts=1796197543385062243
+T113 COUNTERS prep=558076 send=558076 takeover=3 takeover_tid_mismatch=3 no_own=0 prev_inflight=3 migrated=0 rb_full=0 ts=1796197544813035273

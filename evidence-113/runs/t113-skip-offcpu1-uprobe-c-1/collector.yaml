@@ -1,0 +1,29 @@
+receivers:
+  profiling:
+    samples_per_second: 19
+    reporter_interval: 5s
+    monitor_interval: 5s
+    send_error_frames: true
+    bpf_fs_root: /sys/fs/bpf/kk-issue-113-root-cause/
+    probes: [offcpu, uprobe/alloc]
+extensions:
+  offcpu:
+    threshold: 1.0
+  uprobe/alloc:
+    target: /home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/bin/heapusdt
+    symbol: traced_alloc
+
+exporters:
+  debug:
+    verbosity: basic
+service:
+  extensions: [offcpu, uprobe/alloc]
+  telemetry:
+    logs:
+      level: info
+    metrics:
+      level: none
+  pipelines:
+    profiles:
+      receivers: [profiling]
+      exporters: [debug]

@@ -1,0 +1,83 @@
+2026-12-02T07:44:29.244Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:44:29.244Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:44:29.244Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:44:29.246Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:44:29.246Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:44:29.247Z	info	service@v0.166.0/service.go:234	Starting otelcol-ebpf-profiler...
+2026-12-02T07:44:29.247Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:44:29.247Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:44:29.247Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:44:29.247Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:44:29.247Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:44:29.449Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:44:30.091Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:44:30.092Z	info	eBPF tracer loaded
+2026-12-02T07:44:30.107Z	info	Enabled probe from extension "heap"
+2026-12-02T07:44:30.124Z	info	Enabled probe from extension "kprobe/epoll"
+2026-12-02T07:44:30.124Z	info	Attached tracer program
+2026-12-02T07:44:30.126Z	info	Attached sched monitor
+2026-12-02T07:44:30.127Z	info	Attached prctl monitor
+2026-12-02T07:44:30.130Z	info	T113: logging issue 113 trace events to ../../.scratch/runs/t113-heap-kprobe-go/t113.log (skip malformed: false)
+2026-12-02T07:44:30.137Z	info	service@v0.166.0/service.go:258	Everything is ready. Begin running and processing data.
+2026-12-02T07:44:30.762Z	error	Failed to attach probe for PID 320543, mapping /home/user/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/libLLVM.so.23.1-rust-1.100.0-stable: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:53
+2026-12-02T07:44:32.513Z	error	Failed to attach probe for PID 320777, mapping /home/user/.local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:53
+2026-12-02T07:44:35.128Z	info	Profiles
+2026-12-02T07:44:39.999Z	info	Profiles
+2026-12-02T07:44:40.149Z	error	T113 malformed record: len=216 pid=320564 tid=320564 origin=3 ktime=4714863668947 cpu=13 ctx=0 kern=32 frame=192 golang=0 thread=0 vend=192 nframes=10: 216 < 272: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.t113LogBadRecord
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:327
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:227
+2026-12-02T07:44:40.149Z	error	Stop receiving traces: 216 < 272: unexpected record size
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).startTraceEventMonitor.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:231
+2026-12-02T07:44:40.149Z	error	Shutting down receiver due to unrecoverable tracer error
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/collector.(*profilesReceiver).startProfiler.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/collector/receiver_linux.go:216
+2026-12-02T07:44:40.149Z	info	Stop processing ...
+2026-12-02T07:44:41.406Z	info	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-02T07:44:41.407Z	info	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-02T07:44:41.611Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:44:41.611Z	info	service@v0.166.0/service.go:310	Shutdown complete.

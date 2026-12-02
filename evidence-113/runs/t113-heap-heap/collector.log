@@ -1,0 +1,82 @@
+2026-12-02T07:44:42.130Z	info	otelconftelemetry/metrics.go:29	Internal metrics telemetry disabled
+2026-12-02T07:44:42.130Z	info	otelconftelemetry/tracer.go:47	Internal trace telemetry disabled
+2026-12-02T07:44:42.131Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:44:42.137Z	info	builders/builders.go:28	Development component. May change in the future.
+2026-12-02T07:44:42.139Z	info	service@v0.166.0/service.go:234	Starting otelcol-ebpf-profiler...
+2026-12-02T07:44:42.139Z	info	extensions/extensions.go:43	Starting extensions...
+2026-12-02T07:44:42.139Z	info	extensions/extensions.go:47	Extension is starting...
+2026-12-02T07:44:42.139Z	info	extensions/extensions.go:65	Extension started.
+2026-12-02T07:44:42.385Z	info	Skip pinning eBPF map to share OTel span/trace IDs
+2026-12-02T07:44:43.201Z	info	Supports LPM trie eBPF map batch operations
+2026-12-02T07:44:43.202Z	info	eBPF tracer loaded
+2026-12-02T07:44:43.224Z	info	Enabled probe from extension "heap"
+2026-12-02T07:44:43.224Z	info	Attached tracer program
+2026-12-02T07:44:43.225Z	info	Attached sched monitor
+2026-12-02T07:44:43.226Z	info	Attached prctl monitor
+2026-12-02T07:44:43.231Z	info	T113: logging issue 113 trace events to ../../.scratch/runs/t113-heap-heap/t113.log (skip malformed: false)
+2026-12-02T07:44:43.250Z	info	service@v0.166.0/service.go:258	Everything is ready. Begin running and processing data.
+2026-12-02T07:44:43.792Z	error	Failed to attach probe for PID 324355, mapping /home/user/.rustup/toolchains/stable-x86_64-unknown-linux-gnu/lib/libLLVM.so.23.1-rust-1.100.0-stable: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:53
+2026-12-02T07:44:45.359Z	warn	Lost 4 perf mmap events
+2026-12-02T07:44:45.359Z	warn	Lost 30 perf mmap events
+2026-12-02T07:44:45.359Z	warn	Lost 38 perf mmap events
+2026-12-02T07:44:45.361Z	warn	Lost 8 perf mmap events
+2026-12-02T07:44:45.361Z	warn	Lost 130 perf mmap events
+2026-12-02T07:44:45.365Z	warn	Lost 14 perf mmap events
+2026-12-02T07:44:45.365Z	warn	Lost 2 perf mmap events
+2026-12-02T07:44:45.372Z	warn	Lost 266 perf mmap events
+2026-12-02T07:44:45.374Z	warn	Lost 15 perf mmap events
+2026-12-02T07:44:45.386Z	warn	Lost 199 perf mmap events
+2026-12-02T07:44:45.915Z	error	Failed to attach probe for PID 19658, mapping /home/user/.local/lib/node_modules/@anthropic-ai/claude-code/bin/claude.exe: discovering USDT probes: parse .note.stapsdt: SDT notes found without a valid .stapsdt.base section
+go.opentelemetry.io/ebpf-profiler/internal/log.Errorf
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/internal/log/logging.go:69
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).attachProbesForMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:242
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).newFrameMapping
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:460
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:718
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings.func1
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:437
+go.opentelemetry.io/ebpf-profiler/process.iterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:412
+go.opentelemetry.io/ebpf-profiler/process.(*systemProcess).IterateMappings
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/process/process.go:440
+go.opentelemetry.io/ebpf-profiler/processmanager.(*ProcessManager).SynchronizeProcess
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/processmanager/processinfo.go:683
+go.opentelemetry.io/ebpf-profiler/tracer.(*Tracer).processPIDEvents
+	/home/user/.vibe/worktrees/opentelemetry-ebpf-profiler/kk/issue-113-root-cause/.scratch/dbgtree/tracer/events.go:53
+2026-12-02T07:44:48.237Z	info	Profiles
+2026-12-02T07:44:53.213Z	info	Profiles
+2026-12-02T07:44:58.215Z	info	Profiles
+2026-12-02T07:45:03.063Z	info	Profiles
+2026-12-02T07:45:07.469Z	info	Profiles
+2026-12-02T07:45:13.038Z	info	Profiles
+2026-12-02T07:45:17.738Z	info	Profiles
+2026-12-02T07:45:23.213Z	info	Profiles
+2026-12-02T07:45:27.477Z	info	Profiles
+2026-12-02T07:45:33.241Z	info	Profiles
+2026-12-02T07:45:37.953Z	info	Profiles
+2026-12-02T07:45:43.391Z	info	Profiles
+2026-12-02T07:45:44.724Z	info	otelcol@v0.166.0/collector.go:476	Received signal from OS
+2026-12-02T07:45:44.724Z	info	service@v0.166.0/service.go:296	Starting shutdown...
+2026-12-02T07:45:44.791Z	info	Stop processing ...
+2026-12-02T07:45:45.010Z	info	extensions/extensions.go:72	Stopping extensions...
+2026-12-02T07:45:45.010Z	info	service@v0.166.0/service.go:310	Shutdown complete.

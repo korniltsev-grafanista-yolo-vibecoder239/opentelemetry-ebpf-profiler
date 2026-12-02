@@ -1,0 +1,664 @@
+run .scratch/runs/t113-skip-offcpu1-heap-go: 1604044 SEND events, 95 takeovers
+
+=== takeover 1: cpu 13, sender tid 336867 (uprobe/origin3), gen 37563 -> record gen 37698
+       +0.0us  PREP  tid=336867 uprobe/origin3 gen=37563 (record reset; previous owner tid=336867)
+      +44.7us  SWITCH heapusdt/336867 -> goclobber/336864 prev_state=256 (preempted in kernel mode)
+      +44.7us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_get_current_comm < bpf_prog_9aa9e9a2a9a88f1e_uprobe_heap_alloc < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +51.5us  PREP  tid=336864 kprobe/origin2 gen=37564 ip=0xffffffffba6a0931  <-- resets the shared record
+      +58.9us  SEND  tid=336864 kprobe/origin2 gen=37564 flags=PREV_INFLIGHT rec_tid=336864 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+      +67.4us  SWITCH goclobber/336864 -> bpftrace/336575 prev_state=1 (sleeping)
+      +69.9us  PREP  tid=336575 kprobe/origin2 gen=37565 ip=0xffffffffba6a0931  <-- resets the shared record
+      +83.3us  SEND  tid=336575 kprobe/origin2 gen=37565 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +203.7us  SWITCH bpftrace/336575 -> goclobber/336859 prev_state=1 (sleeping)
+     +206.2us  PREP  tid=336859 kprobe/origin2 gen=37566 ip=0xffffffffba6a0931  <-- resets the shared record
+     +211.9us  SEND  tid=336859 kprobe/origin2 gen=37566 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +523.6us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+     +524.7us  PREP  tid=336575 kprobe/origin2 gen=37567 ip=0xffffffffba6a0931  <-- resets the shared record
+     +532.1us  SEND  tid=336575 kprobe/origin2 gen=37567 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +547.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +555.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +558.1us  PREP  tid=336575 kprobe/origin2 gen=37569 ip=0xffffffffba6a0931  <-- resets the shared record
+     +564.6us  SEND  tid=336575 kprobe/origin2 gen=37569 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +584.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +591.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +593.6us  PREP  tid=336575 kprobe/origin2 gen=37571 ip=0xffffffffba6a0931  <-- resets the shared record
+     +600.0us  SEND  tid=336575 kprobe/origin2 gen=37571 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +619.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +626.0us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +628.3us  PREP  tid=336575 kprobe/origin2 gen=37573 ip=0xffffffffba6a0931  <-- resets the shared record
+     +634.6us  SEND  tid=336575 kprobe/origin2 gen=37573 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +653.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +659.8us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +662.5us  PREP  tid=336575 kprobe/origin2 gen=37575 ip=0xffffffffba6a0931  <-- resets the shared record
+     +668.8us  SEND  tid=336575 kprobe/origin2 gen=37575 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +695.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +703.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +705.7us  PREP  tid=336575 kprobe/origin2 gen=37577 ip=0xffffffffba6a0931  <-- resets the shared record
+     +712.4us  SEND  tid=336575 kprobe/origin2 gen=37577 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +731.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +738.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +740.2us  PREP  tid=336575 kprobe/origin2 gen=37579 ip=0xffffffffba6a0931  <-- resets the shared record
+     +746.7us  SEND  tid=336575 kprobe/origin2 gen=37579 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +764.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +771.3us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +773.4us  PREP  tid=336575 kprobe/origin2 gen=37581 ip=0xffffffffba6a0931  <-- resets the shared record
+     +779.8us  SEND  tid=336575 kprobe/origin2 gen=37581 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +798.0us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +804.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +806.7us  PREP  tid=336575 kprobe/origin2 gen=37583 ip=0xffffffffba6a0931  <-- resets the shared record
+     +813.1us  SEND  tid=336575 kprobe/origin2 gen=37583 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +831.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +838.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +840.6us  PREP  tid=336575 kprobe/origin2 gen=37585 ip=0xffffffffba6a0931  <-- resets the shared record
+     +847.0us  SEND  tid=336575 kprobe/origin2 gen=37585 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +865.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +871.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +874.3us  PREP  tid=336575 kprobe/origin2 gen=37587 ip=0xffffffffba6a0931  <-- resets the shared record
+     +880.5us  SEND  tid=336575 kprobe/origin2 gen=37587 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +899.2us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +905.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +908.3us  PREP  tid=336575 kprobe/origin2 gen=37589 ip=0xffffffffba6a0931  <-- resets the shared record
+     +914.7us  SEND  tid=336575 kprobe/origin2 gen=37589 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +932.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +939.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +941.7us  PREP  tid=336575 kprobe/origin2 gen=37591 ip=0xffffffffba6a0931  <-- resets the shared record
+     +948.0us  SEND  tid=336575 kprobe/origin2 gen=37591 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +966.0us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +972.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+     +975.1us  PREP  tid=336575 kprobe/origin2 gen=37593 ip=0xffffffffba6a0931  <-- resets the shared record
+     +981.4us  SEND  tid=336575 kprobe/origin2 gen=37593 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1004.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1011.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1013.8us  PREP  tid=336575 kprobe/origin2 gen=37595 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1020.3us  SEND  tid=336575 kprobe/origin2 gen=37595 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1039.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1046.3us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1048.4us  PREP  tid=336575 kprobe/origin2 gen=37597 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1054.8us  SEND  tid=336575 kprobe/origin2 gen=37597 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1073.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1080.3us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1082.5us  PREP  tid=336575 kprobe/origin2 gen=37599 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1088.8us  SEND  tid=336575 kprobe/origin2 gen=37599 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1107.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1113.8us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1116.0us  PREP  tid=336575 kprobe/origin2 gen=37601 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1122.4us  SEND  tid=336575 kprobe/origin2 gen=37601 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1140.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1147.3us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1149.6us  PREP  tid=336575 kprobe/origin2 gen=37603 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1155.9us  SEND  tid=336575 kprobe/origin2 gen=37603 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1173.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1180.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1182.5us  PREP  tid=336575 kprobe/origin2 gen=37605 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1188.8us  SEND  tid=336575 kprobe/origin2 gen=37605 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1206.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1213.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1215.4us  PREP  tid=336575 kprobe/origin2 gen=37607 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1221.7us  SEND  tid=336575 kprobe/origin2 gen=37607 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1239.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1246.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1249.3us  PREP  tid=336575 kprobe/origin2 gen=37609 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1255.6us  SEND  tid=336575 kprobe/origin2 gen=37609 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1274.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1281.0us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1283.4us  PREP  tid=336575 kprobe/origin2 gen=37611 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1289.7us  SEND  tid=336575 kprobe/origin2 gen=37611 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1312.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1319.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1321.9us  PREP  tid=336575 kprobe/origin2 gen=37613 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1328.5us  SEND  tid=336575 kprobe/origin2 gen=37613 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1350.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1357.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1360.0us  PREP  tid=336575 kprobe/origin2 gen=37615 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1366.4us  SEND  tid=336575 kprobe/origin2 gen=37615 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1384.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1391.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1393.7us  PREP  tid=336575 kprobe/origin2 gen=37617 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1400.1us  SEND  tid=336575 kprobe/origin2 gen=37617 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1418.0us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1424.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1426.9us  PREP  tid=336575 kprobe/origin2 gen=37619 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1433.2us  SEND  tid=336575 kprobe/origin2 gen=37619 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1451.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1458.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1460.6us  PREP  tid=336575 kprobe/origin2 gen=37621 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1466.9us  SEND  tid=336575 kprobe/origin2 gen=37621 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1484.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1491.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1493.9us  PREP  tid=336575 kprobe/origin2 gen=37623 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1500.2us  SEND  tid=336575 kprobe/origin2 gen=37623 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1518.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1524.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1527.6us  PREP  tid=336575 kprobe/origin2 gen=37625 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1533.9us  SEND  tid=336575 kprobe/origin2 gen=37625 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1552.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1559.0us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1561.1us  PREP  tid=336575 kprobe/origin2 gen=37627 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1567.4us  SEND  tid=336575 kprobe/origin2 gen=37627 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1590.0us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1596.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1599.5us  PREP  tid=336575 kprobe/origin2 gen=37629 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1605.9us  SEND  tid=336575 kprobe/origin2 gen=37629 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1624.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1631.0us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1633.3us  PREP  tid=336575 kprobe/origin2 gen=37631 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1639.6us  SEND  tid=336575 kprobe/origin2 gen=37631 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1658.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1665.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1667.3us  PREP  tid=336575 kprobe/origin2 gen=37633 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1673.6us  SEND  tid=336575 kprobe/origin2 gen=37633 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1691.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1698.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1701.8us  PREP  tid=336575 kprobe/origin2 gen=37635 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1708.1us  SEND  tid=336575 kprobe/origin2 gen=37635 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1726.0us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1732.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +1734.8us  PREP  tid=336575 kprobe/origin2 gen=37637 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1741.1us  SEND  tid=336575 kprobe/origin2 gen=37637 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +1759.2us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +1789.5us  SWITCH heapusdt/333188 -> goclobber/336859 prev_state=0 (runnable)
+    +1792.5us  PREP  tid=336859 kprobe/origin2 gen=37639 ip=0xffffffffba6a0931  <-- resets the shared record
+    +1798.4us  SEND  tid=336859 kprobe/origin2 gen=37639 flags=PREV_INFLIGHT rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +2107.3us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+    +2108.5us  PREP  tid=336575 kprobe/origin2 gen=37640 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2116.5us  SEND  tid=336575 kprobe/origin2 gen=37640 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2149.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2157.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2159.8us  PREP  tid=336575 kprobe/origin2 gen=37642 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2166.4us  SEND  tid=336575 kprobe/origin2 gen=37642 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2185.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2192.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2194.5us  PREP  tid=336575 kprobe/origin2 gen=37644 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2200.8us  SEND  tid=336575 kprobe/origin2 gen=37644 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2218.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2226.0us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2228.1us  PREP  tid=336575 kprobe/origin2 gen=37646 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2234.4us  SEND  tid=336575 kprobe/origin2 gen=37646 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2258.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2265.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2268.3us  PREP  tid=336575 kprobe/origin2 gen=37648 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2274.9us  SEND  tid=336575 kprobe/origin2 gen=37648 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2293.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2300.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2302.8us  PREP  tid=336575 kprobe/origin2 gen=37650 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2309.2us  SEND  tid=336575 kprobe/origin2 gen=37650 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2326.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2333.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2335.8us  PREP  tid=336575 kprobe/origin2 gen=37652 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2342.1us  SEND  tid=336575 kprobe/origin2 gen=37652 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2359.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2366.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2368.9us  PREP  tid=336575 kprobe/origin2 gen=37654 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2375.1us  SEND  tid=336575 kprobe/origin2 gen=37654 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2392.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2399.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2401.7us  PREP  tid=336575 kprobe/origin2 gen=37656 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2407.9us  SEND  tid=336575 kprobe/origin2 gen=37656 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2425.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2432.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2434.4us  PREP  tid=336575 kprobe/origin2 gen=37658 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2440.7us  SEND  tid=336575 kprobe/origin2 gen=37658 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2458.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2465.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2467.3us  PREP  tid=336575 kprobe/origin2 gen=37660 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2473.6us  SEND  tid=336575 kprobe/origin2 gen=37660 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2491.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2497.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2500.1us  PREP  tid=336575 kprobe/origin2 gen=37662 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2506.4us  SEND  tid=336575 kprobe/origin2 gen=37662 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2524.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2531.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2533.3us  PREP  tid=336575 kprobe/origin2 gen=37664 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2539.6us  SEND  tid=336575 kprobe/origin2 gen=37664 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2564.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2571.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2573.3us  PREP  tid=336575 kprobe/origin2 gen=37666 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2579.8us  SEND  tid=336575 kprobe/origin2 gen=37666 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2597.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2604.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2607.0us  PREP  tid=336575 kprobe/origin2 gen=37668 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2613.3us  SEND  tid=336575 kprobe/origin2 gen=37668 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2631.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2638.5us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2641.0us  PREP  tid=336575 kprobe/origin2 gen=37670 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2647.3us  SEND  tid=336575 kprobe/origin2 gen=37670 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2665.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2671.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2674.2us  PREP  tid=336575 kprobe/origin2 gen=37672 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2680.5us  SEND  tid=336575 kprobe/origin2 gen=37672 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2698.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2705.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2707.4us  PREP  tid=336575 kprobe/origin2 gen=37674 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2713.7us  SEND  tid=336575 kprobe/origin2 gen=37674 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2731.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2738.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2740.7us  PREP  tid=336575 kprobe/origin2 gen=37676 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2747.0us  SEND  tid=336575 kprobe/origin2 gen=37676 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2765.1us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2771.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2774.3us  PREP  tid=336575 kprobe/origin2 gen=37678 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2780.6us  SEND  tid=336575 kprobe/origin2 gen=37678 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2798.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2805.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2807.3us  PREP  tid=336575 kprobe/origin2 gen=37680 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2813.5us  SEND  tid=336575 kprobe/origin2 gen=37680 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2835.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2842.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2844.7us  PREP  tid=336575 kprobe/origin2 gen=37682 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2851.1us  SEND  tid=336575 kprobe/origin2 gen=37682 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2869.9us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2876.7us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2879.0us  PREP  tid=336575 kprobe/origin2 gen=37684 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2885.4us  SEND  tid=336575 kprobe/origin2 gen=37684 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2903.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2910.2us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2912.4us  PREP  tid=336575 kprobe/origin2 gen=37686 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2918.7us  SEND  tid=336575 kprobe/origin2 gen=37686 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2937.4us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2944.6us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2946.9us  PREP  tid=336575 kprobe/origin2 gen=37688 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2953.2us  SEND  tid=336575 kprobe/origin2 gen=37688 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2971.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2977.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2980.1us  PREP  tid=336575 kprobe/origin2 gen=37690 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2986.4us  SEND  tid=336575 kprobe/origin2 gen=37690 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +3004.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +3011.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +3013.2us  PREP  tid=336575 kprobe/origin2 gen=37692 ip=0xffffffffba6a0931  <-- resets the shared record
+    +3019.5us  SEND  tid=336575 kprobe/origin2 gen=37692 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +3037.5us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +3044.3us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +3046.5us  PREP  tid=336575 kprobe/origin2 gen=37694 ip=0xffffffffba6a0931  <-- resets the shared record
+    +3052.8us  SEND  tid=336575 kprobe/origin2 gen=37694 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +3070.8us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +3792.1us  SWITCH heapusdt/333188 -> goclobber/336859 prev_state=0 (runnable)
+    +3795.9us  PREP  tid=336859 kprobe/origin2 gen=37696 ip=0xffffffffba6a0931  <-- resets the shared record
+    +3802.4us  SEND  tid=336859 kprobe/origin2 gen=37696 flags=PREV_INFLIGHT rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +4111.8us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+    +4113.0us  PREP  tid=336575 kprobe/origin2 gen=37697 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4120.8us  SEND  tid=336575 kprobe/origin2 gen=37697 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4156.4us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+    +4160.2us  PREP  tid=336867 kprobe/origin2 gen=37698 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4171.7us  SEND  tid=336867 kprobe/origin2 gen=37698 flags=- rec_tid=336867 ends ctx=8 kern=136 frame=248 golang=0 vend=248
+    +4180.2us  SEND  tid=336867 uprobe/origin3 gen=37563 but record gen=37698 flags=TAKEOVER: sends record of tid=336867 origin=origin2 ktime=4841330834774 ends ctx=272 kern=136 frame=384 golang=0 thread=0 vend=384 nframes=14
+  Go: 2026-12-02T07:46:46.207Z	error	T113 malformed record: len=464 pid=336857 tid=336867 origin=2 ktime=4841330834774 cpu=13 ctx=272 kern=136 frame=384 golang=0 thread=0 vend=384 nframes=14: kernel_frame end 136: not in range [272, 384]: unexpected record size
+
+=== takeover 2: cpu 13, sender tid 336867 (uprobe/origin3), gen 41330 -> record gen 41336
+       +0.0us  PREP  tid=336867 uprobe/origin3 gen=41330 (record reset; previous owner tid=336867)
+      +38.5us  SWITCH heapusdt/336867 -> goclobber/336859 prev_state=256 (preempted in kernel mode)
+      +38.5us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_map_lookup_elem < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +42.5us  PREP  tid=336859 kprobe/origin2 gen=41331 ip=0xffffffffba6a0931  <-- resets the shared record
+      +48.7us  SEND  tid=336859 kprobe/origin2 gen=41331 flags=PREV_INFLIGHT rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +358.1us  SWITCH goclobber/336859 -> heapusdt/333188 prev_state=1 (sleeping)
+    +2030.1us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +2033.8us  PREP  tid=336575 kprobe/origin2 gen=41333 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2044.7us  SEND  tid=336575 kprobe/origin2 gen=41333 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2119.5us  SWITCH bpftrace/336575 -> goclobber/336859 prev_state=1 (sleeping)
+    +2121.9us  PREP  tid=336859 kprobe/origin2 gen=41334 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2128.0us  SEND  tid=336859 kprobe/origin2 gen=41334 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +2439.7us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+    +2441.0us  PREP  tid=336575 kprobe/origin2 gen=41335 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2448.4us  SEND  tid=336575 kprobe/origin2 gen=41335 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +2463.7us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+    +2466.2us  PREP  tid=336867 kprobe/origin2 gen=41336 ip=0xffffffffba6a0931  <-- resets the shared record
+    +2472.7us  SEND  tid=336867 kprobe/origin2 gen=41336 flags=- rec_tid=336867 ends ctx=8 kern=128 frame=240 golang=0 vend=240
+    +2477.6us  SEND  tid=336867 uprobe/origin3 gen=41330 but record gen=41336 flags=TAKEOVER: sends record of tid=336867 origin=origin2 ktime=4841505451693 ends ctx=8 kern=128 frame=248 golang=0 thread=0 vend=248 nframes=8
+
+=== takeover 3: cpu 13, sender tid 336867 (uprobe/origin3), gen 59218 -> record gen 59228
+       +0.0us  PREP  tid=336867 uprobe/origin3 gen=59218 (record reset; previous owner tid=336867)
+      +28.3us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=256 (preempted in kernel mode)
+      +28.3us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < lookup_nulls_elem_raw < __htab_map_lookup_elem < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +35.2us  PREP  tid=336575 kprobe/origin2 gen=59219 ip=0xffffffffba6a0931  <-- resets the shared record
+      +45.1us  SEND  tid=336575 kprobe/origin2 gen=59219 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +107.5us  SWITCH bpftrace/336575 -> goclobber/336864 prev_state=1 (sleeping)
+     +110.5us  PREP  tid=336864 kprobe/origin2 gen=59220 ip=0xffffffffba6a0931  <-- resets the shared record
+     +120.5us  SEND  tid=336864 kprobe/origin2 gen=59220 flags=- rec_tid=336864 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+     +135.3us  SWITCH goclobber/336864 -> bpftrace/336575 prev_state=1 (sleeping)
+     +137.0us  PREP  tid=336575 kprobe/origin2 gen=59221 ip=0xffffffffba6a0931  <-- resets the shared record
+     +145.0us  SEND  tid=336575 kprobe/origin2 gen=59221 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +166.7us  SWITCH bpftrace/336575 -> goclobber/336859 prev_state=1 (sleeping)
+     +169.2us  PREP  tid=336859 kprobe/origin2 gen=59222 ip=0xffffffffba6a0931  <-- resets the shared record
+     +176.6us  SEND  tid=336859 kprobe/origin2 gen=59222 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +496.7us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+     +497.9us  PREP  tid=336575 kprobe/origin2 gen=59223 ip=0xffffffffba6a0931  <-- resets the shared record
+     +505.1us  SEND  tid=336575 kprobe/origin2 gen=59223 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +520.7us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +4039.9us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +4045.3us  PREP  tid=336575 kprobe/origin2 gen=59225 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4054.7us  SEND  tid=336575 kprobe/origin2 gen=59225 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4097.2us  SWITCH bpftrace/336575 -> goclobber/336859 prev_state=1 (sleeping)
+    +4099.7us  PREP  tid=336859 kprobe/origin2 gen=59226 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4108.8us  SEND  tid=336859 kprobe/origin2 gen=59226 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +4427.0us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+    +4428.2us  PREP  tid=336575 kprobe/origin2 gen=59227 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4435.7us  SEND  tid=336575 kprobe/origin2 gen=59227 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4452.6us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+    +4455.4us  PREP  tid=336867 kprobe/origin2 gen=59228 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4465.1us  SEND  tid=336867 kprobe/origin2 gen=59228 flags=- rec_tid=336867 ends ctx=8 kern=144 frame=256 golang=0 vend=256
+    +4470.7us  SEND  tid=336867 uprobe/origin3 gen=59218 but record gen=59228 flags=TAKEOVER: sends record of tid=336867 origin=origin2 ktime=4842355990669 ends ctx=8 kern=144 frame=264 golang=0 thread=0 vend=264 nframes=8
+
+=== takeover 4: cpu 13, sender tid 333188 (uprobe/origin3), gen 101132 -> record gen 101172
+       +0.0us  PREP  tid=333188 uprobe/origin3 gen=101132 (record reset; previous owner tid=333188)
+      +31.3us  SWITCH heapusdt/333188 -> goclobber/336859 prev_state=256 (preempted in kernel mode)
+      +31.3us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < array_map_lookup_elem < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +39.4us  PREP  tid=336859 kprobe/origin2 gen=101133 ip=0xffffffffba6a0931  <-- resets the shared record
+      +50.3us  SEND  tid=336859 kprobe/origin2 gen=101133 flags=PREV_INFLIGHT rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +370.1us  SWITCH goclobber/336859 -> rust-lld/338703 prev_state=1 (sleeping)
+     +382.3us  SWITCH rust-lld/338703 -> heapusdt/336867 prev_state=1 (sleeping)
+     +385.6us  PREP  tid=336867 kprobe/origin2 gen=101135 ip=0xffffffffba6a0931  <-- resets the shared record
+     +392.9us  SEND  tid=336867 kprobe/origin2 gen=101135 flags=PREV_INFLIGHT rec_tid=336867 ends ctx=8 kern=48 frame=112 golang=0 vend=112
+     +402.1us  PREP  tid=336867 uprobe/origin3 gen=101136 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +405.9us  SEND  tid=336867 uprobe/origin3 gen=101136 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +518.8us  PREP  tid=336867 uprobe/origin3 gen=101137 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +522.4us  SEND  tid=336867 uprobe/origin3 gen=101137 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +628.7us  PREP  tid=336867 uprobe/origin3 gen=101138 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +632.2us  SEND  tid=336867 uprobe/origin3 gen=101138 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +737.9us  PREP  tid=336867 uprobe/origin3 gen=101139 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +741.4us  SEND  tid=336867 uprobe/origin3 gen=101139 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +847.3us  PREP  tid=336867 uprobe/origin3 gen=101140 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +850.8us  SEND  tid=336867 uprobe/origin3 gen=101140 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +956.4us  PREP  tid=336867 uprobe/origin3 gen=101141 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +959.9us  SEND  tid=336867 uprobe/origin3 gen=101141 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1065.8us  PREP  tid=336867 uprobe/origin3 gen=101142 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1069.3us  SEND  tid=336867 uprobe/origin3 gen=101142 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1174.7us  PREP  tid=336867 uprobe/origin3 gen=101143 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1178.1us  SEND  tid=336867 uprobe/origin3 gen=101143 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1283.7us  PREP  tid=336867 uprobe/origin3 gen=101144 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1287.2us  SEND  tid=336867 uprobe/origin3 gen=101144 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1392.8us  PREP  tid=336867 uprobe/origin3 gen=101145 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1396.3us  SEND  tid=336867 uprobe/origin3 gen=101145 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1501.8us  PREP  tid=336867 uprobe/origin3 gen=101146 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1505.2us  SEND  tid=336867 uprobe/origin3 gen=101146 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1611.0us  PREP  tid=336867 uprobe/origin3 gen=101147 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1614.5us  SEND  tid=336867 uprobe/origin3 gen=101147 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1719.8us  PREP  tid=336867 uprobe/origin3 gen=101148 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1723.3us  SEND  tid=336867 uprobe/origin3 gen=101148 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1829.1us  PREP  tid=336867 uprobe/origin3 gen=101149 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1832.5us  SEND  tid=336867 uprobe/origin3 gen=101149 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1938.0us  PREP  tid=336867 uprobe/origin3 gen=101150 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1941.4us  SEND  tid=336867 uprobe/origin3 gen=101150 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2047.7us  PREP  tid=336867 uprobe/origin3 gen=101151 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2052.3us  SEND  tid=336867 uprobe/origin3 gen=101151 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2159.9us  PREP  tid=336867 uprobe/origin3 gen=101152 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2163.4us  SEND  tid=336867 uprobe/origin3 gen=101152 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2269.2us  PREP  tid=336867 uprobe/origin3 gen=101153 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2272.6us  SEND  tid=336867 uprobe/origin3 gen=101153 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2378.3us  PREP  tid=336867 uprobe/origin3 gen=101154 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2381.8us  SEND  tid=336867 uprobe/origin3 gen=101154 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2487.6us  PREP  tid=336867 uprobe/origin3 gen=101155 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2491.0us  SEND  tid=336867 uprobe/origin3 gen=101155 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2596.5us  PREP  tid=336867 uprobe/origin3 gen=101156 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2599.9us  SEND  tid=336867 uprobe/origin3 gen=101156 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2705.5us  PREP  tid=336867 uprobe/origin3 gen=101157 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2708.9us  SEND  tid=336867 uprobe/origin3 gen=101157 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2814.5us  PREP  tid=336867 uprobe/origin3 gen=101158 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2817.9us  SEND  tid=336867 uprobe/origin3 gen=101158 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2923.3us  PREP  tid=336867 uprobe/origin3 gen=101159 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2926.7us  SEND  tid=336867 uprobe/origin3 gen=101159 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3032.0us  PREP  tid=336867 uprobe/origin3 gen=101160 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3035.5us  SEND  tid=336867 uprobe/origin3 gen=101160 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3141.2us  PREP  tid=336867 uprobe/origin3 gen=101161 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3144.7us  SEND  tid=336867 uprobe/origin3 gen=101161 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3250.1us  PREP  tid=336867 uprobe/origin3 gen=101162 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3253.5us  SEND  tid=336867 uprobe/origin3 gen=101162 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3358.9us  PREP  tid=336867 uprobe/origin3 gen=101163 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3362.4us  SEND  tid=336867 uprobe/origin3 gen=101163 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3468.0us  PREP  tid=336867 uprobe/origin3 gen=101164 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3471.4us  SEND  tid=336867 uprobe/origin3 gen=101164 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3577.2us  PREP  tid=336867 uprobe/origin3 gen=101165 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3580.7us  SEND  tid=336867 uprobe/origin3 gen=101165 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3686.0us  PREP  tid=336867 uprobe/origin3 gen=101166 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3689.5us  SEND  tid=336867 uprobe/origin3 gen=101166 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3795.0us  PREP  tid=336867 uprobe/origin3 gen=101167 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3798.4us  SEND  tid=336867 uprobe/origin3 gen=101167 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3904.5us  PREP  tid=336867 uprobe/origin3 gen=101168 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3907.9us  SEND  tid=336867 uprobe/origin3 gen=101168 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +4013.3us  PREP  tid=336867 uprobe/origin3 gen=101169 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +4016.8us  SEND  tid=336867 uprobe/origin3 gen=101169 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +4041.4us  SWITCH heapusdt/336867 -> rust-lld/338703 prev_state=0 (runnable)
+    +4053.5us  SWITCH rust-lld/338703 -> goclobber/336859 prev_state=1 (sleeping)
+    +4055.5us  PREP  tid=336859 kprobe/origin2 gen=101171 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4064.1us  SEND  tid=336859 kprobe/origin2 gen=101171 flags=PREV_INFLIGHT rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +4377.5us  SWITCH goclobber/336859 -> heapusdt/333188 prev_state=1 (sleeping)
+    +4379.2us  PREP  tid=333188 kprobe/origin2 gen=101172 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4389.1us  SEND  tid=333188 kprobe/origin2 gen=101172 flags=- rec_tid=333188 ends ctx=8 kern=136 frame=248 golang=0 vend=248
+    +4390.6us  SEND  tid=333188 uprobe/origin3 gen=101132 but record gen=101172 flags=TAKEOVER: sends record of tid=333188 origin=origin2 ktime=4844334508456 ends ctx=8 kern=136 frame=248 golang=0 thread=0 vend=248 nframes=7
+
+=== takeover 5: cpu 13, sender tid 336867 (uprobe/origin3), gen 104020 -> record gen 104023
+       +0.0us  PREP  tid=336867 uprobe/origin3 gen=104020 (record reset; previous owner tid=336867)
+      +41.6us  SWITCH heapusdt/336867 -> otelcol-t113/335712 prev_state=256 (preempted in kernel mode)
+      +41.6us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < copy_from_user_nofault < bpf_probe_read_user < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +46.2us  PREP  tid=335712 kprobe/origin2 gen=104021 ip=0xffffffffba6a0931  <-- resets the shared record
+      +52.0us  SEND  tid=335712 kprobe/origin2 gen=104021 flags=PREV_INFLIGHT rec_tid=335712 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+      +58.7us  SWITCH otelcol-t113/335712 -> bpftrace/336575 prev_state=1 (sleeping)
+      +59.9us  PREP  tid=336575 kprobe/origin2 gen=104022 ip=0xffffffffba6a0931  <-- resets the shared record
+      +68.0us  SEND  tid=336575 kprobe/origin2 gen=104022 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +126.6us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +129.7us  PREP  tid=336867 kprobe/origin2 gen=104023 ip=0xffffffffba6a0931  <-- resets the shared record
+     +136.6us  SEND  tid=336867 kprobe/origin2 gen=104023 flags=- rec_tid=336867 ends ctx=8 kern=144 frame=256 golang=0 vend=256
+     +141.6us  SEND  tid=336867 uprobe/origin3 gen=104020 but record gen=104023 flags=TAKEOVER: sends record of tid=336867 origin=origin2 ktime=4844506817816 ends ctx=8 kern=144 frame=272 golang=0 thread=0 vend=272 nframes=8
+
+=== takeover 6: cpu 13, sender tid 333188 (uprobe/origin3), gen 149677 -> record gen 149716
+       +0.0us  PREP  tid=333188 uprobe/origin3 gen=149677 (record reset; previous owner tid=333188)
+      +39.0us  SWITCH heapusdt/333188 -> goclobber/336864 prev_state=256 (preempted in kernel mode)
+      +39.0us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +47.5us  PREP  tid=336864 kprobe/origin2 gen=149678 ip=0xffffffffba6a0931  <-- resets the shared record
+      +55.8us  SEND  tid=336864 kprobe/origin2 gen=149678 flags=PREV_INFLIGHT rec_tid=336864 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+      +63.7us  SWITCH goclobber/336864 -> goclobber/336859 prev_state=1 (sleeping)
+      +64.7us  PREP  tid=336859 kprobe/origin2 gen=149679 ip=0xffffffffba6a0931  <-- resets the shared record
+      +69.6us  SEND  tid=336859 kprobe/origin2 gen=149679 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +376.2us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+     +378.3us  PREP  tid=336575 kprobe/origin2 gen=149680 ip=0xffffffffba6a0931  <-- resets the shared record
+     +387.9us  SEND  tid=336575 kprobe/origin2 gen=149680 flags=- rec_tid=336575 ends ctx=8 kern=48 frame=208 golang=0 vend=208
+     +469.7us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +474.5us  PREP  tid=336867 kprobe/origin2 gen=149681 ip=0xffffffffba6a0931  <-- resets the shared record
+     +483.0us  SEND  tid=336867 kprobe/origin2 gen=149681 flags=- rec_tid=336867 ends ctx=8 kern=48 frame=112 golang=0 vend=112
+     +497.4us  PREP  tid=336867 uprobe/origin3 gen=149682 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +501.3us  SEND  tid=336867 uprobe/origin3 gen=149682 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +614.6us  PREP  tid=336867 uprobe/origin3 gen=149683 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +618.3us  SEND  tid=336867 uprobe/origin3 gen=149683 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +723.7us  PREP  tid=336867 uprobe/origin3 gen=149684 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +727.3us  SEND  tid=336867 uprobe/origin3 gen=149684 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +832.8us  PREP  tid=336867 uprobe/origin3 gen=149685 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +836.4us  SEND  tid=336867 uprobe/origin3 gen=149685 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +941.7us  PREP  tid=336867 uprobe/origin3 gen=149686 ip=0x59d3ad71c2b1  <-- resets the shared record
+     +945.3us  SEND  tid=336867 uprobe/origin3 gen=149686 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1050.8us  PREP  tid=336867 uprobe/origin3 gen=149687 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1054.4us  SEND  tid=336867 uprobe/origin3 gen=149687 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1159.8us  PREP  tid=336867 uprobe/origin3 gen=149688 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1163.4us  SEND  tid=336867 uprobe/origin3 gen=149688 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1268.8us  PREP  tid=336867 uprobe/origin3 gen=149689 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1272.4us  SEND  tid=336867 uprobe/origin3 gen=149689 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1378.3us  PREP  tid=336867 uprobe/origin3 gen=149690 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1381.8us  SEND  tid=336867 uprobe/origin3 gen=149690 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1487.1us  PREP  tid=336867 uprobe/origin3 gen=149691 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1490.7us  SEND  tid=336867 uprobe/origin3 gen=149691 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1596.5us  PREP  tid=336867 uprobe/origin3 gen=149692 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1600.0us  SEND  tid=336867 uprobe/origin3 gen=149692 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1705.4us  PREP  tid=336867 uprobe/origin3 gen=149693 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1708.9us  SEND  tid=336867 uprobe/origin3 gen=149693 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1814.8us  PREP  tid=336867 uprobe/origin3 gen=149694 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1818.4us  SEND  tid=336867 uprobe/origin3 gen=149694 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1923.7us  PREP  tid=336867 uprobe/origin3 gen=149695 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +1927.3us  SEND  tid=336867 uprobe/origin3 gen=149695 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2033.5us  PREP  tid=336867 uprobe/origin3 gen=149696 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2038.5us  SEND  tid=336867 uprobe/origin3 gen=149696 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2146.3us  PREP  tid=336867 uprobe/origin3 gen=149697 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2149.9us  SEND  tid=336867 uprobe/origin3 gen=149697 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2255.2us  PREP  tid=336867 uprobe/origin3 gen=149698 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2258.7us  SEND  tid=336867 uprobe/origin3 gen=149698 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2364.2us  PREP  tid=336867 uprobe/origin3 gen=149699 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2367.7us  SEND  tid=336867 uprobe/origin3 gen=149699 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2473.0us  PREP  tid=336867 uprobe/origin3 gen=149700 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2476.5us  SEND  tid=336867 uprobe/origin3 gen=149700 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2582.5us  PREP  tid=336867 uprobe/origin3 gen=149701 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2586.1us  SEND  tid=336867 uprobe/origin3 gen=149701 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2691.3us  PREP  tid=336867 uprobe/origin3 gen=149702 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2694.8us  SEND  tid=336867 uprobe/origin3 gen=149702 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2800.4us  PREP  tid=336867 uprobe/origin3 gen=149703 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2803.9us  SEND  tid=336867 uprobe/origin3 gen=149703 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2909.2us  PREP  tid=336867 uprobe/origin3 gen=149704 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +2912.7us  SEND  tid=336867 uprobe/origin3 gen=149704 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3018.3us  PREP  tid=336867 uprobe/origin3 gen=149705 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3021.9us  SEND  tid=336867 uprobe/origin3 gen=149705 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3127.2us  PREP  tid=336867 uprobe/origin3 gen=149706 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3130.7us  SEND  tid=336867 uprobe/origin3 gen=149706 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3236.1us  PREP  tid=336867 uprobe/origin3 gen=149707 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3239.6us  SEND  tid=336867 uprobe/origin3 gen=149707 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3345.0us  PREP  tid=336867 uprobe/origin3 gen=149708 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3348.5us  SEND  tid=336867 uprobe/origin3 gen=149708 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3453.7us  PREP  tid=336867 uprobe/origin3 gen=149709 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3457.3us  SEND  tid=336867 uprobe/origin3 gen=149709 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3562.6us  PREP  tid=336867 uprobe/origin3 gen=149710 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3566.1us  SEND  tid=336867 uprobe/origin3 gen=149710 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3671.4us  PREP  tid=336867 uprobe/origin3 gen=149711 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3674.9us  SEND  tid=336867 uprobe/origin3 gen=149711 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3780.1us  PREP  tid=336867 uprobe/origin3 gen=149712 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3783.7us  SEND  tid=336867 uprobe/origin3 gen=149712 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3888.9us  PREP  tid=336867 uprobe/origin3 gen=149713 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +3892.4us  SEND  tid=336867 uprobe/origin3 gen=149713 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3997.7us  PREP  tid=336867 uprobe/origin3 gen=149714 ip=0x59d3ad71c2b1  <-- resets the shared record
+    +4001.2us  SEND  tid=336867 uprobe/origin3 gen=149714 flags=- rec_tid=336867 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +4034.6us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=0 (runnable)
+    +4038.6us  PREP  tid=336575 kprobe/origin2 gen=149715 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4048.0us  SEND  tid=336575 kprobe/origin2 gen=149715 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4089.6us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+    +4092.5us  PREP  tid=333188 kprobe/origin2 gen=149716 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4101.5us  SEND  tid=333188 kprobe/origin2 gen=149716 flags=- rec_tid=333188 ends ctx=8 kern=128 frame=240 golang=0 vend=240
+    +4107.6us  SEND  tid=333188 uprobe/origin3 gen=149677 but record gen=149716 flags=TAKEOVER: sends record of tid=333188 origin=origin2 ktime=4846996132708 ends ctx=8 kern=128 frame=248 golang=0 thread=0 vend=248 nframes=8
+
+=== takeover 7: cpu 13, sender tid 333188 (uprobe/origin3), gen 155995 -> record gen 156007
+       +0.0us  PREP  tid=333188 uprobe/origin3 gen=155995 (record reset; previous owner tid=333188)
+      +27.1us  SWITCH heapusdt/333188 -> goclobber/336864 prev_state=256 (preempted in kernel mode)
+      +27.1us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < array_map_lookup_elem < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +35.9us  PREP  tid=336864 kprobe/origin2 gen=155996 ip=0xffffffffba6a0931  <-- resets the shared record
+      +45.3us  SEND  tid=336864 kprobe/origin2 gen=155996 flags=PREV_INFLIGHT rec_tid=336864 ends ctx=8 kern=72 frame=168 golang=168 vend=168
+      +56.2us  SWITCH goclobber/336864 -> goclobber/336859 prev_state=1 (sleeping)
+      +58.0us  PREP  tid=336859 kprobe/origin2 gen=155997 ip=0xffffffffba6a0931  <-- resets the shared record
+      +64.6us  SEND  tid=336859 kprobe/origin2 gen=155997 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+     +382.2us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+     +384.9us  PREP  tid=336575 kprobe/origin2 gen=155998 ip=0xffffffffba6a0931  <-- resets the shared record
+     +401.3us  SEND  tid=336575 kprobe/origin2 gen=155998 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +548.9us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +551.9us  PREP  tid=336867 kprobe/origin2 gen=155999 ip=0xffffffffba6a0931  <-- resets the shared record
+     +556.0us  SEND  tid=336867 kprobe/origin2 gen=155999 flags=- rec_tid=336867 ends ctx=8 kern=48 frame=56 golang=0 vend=56
+     +563.0us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=0 (runnable)
+     +565.4us  PREP  tid=336575 kprobe/origin2 gen=156000 ip=0xffffffffba6a0931  <-- resets the shared record
+     +573.4us  SEND  tid=336575 kprobe/origin2 gen=156000 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +593.8us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +595.5us  PREP  tid=336867 kprobe/origin2 gen=156001 ip=0xffffffffba6a0931  <-- resets the shared record
+     +597.3us  SEND  tid=336867 kprobe/origin2 gen=156001 flags=- rec_tid=336867 ends ctx=8 kern=48 frame=56 golang=0 vend=56
+     +601.7us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=0 (runnable)
+     +604.0us  PREP  tid=336575 kprobe/origin2 gen=156002 ip=0xffffffffba6a0931  <-- resets the shared record
+     +610.7us  SEND  tid=336575 kprobe/origin2 gen=156002 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +629.3us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +631.0us  PREP  tid=336867 kprobe/origin2 gen=156003 ip=0xffffffffba6a0931  <-- resets the shared record
+     +632.6us  SEND  tid=336867 kprobe/origin2 gen=156003 flags=- rec_tid=336867 ends ctx=8 kern=48 frame=56 golang=0 vend=56
+     +636.9us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=0 (runnable)
+     +639.2us  PREP  tid=336575 kprobe/origin2 gen=156004 ip=0xffffffffba6a0931  <-- resets the shared record
+     +646.0us  SEND  tid=336575 kprobe/origin2 gen=156004 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +664.5us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+     +666.4us  PREP  tid=336867 kprobe/origin2 gen=156005 ip=0xffffffffba6a0931  <-- resets the shared record
+     +668.1us  SEND  tid=336867 kprobe/origin2 gen=156005 flags=- rec_tid=336867 ends ctx=8 kern=48 frame=56 golang=0 vend=56
+     +672.4us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=0 (runnable)
+     +674.6us  PREP  tid=336575 kprobe/origin2 gen=156006 ip=0xffffffffba6a0931  <-- resets the shared record
+     +681.2us  SEND  tid=336575 kprobe/origin2 gen=156006 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +700.2us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +702.1us  PREP  tid=333188 kprobe/origin2 gen=156007 ip=0xffffffffba6a0931  <-- resets the shared record
+     +708.9us  SEND  tid=333188 kprobe/origin2 gen=156007 flags=- rec_tid=333188 ends ctx=8 kern=136 frame=248 golang=0 vend=248
+     +713.7us  SEND  tid=333188 uprobe/origin3 gen=155995 but record gen=156007 flags=TAKEOVER: sends record of tid=333188 origin=origin2 ktime=4847260069444 ends ctx=8 kern=136 frame=256 golang=0 thread=0 vend=256 nframes=8
+
+=== takeover 8: cpu 13, sender tid 336867 (uprobe/origin3), gen 174206 -> record gen 174247
+       +0.0us  PREP  tid=336867 uprobe/origin3 gen=174206 (record reset; previous owner tid=336867)
+      +34.9us  SWITCH heapusdt/336867 -> bpftrace/336575 prev_state=256 (preempted in kernel mode)
+      +34.9us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_map_lookup_elem < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +39.5us  PREP  tid=336575 kprobe/origin2 gen=174207 ip=0xffffffffba6a0931  <-- resets the shared record
+      +48.0us  SEND  tid=336575 kprobe/origin2 gen=174207 flags=PREV_INFLIGHT rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+     +121.3us  SWITCH bpftrace/336575 -> heapusdt/333188 prev_state=1 (sleeping)
+     +125.9us  PREP  tid=333188 kprobe/origin2 gen=174208 ip=0xffffffffba6a0931  <-- resets the shared record
+     +133.4us  SEND  tid=333188 kprobe/origin2 gen=174208 flags=- rec_tid=333188 ends ctx=8 kern=48 frame=112 golang=0 vend=112
+     +147.7us  PREP  tid=333188 uprobe/origin3 gen=174209 ip=0x5b53a13b42b1  <-- resets the shared record
+     +151.3us  SEND  tid=333188 uprobe/origin3 gen=174209 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +263.9us  PREP  tid=333188 uprobe/origin3 gen=174210 ip=0x5b53a13b42b1  <-- resets the shared record
+     +267.4us  SEND  tid=333188 uprobe/origin3 gen=174210 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +372.8us  PREP  tid=333188 uprobe/origin3 gen=174211 ip=0x5b53a13b42b1  <-- resets the shared record
+     +376.2us  SEND  tid=333188 uprobe/origin3 gen=174211 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +481.9us  PREP  tid=333188 uprobe/origin3 gen=174212 ip=0x5b53a13b42b1  <-- resets the shared record
+     +485.3us  SEND  tid=333188 uprobe/origin3 gen=174212 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +591.0us  PREP  tid=333188 uprobe/origin3 gen=174213 ip=0x5b53a13b42b1  <-- resets the shared record
+     +594.4us  SEND  tid=333188 uprobe/origin3 gen=174213 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +699.7us  PREP  tid=333188 uprobe/origin3 gen=174214 ip=0x5b53a13b42b1  <-- resets the shared record
+     +703.1us  SEND  tid=333188 uprobe/origin3 gen=174214 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +808.3us  PREP  tid=333188 uprobe/origin3 gen=174215 ip=0x5b53a13b42b1  <-- resets the shared record
+     +811.7us  SEND  tid=333188 uprobe/origin3 gen=174215 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+     +926.1us  PREP  tid=333188 uprobe/origin3 gen=174216 ip=0x5b53a13b42b1  <-- resets the shared record
+     +930.6us  SEND  tid=333188 uprobe/origin3 gen=174216 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1037.6us  PREP  tid=333188 uprobe/origin3 gen=174217 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1041.0us  SEND  tid=333188 uprobe/origin3 gen=174217 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1146.3us  PREP  tid=333188 uprobe/origin3 gen=174218 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1149.6us  SEND  tid=333188 uprobe/origin3 gen=174218 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1254.9us  PREP  tid=333188 uprobe/origin3 gen=174219 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1258.2us  SEND  tid=333188 uprobe/origin3 gen=174219 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1364.0us  PREP  tid=333188 uprobe/origin3 gen=174220 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1367.4us  SEND  tid=333188 uprobe/origin3 gen=174220 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1473.5us  PREP  tid=333188 uprobe/origin3 gen=174221 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1476.8us  SEND  tid=333188 uprobe/origin3 gen=174221 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1582.4us  PREP  tid=333188 uprobe/origin3 gen=174222 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1585.8us  SEND  tid=333188 uprobe/origin3 gen=174222 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1691.1us  PREP  tid=333188 uprobe/origin3 gen=174223 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1694.5us  SEND  tid=333188 uprobe/origin3 gen=174223 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1799.9us  PREP  tid=333188 uprobe/origin3 gen=174224 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1803.3us  SEND  tid=333188 uprobe/origin3 gen=174224 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +1908.5us  PREP  tid=333188 uprobe/origin3 gen=174225 ip=0x5b53a13b42b1  <-- resets the shared record
+    +1911.8us  SEND  tid=333188 uprobe/origin3 gen=174225 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2065.7us  PREP  tid=333188 uprobe/origin3 gen=174226 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2074.6us  SEND  tid=333188 uprobe/origin3 gen=174226 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2198.1us  PREP  tid=333188 uprobe/origin3 gen=174227 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2203.1us  SEND  tid=333188 uprobe/origin3 gen=174227 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2312.0us  PREP  tid=333188 uprobe/origin3 gen=174228 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2316.3us  SEND  tid=333188 uprobe/origin3 gen=174228 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2423.2us  PREP  tid=333188 uprobe/origin3 gen=174229 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2426.6us  SEND  tid=333188 uprobe/origin3 gen=174229 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2532.0us  PREP  tid=333188 uprobe/origin3 gen=174230 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2535.4us  SEND  tid=333188 uprobe/origin3 gen=174230 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2642.0us  PREP  tid=333188 uprobe/origin3 gen=174231 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2646.8us  SEND  tid=333188 uprobe/origin3 gen=174231 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2755.1us  PREP  tid=333188 uprobe/origin3 gen=174232 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2759.2us  SEND  tid=333188 uprobe/origin3 gen=174232 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2865.9us  PREP  tid=333188 uprobe/origin3 gen=174233 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2869.3us  SEND  tid=333188 uprobe/origin3 gen=174233 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +2975.7us  PREP  tid=333188 uprobe/origin3 gen=174234 ip=0x5b53a13b42b1  <-- resets the shared record
+    +2980.3us  SEND  tid=333188 uprobe/origin3 gen=174234 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3088.8us  PREP  tid=333188 uprobe/origin3 gen=174235 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3092.9us  SEND  tid=333188 uprobe/origin3 gen=174235 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3199.7us  PREP  tid=333188 uprobe/origin3 gen=174236 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3203.1us  SEND  tid=333188 uprobe/origin3 gen=174236 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3309.5us  PREP  tid=333188 uprobe/origin3 gen=174237 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3314.3us  SEND  tid=333188 uprobe/origin3 gen=174237 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3423.5us  PREP  tid=333188 uprobe/origin3 gen=174238 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3427.7us  SEND  tid=333188 uprobe/origin3 gen=174238 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3534.9us  PREP  tid=333188 uprobe/origin3 gen=174239 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3539.3us  SEND  tid=333188 uprobe/origin3 gen=174239 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3648.7us  PREP  tid=333188 uprobe/origin3 gen=174240 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3652.9us  SEND  tid=333188 uprobe/origin3 gen=174240 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3760.0us  PREP  tid=333188 uprobe/origin3 gen=174241 ip=0x5b53a13b42b1  <-- resets the shared record
+    +3763.5us  SEND  tid=333188 uprobe/origin3 gen=174241 flags=- rec_tid=333188 ends ctx=24 kern=0 frame=136 golang=0 vend=136
+    +3811.4us  SWITCH heapusdt/333188 -> bpftrace/336575 prev_state=0 (runnable)
+    +3820.1us  PREP  tid=336575 kprobe/origin2 gen=174242 ip=0xffffffffba6a0931  <-- resets the shared record
+    +3839.4us  SEND  tid=336575 kprobe/origin2 gen=174242 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +3965.3us  SWITCH bpftrace/336575 -> goclobber/336859 prev_state=1 (sleeping)
+    +3973.0us  PREP  tid=336859 kprobe/origin2 gen=174243 ip=0xffffffffba6a0931  <-- resets the shared record
+    +3990.1us  SEND  tid=336859 kprobe/origin2 gen=174243 flags=- rec_tid=336859 ends ctx=8 kern=96 frame=208 golang=208 vend=208
+    +4337.4us  SWITCH goclobber/336859 -> bpftrace/336575 prev_state=1 (sleeping)
+    +4340.2us  PREP  tid=336575 kprobe/origin2 gen=174244 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4350.5us  SEND  tid=336575 kprobe/origin2 gen=174244 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4377.1us  SWITCH bpftrace/336575 -> otelcol-t113/333108 prev_state=1 (sleeping)
+    +4381.6us  PREP  tid=333108 kprobe/origin2 gen=174245 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4390.7us  SEND  tid=333108 kprobe/origin2 gen=174245 flags=- rec_tid=333108 ends ctx=8 kern=88 frame=216 golang=216 vend=216
+    +4409.6us  SWITCH otelcol-t113/333108 -> bpftrace/336575 prev_state=1 (sleeping)
+    +4410.9us  PREP  tid=336575 kprobe/origin2 gen=174246 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4419.3us  SEND  tid=336575 kprobe/origin2 gen=174246 flags=- rec_tid=336575 ends ctx=8 kern=88 frame=248 golang=0 vend=248
+    +4434.9us  SWITCH bpftrace/336575 -> heapusdt/336867 prev_state=1 (sleeping)
+    +4438.9us  PREP  tid=336867 kprobe/origin2 gen=174247 ip=0xffffffffba6a0931  <-- resets the shared record
+    +4449.6us  SEND  tid=336867 kprobe/origin2 gen=174247 flags=- rec_tid=336867 ends ctx=8 kern=128 frame=240 golang=0 vend=240
+    +4456.8us  SEND  tid=336867 uprobe/origin3 gen=174206 but record gen=174247 flags=TAKEOVER: sends record of tid=336867 origin=origin2 ktime=4848158042376 ends ctx=8 kern=128 frame=248 golang=0 thread=0 vend=248 nframes=8

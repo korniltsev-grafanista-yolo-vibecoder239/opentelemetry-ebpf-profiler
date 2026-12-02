@@ -120,11 +120,19 @@ func t113LogBadRecord(what string, raw []byte, err error) {
 				"kernframes=%d framewords=%d bad_off=%d bad_len=%d words=%v",
 				bpfTrace.PID, bpfTrace.TID, bpfTrace.Origin, bpfTrace.KTime, bpfTrace.CpuID,
 				bpfTrace.NumFrames, len(bpfTrace.KernelFrames), len(fd), off, l, hdr)
+			// Give the T113 reader time to drain and flush the matching
+			// kernel event before the walk below panics.
+			time.Sleep(2 * time.Second)
 			break
 		}
 		off += l
 	}
 \tfor frames := libpf.EbpfFrame(bpfTrace.FrameData); len(frames) > 0; frames = frames[frames.Length():] {""")
+    p = os.path.join(tree, "processmanager/manager.go")
+    s = open(p).read()
+    if '\t"time"\n' not in s.split(")")[0]:
+        s = s.replace("import (\n", 'import (\n\t"time"\n', 1)
+    open(p, "w").write(s)
     print("applied issue 113 instrumentation to", tree)
 
 

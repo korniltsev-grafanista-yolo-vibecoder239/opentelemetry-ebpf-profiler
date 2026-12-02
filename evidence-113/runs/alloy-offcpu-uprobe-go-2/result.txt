@@ -1,0 +1,1 @@
+RESULT probes=offcpu,uprobe/alloc clobber=go outcome=clean t=60s first="" out=../../.scratch/runs/alloy-offcpu-uprobe-go-2

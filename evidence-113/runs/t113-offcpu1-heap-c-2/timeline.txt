@@ -1,0 +1,46 @@
+run .scratch/runs/t113-offcpu1-heap-c-2: 21484 SEND events, 4 takeovers
+
+=== takeover 1: cpu 13, sender tid 765202 (uprobe/origin3), gen 4998 -> record gen 5000
+       +0.0us  PREP  tid=765202 uprobe/origin3 gen=4998 (record reset; previous owner tid=765202)
+      +20.5us  SWITCH heapusdt/765202 -> heapusdt/765200 prev_state=256 (preempted in kernel mode)
+      +20.5us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < bpf_prog_9aa9e9a2a9a88f1e_uprobe_heap_alloc < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +25.7us  PREP  tid=765200 kprobe/origin2 gen=4999 ip=0xffffffffba6a0931  <-- resets the shared record
+      +30.8us  SEND  tid=765200 kprobe/origin2 gen=4999 flags=PREV_INFLIGHT rec_tid=765200 ends ctx=8 kern=80 frame=192 golang=0 vend=192
+     +345.2us  SWITCH heapusdt/765200 -> heapusdt/765202 prev_state=1 (sleeping)
+     +346.9us  PREP  tid=765202 kprobe/origin2 gen=5000 ip=0xffffffffba6a0931  <-- resets the shared record
+     +352.3us  SEND  tid=765202 kprobe/origin2 gen=5000 flags=- rec_tid=765202 ends ctx=8 kern=128 frame=240 golang=0 vend=240
+     +365.6us  SEND  tid=765202 uprobe/origin3 gen=4998 but record gen=5000 flags=TAKEOVER: sends record of tid=765202 origin=origin2 ktime=5757371365996 ends ctx=24 kern=128 frame=136 golang=0 thread=0 vend=136 nframes=14
+  Go: 2026-12-02T08:02:01.791Z	error	T113 unwalkable frame data: pid=765195 tid=765202 origin=2 ktime=5757371365996 cpu=13 nframes=14 kernframes=13 framewords=1 bad_off=0 bad_len=9 words=[0xf99bed8b24ce9edb]
+
+=== takeover 2: cpu 13, sender tid 765202 (uprobe/origin3), gen 13606 -> record gen 13608
+       +0.0us  PREP  tid=765202 uprobe/origin3 gen=13606 (record reset; previous owner tid=765202)
+      +28.9us  SWITCH heapusdt/765202 -> heapusdt/765200 prev_state=256 (preempted in kernel mode)
+      +28.9us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < copy_from_user_nofault < bpf_probe_read_user < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +34.5us  PREP  tid=765200 kprobe/origin2 gen=13607 ip=0xffffffffba6a0931  <-- resets the shared record
+      +39.9us  SEND  tid=765200 kprobe/origin2 gen=13607 flags=PREV_INFLIGHT rec_tid=765200 ends ctx=8 kern=80 frame=192 golang=0 vend=192
+     +353.9us  SWITCH heapusdt/765200 -> heapusdt/765202 prev_state=1 (sleeping)
+     +355.7us  PREP  tid=765202 kprobe/origin2 gen=13608 ip=0xffffffffba6a0931  <-- resets the shared record
+     +361.2us  SEND  tid=765202 kprobe/origin2 gen=13608 flags=- rec_tid=765202 ends ctx=8 kern=144 frame=256 golang=0 vend=256
+     +375.7us  SEND  tid=765202 uprobe/origin3 gen=13606 but record gen=13608 flags=TAKEOVER: sends record of tid=765202 origin=origin2 ktime=5758357373041 ends ctx=8 kern=144 frame=352 golang=0 thread=0 vend=352 nframes=13
+
+=== takeover 3: cpu 13, sender tid 765202 (uprobe/origin3), gen 14398 -> record gen 14400
+       +0.0us  PREP  tid=765202 uprobe/origin3 gen=14398 (record reset; previous owner tid=765202)
+      +26.0us  SWITCH heapusdt/765202 -> heapusdt/765200 prev_state=256 (preempted in kernel mode)
+      +26.0us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < check_heap_object < __check_object_size < copy_from_user_nofault < bpf_probe_read_user < bpf_prog_3f27276f01f3695b_unwind_native < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +30.9us  PREP  tid=765200 kprobe/origin2 gen=14399 ip=0xffffffffba6a0931  <-- resets the shared record
+      +36.2us  SEND  tid=765200 kprobe/origin2 gen=14399 flags=PREV_INFLIGHT rec_tid=765200 ends ctx=8 kern=80 frame=192 golang=0 vend=192
+     +351.5us  SWITCH heapusdt/765200 -> heapusdt/765202 prev_state=1 (sleeping)
+     +353.3us  PREP  tid=765202 kprobe/origin2 gen=14400 ip=0xffffffffba6a0931  <-- resets the shared record
+     +358.9us  SEND  tid=765202 kprobe/origin2 gen=14400 flags=- rec_tid=765202 ends ctx=8 kern=160 frame=272 golang=0 vend=272
+     +371.4us  SEND  tid=765202 uprobe/origin3 gen=14398 but record gen=14400 flags=TAKEOVER: sends record of tid=765202 origin=origin2 ktime=5758448387537 ends ctx=8 kern=160 frame=336 golang=0 thread=0 vend=336 nframes=11
+
+=== takeover 4: cpu 13, sender tid 765202 (uprobe/origin3), gen 14450 -> record gen 14452
+       +0.0us  PREP  tid=765202 uprobe/origin3 gen=14450 (record reset; previous owner tid=765202)
+      +20.0us  SWITCH heapusdt/765202 -> heapusdt/765200 prev_state=256 (preempted in kernel mode)
+      +20.0us         sender kernel stack: preempt_schedule_irq < raw_irqentry_exit_cond_resched < irqentry_exit < sysvec_apic_timer_interrupt < asm_sysvec_apic_timer_interrupt < __htab_map_lookup_elem < bpf_prog_9aa9e9a2a9a88f1e_uprobe_heap_alloc < __uprobe_perf_func < uprobe_dispatcher < handler_chain < handle_swbp < uprobe_notify_resume < exit_to_user_mode_loop < exc_int3 < asm_exc_int3
+      +24.9us  PREP  tid=765200 kprobe/origin2 gen=14451 ip=0xffffffffba6a0931  <-- resets the shared record
+      +30.0us  SEND  tid=765200 kprobe/origin2 gen=14451 flags=PREV_INFLIGHT rec_tid=765200 ends ctx=8 kern=80 frame=192 golang=0 vend=192
+     +344.7us  SWITCH heapusdt/765200 -> heapusdt/765202 prev_state=1 (sleeping)
+     +346.4us  PREP  tid=765202 kprobe/origin2 gen=14452 ip=0xffffffffba6a0931  <-- resets the shared record
+     +351.9us  SEND  tid=765202 kprobe/origin2 gen=14452 flags=- rec_tid=765202 ends ctx=8 kern=136 frame=248 golang=0 vend=248
+     +365.4us  SEND  tid=765202 uprobe/origin3 gen=14450 but record gen=14452 flags=TAKEOVER: sends record of tid=765202 origin=origin2 ktime=5758454382989 ends ctx=8 kern=136 frame=360 golang=0 thread=0 vend=360 nframes=14

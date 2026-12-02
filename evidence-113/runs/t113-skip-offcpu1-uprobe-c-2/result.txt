@@ -1,0 +1,1 @@
+RESULT probes=offcpu,uprobe/alloc clobber=c outcome=clean t=90s first="" out=../../.scratch/runs/t113-skip-offcpu1-uprobe-c-2
