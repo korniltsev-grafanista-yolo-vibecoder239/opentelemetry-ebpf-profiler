@@ -11,7 +11,7 @@
 set -uo pipefail
 
 HERE=$(cd "$(dirname "$0")" && pwd)
-BIN=${BIN:-/tmp/i113/bin}
+BIN=${BIN:-$(cd "$HERE/../.." && pwd)/.scratch/bin}
 COLLECTOR=${COLLECTOR:-$BIN/otelcol-t113}
 HEAPUSDT=${HEAPUSDT:-$BIN/heapusdt}
 GOCLOBBER=${GOCLOBBER:-$BIN/goclobber}
@@ -26,7 +26,7 @@ HEAP_SPIN_US=${HEAP_SPIN_US:-100}
 CLOBBER=${CLOBBER:-go}                 # go | c | heap | none
 BPFTRACE=${BPFTRACE:-1}
 STOP_ON_FATAL=${STOP_ON_FATAL:-1}      # stop shortly after "Stop receiving traces" or a panic
-OUT=${OUT:-/tmp/i113/runs/$(date +%H%M%S)-${PROBES//[,\/]/_}-$CLOBBER}
+OUT=${OUT:-$(cd "$HERE/../.." && pwd)/.scratch/runs/$(date +%H%M%S)-${PROBES//[,\/]/_}-$CLOBBER}
 BPFFS=${BPFFS:-/sys/fs/bpf/kk-issue-113-root-cause/}
 
 mkdir -p "$OUT"
