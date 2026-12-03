@@ -505,8 +505,16 @@ Recommendation: 1 + 2 + 3.
 
 ## Reproduce
 
-Build and run instructions are in `tools/issue113-rootcause/README.md`. In
-short:
+Minimal: `tools/issue113-minimal/` (a C uprobe target and a Go task on one
+CPU, a uprobe plus a `do_epoll_wait` kprobe, stock collector). It stops
+profiling within one or two seconds:
+
+```sh
+COLLECTOR=/path/to/otelcol-ebpf-profiler tools/issue113-minimal/repro.sh 3
+```
+
+The tracing harness used for the evidence is described in
+`tools/issue113-rootcause/README.md`. In short:
 
 ```sh
 # build: otelcol-base (unmodified), otelcol-t113 (instrumented, clang-17 blob via docker), heapusdt, goclobber, jitline
